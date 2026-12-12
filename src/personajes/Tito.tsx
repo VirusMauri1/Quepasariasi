@@ -41,6 +41,7 @@ export const Tito: React.FC<PropsPersonaje> = ({
   altura = 600,
   semilla = 0,
   voltear = false,
+  sombra = true,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -57,7 +58,7 @@ export const Tito: React.FC<PropsPersonaje> = ({
       height={altura}
       style={{ overflow: "visible", transform: voltear ? "scaleX(-1)" : undefined }}
     >
-      <ellipse cx={200} cy={582} rx={95} ry={12} fill="#000" opacity={0.15} />
+      {sombra ? <ellipse cx={200} cy={582} rx={95} ry={12} fill="#000" opacity={0.15} /> : null}
 
       {/* Piernas y tenis */}
       <rect x={163} y={400} width={34} height={155} rx={12} fill={C.jeans} stroke={LINEA} strokeWidth={GROSOR} />

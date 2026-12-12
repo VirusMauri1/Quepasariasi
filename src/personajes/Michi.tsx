@@ -39,6 +39,7 @@ export const Michi: React.FC<PropsPersonaje> = ({
   altura = 600,
   semilla = 0,
   voltear = false,
+  sombra = true,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -57,7 +58,7 @@ export const Michi: React.FC<PropsPersonaje> = ({
       height={altura}
       style={{ overflow: "visible", transform: voltear ? "scaleX(-1)" : undefined }}
     >
-      <ellipse cx={200} cy={582} rx={100} ry={12} fill="#000" opacity={0.15} />
+      {sombra ? <ellipse cx={200} cy={582} rx={100} ry={12} fill="#000" opacity={0.15} /> : null}
 
       {/* Cola */}
       <g transform={`rotate(${cola} 262 470)`}>

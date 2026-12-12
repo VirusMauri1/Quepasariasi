@@ -36,6 +36,8 @@ export type PropsPersonaje = {
   semilla?: number;
   /** Espejo horizontal (para que mire hacia el otro lado) */
   voltear?: boolean;
+  /** Dibuja su propia sombra en el piso (desactívala si el personaje salta o vuela: <Actor> pone la suya) */
+  sombra?: boolean;
 };
 
 export type Punto = [number, number];

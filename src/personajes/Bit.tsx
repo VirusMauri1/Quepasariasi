@@ -101,6 +101,7 @@ export const Bit: React.FC<PropsPersonaje> = ({
   altura = 600,
   semilla = 0,
   voltear = false,
+  sombra = true,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -119,7 +120,7 @@ export const Bit: React.FC<PropsPersonaje> = ({
       height={altura}
       style={{ overflow: "visible", transform: voltear ? "scaleX(-1)" : undefined }}
     >
-      <ellipse cx={200} cy={582} rx={70 - flotar * 1.5} ry={11} fill="#000" opacity={0.13} />
+      {sombra ? <ellipse cx={200} cy={582} rx={70 - flotar * 1.5} ry={11} fill="#000" opacity={0.13} /> : null}
 
       <g transform={`translate(0 ${flotar - 20})`}>
         {/* Propulsor */}

@@ -1,0 +1,17 @@
+{
+  "_nota": "Efectos de sonido del canal. `npm run sfx` genera los que falten en public/sfx/ con ElevenLabs. Para rehacer uno: npm run sfx -- <nombre> --rehacer",
+  "efectos": {
+    "boom": { "texto": "Cartoon explosion, big punchy boom with debris, comedic animation sound effect", "segundos": 2 },
+    "whoosh": { "texto": "Fast cartoon whoosh swoosh, object flying past quickly", "segundos": 1 },
+    "pop": { "texto": "Cute cartoon pop, quick bubbly appear sound", "segundos": 0.5 },
+    "boing": { "texto": "Cartoon spring boing jump sound, bouncy and funny", "segundos": 1 },
+    "golpe": { "texto": "Cartoon thud, character falling and hitting the ground, comedic impact", "segundos": 1 },
+    "congelar": { "texto": "Ice freezing instantly, crystalline crackle and frost forming, magical cartoon", "segundos": 1.5 },
+    "glitch": { "texto": "Short digital glitch, robotic data burst with beeps", "segundos": 1 },
+    "ding": { "texto": "Bright cheerful ding, idea lightbulb moment, cartoon", "segundos": 1 },
+    "barrido": { "texto": "Quick energetic swish transition sound for video editing", "segundos": 0.8 },
+    "mareo": { "texto": "Cartoon dizzy twinkle, little stars spinning around head, chimes", "segundos": 1.5 },
+    "tension": { "texto": "Short comedic suspense sting, cartoon drumroll ending in a hit", "segundos": 2 },
+    "voto": { "texto": "Playful game show reveal jingle, short and catchy", "segundos": 2 }
+  }
+}
