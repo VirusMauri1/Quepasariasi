@@ -5,3 +5,7 @@ dist
 
 # Ignore the output video from Git but not videos you import into src/.
 out
+
+# Binarios de herramientas locales (Rhubarb, Piper, etc.)
+herramientas/*
+!herramientas/README.md
