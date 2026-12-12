@@ -1,0 +1,208 @@
+{
+  "metadata": {
+    "soundFile": "voces/_pruebas/tito-liam.mp3",
+    "duration": 8.73
+  },
+  "mouthCues": [
+    {
+      "start": 0,
+      "end": 0.02,
+      "value": "X"
+    },
+    {
+      "start": 0.02,
+      "end": 0.64,
+      "value": "B"
+    },
+    {
+      "start": 0.64,
+      "end": 0.71,
+      "value": "E"
+    },
+    {
+      "start": 0.71,
+      "end": 0.85,
+      "value": "F"
+    },
+    {
+      "start": 0.85,
+      "end": 0.97,
+      "value": "A"
+    },
+    {
+      "start": 0.97,
+      "end": 1.42,
+      "value": "X"
+    },
+    {
+      "start": 1.42,
+      "end": 1.71,
+      "value": "B"
+    },
+    {
+      "start": 1.71,
+      "end": 1.79,
+      "value": "A"
+    },
+    {
+      "start": 1.79,
+      "end": 1.84,
+      "value": "F"
+    },
+    {
+      "start": 1.84,
+      "end": 1.96,
+      "value": "C"
+    },
+    {
+      "start": 1.96,
+      "end": 2.1,
+      "value": "B"
+    },
+    {
+      "start": 2.1,
+      "end": 2.18,
+      "value": "A"
+    },
+    {
+      "start": 2.18,
+      "end": 2.6,
+      "value": "B"
+    },
+    {
+      "start": 2.6,
+      "end": 2.68,
+      "value": "A"
+    },
+    {
+      "start": 2.68,
+      "end": 3.02,
+      "value": "C"
+    },
+    {
+      "start": 3.02,
+      "end": 3.09,
+      "value": "B"
+    },
+    {
+      "start": 3.09,
+      "end": 3.99,
+      "value": "X"
+    },
+    {
+      "start": 3.99,
+      "end": 4.09,
+      "value": "B"
+    },
+    {
+      "start": 4.09,
+      "end": 4.22,
+      "value": "A"
+    },
+    {
+      "start": 4.22,
+      "end": 4.36,
+      "value": "B"
+    },
+    {
+      "start": 4.36,
+      "end": 4.5,
+      "value": "C"
+    },
+    {
+      "start": 4.5,
+      "end": 4.78,
+      "value": "B"
+    },
+    {
+      "start": 4.78,
+      "end": 5.68,
+      "value": "X"
+    },
+    {
+      "start": 5.68,
+      "end": 6.14,
+      "value": "B"
+    },
+    {
+      "start": 6.14,
+      "end": 6.81,
+      "value": "X"
+    },
+    {
+      "start": 6.81,
+      "end": 6.93,
+      "value": "B"
+    },
+    {
+      "start": 6.93,
+      "end": 7,
+      "value": "E"
+    },
+    {
+      "start": 7,
+      "end": 7.21,
+      "value": "F"
+    },
+    {
+      "start": 7.21,
+      "end": 7.28,
+      "value": "C"
+    },
+    {
+      "start": 7.28,
+      "end": 7.35,
+      "value": "E"
+    },
+    {
+      "start": 7.35,
+      "end": 7.42,
+      "value": "C"
+    },
+    {
+      "start": 7.42,
+      "end": 7.49,
+      "value": "E"
+    },
+    {
+      "start": 7.49,
+      "end": 7.77,
+      "value": "C"
+    },
+    {
+      "start": 7.77,
+      "end": 7.9,
+      "value": "A"
+    },
+    {
+      "start": 7.9,
+      "end": 8.02,
+      "value": "B"
+    },
+    {
+      "start": 8.02,
+      "end": 8.16,
+      "value": "G"
+    },
+    {
+      "start": 8.16,
+      "end": 8.37,
+      "value": "E"
+    },
+    {
+      "start": 8.37,
+      "end": 8.44,
+      "value": "F"
+    },
+    {
+      "start": 8.44,
+      "end": 8.51,
+      "value": "B"
+    },
+    {
+      "start": 8.51,
+      "end": 8.73,
+      "value": "X"
+    }
+  ]
+}

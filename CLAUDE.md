@@ -30,8 +30,8 @@ Subtítulos grandes quemados en el video siempre (mucha gente ve sin sonido).
    - `BIT-PANTALLA: ...` = lo que muestra la cara/pecho de Bit.
    - `Fondo:` y `En escena:` al inicio de cada escena.
    - Si el usuario manda solo una idea suelta o un guion sin formato, Claude lo convierte a este formato y lo confirma antes de producir.
-2. **Voz** → generar un audio por línea de diálogo en `public/voces/NNN-slug/` (nombre: `NN-personaje.mp3`).
-3. **Boca** → Rhubarb Lip Sync sobre cada audio → `.json` con las formas de boca junto al audio.
+2. **Voz** → generar un audio por línea de diálogo en `public/voces/NNN-slug/` (nombre: `NN-personaje.mp3`): `npm run voces -- linea NNN-slug NN personaje "texto"`. Voces, ajustes y filtros por personaje en `scripts/voces.json`; clave en `.env` (ver `.env.example`).
+3. **Boca** → Rhubarb Lip Sync sobre cada audio → `.json` con las formas de boca junto al audio (`linea` ya lo hace; a mano: `npm run boca -- public/voces/NNN-slug`). En la composición: `cargarDialogo` en `calculateMetadata` + `bocaDe()` y `<AudiosDialogo>` (`src/componentes/`); ejemplo en `src/escenas/PruebaDialogo.tsx`.
 4. **Animación** → `src/episodios/NNN-slug.tsx` arma las escenas con los componentes de personajes, fondos y subtítulos; se registra en `src/Root.tsx`.
 5. **Revisión** en Remotion Studio (`npm run dev`).
 6. **Render** → `out/NNN-slug-vertical.mp4` / `out/NNN-slug-horizontal.mp4`.
@@ -82,8 +82,8 @@ npm run lint                                  # eslint + tsc
 
 - [ ] Nombre del canal y estilo visual (paleta, tipografía).
 - [x] Personajes principales: Tito, Bit y Michi (versión 1, a validar en el piloto).
-- [ ] Proveedor de voz: **ElevenLabs** (mejor calidad, pago) vs **Piper** (local, gratis, más robótica).
-- [ ] Instalar Rhubarb Lip Sync en `herramientas/`.
+- [x] Proveedor de voz: **ElevenLabs** (`eleven_multilingual_v2`). Voces: Tito = Will, Bit = Daniel (+ filtro robótico), Michi = Laura — IDs y ajustes en `scripts/voces.json`. Para cambiar una: `npm run voces -- probar <personaje>`, escuchar en `PruebaVoces`, `npm run voces -- elegir`.
+- [x] Instalar Rhubarb Lip Sync en `herramientas/` (v1.14.0, reconocedor `phonetic` porque el otro solo entiende inglés).
 - [ ] Primer episodio piloto.
 
 ## Modelo recomendado

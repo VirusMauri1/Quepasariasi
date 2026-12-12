@@ -7,6 +7,7 @@ Tono general: **juvenil y con humor**. Diálogos rápidos, reacciones exageradas
 - **Personalidad**: adolescente (15–16), impulsivo, entusiasta, cero filtro. Se emociona con lo catastrófico.
 - **Muletillas**: "Ok, pero… ¿y si…?", "Eso suena a un plan perfecto.", "No pasa nada… ¿verdad?"
 - **Voz**: adolescente, energética, habla rápido.
+- **Voz ElevenLabs**: Will (`bIHbv24MWmeRgasZH58o`). Ajustes en `scripts/voces.json`.
 - **Paleta**: sudadera naranja `#F28C38`, jeans `#33456B`, pelo café `#4A2E1F`.
 
 ## Bit — el robot que explica
@@ -14,6 +15,7 @@ Tono general: **juvenil y con humor**. Diálogos rápidos, reacciones exageradas
 - **Personalidad**: sabelotodo, sarcástico y seco. Su cara por defecto dice "no me impresiona". Se queja de las ideas de Tito, pero igual las explica (y en el fondo le encantan).
 - **Muletillas**: "Técnicamente…", "Calculando… sí, es tan mala idea como suena.", "Dato curioso:"
 - **Voz**: tranquila, monótona, con un filtro robótico leve.
+- **Voz ElevenLabs**: Daniel (`onwK4e9ZLuTAKqWW03F9`) + filtro robótico leve de ffmpeg. Ajustes en `scripts/voces.json`.
 - **Extra**: la pantalla de su cara y la de su pecho pueden mostrar gráficas, íconos o mapas en las escenas.
 - **Paleta**: carcasa turquesa `#3FB8AF`, luz cian `#7CF5FF`, pantalla `#16212E`.
 
@@ -22,6 +24,7 @@ Tono general: **juvenil y con humor**. Diálogos rápidos, reacciones exageradas
 - **Personalidad**: dramático, caótico, se cree el protagonista. Habla poco: frases cortas y exageradas.
 - **Muletillas**: "¡¿POR QUÉ SIEMPRE YO?!", "Exijo hablar con el gerente del universo."
 - **Voz**: aguda, exagerada, teatral.
+- **Voz ElevenLabs**: Laura (`FGY2WhTYpPnrIDTdsKH5`). Ajustes en `scripts/voces.json`.
 - **Paleta**: pelaje lila `#9B8AC4`, panza `#EDE6F8`, bandana roja `#E94B4B`.
 
 ## Uso en código
@@ -51,4 +54,3 @@ Vistas de prueba en Remotion Studio: `PruebaPersonajes`, `HojaExpresiones`, `Hoj
 ## Pendiente
 - Transiciones suaves entre poses (interpolar brazos).
 - Más poses: saludar, cruzar brazos, caminar.
-- Voces asignadas (cuando se elija proveedor de TTS).
