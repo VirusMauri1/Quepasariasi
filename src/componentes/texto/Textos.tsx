@@ -105,7 +105,13 @@ export const Subtitulos: React.FC<{
 // ---------- Gancho: "¿QUÉ PASARÍA SI...?" ----------
 
 /** Cartel de apertura con la pregunta del video. Entra con rebote y se queda arriba. */
-export const Gancho: React.FC<{ pregunta: string; desde?: number; dur?: number }> = ({ pregunta, desde = 0, dur = 90 }) => {
+export const Gancho: React.FC<{
+  pregunta: string;
+  desde?: number;
+  dur?: number;
+  /** Etiqueta amarilla de arriba. "¿QUÉ PASARÍA SI...?" por defecto; en historias p. ej. "PARTE 2" */
+  etiqueta?: string;
+}> = ({ pregunta, desde = 0, dur = 90, etiqueta: textoEtiqueta = "¿QUÉ PASARÍA SI...?" }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const vertical = height > width;
@@ -129,7 +135,7 @@ export const Gancho: React.FC<{ pregunta: string; desde?: number; dur?: number }
           transform: `rotate(-4deg) scale(${etiqueta})`,
         }}
       >
-        ¿QUÉ PASARÍA SI...?
+        {textoEtiqueta}
       </div>
       <div
         style={{
@@ -287,7 +293,7 @@ export const Votacion: React.FC<{ pregunta: string; opciones: string[]; desde: n
             ...contorno(12),
           }}
         >
-          COMENTA A, B O C
+          {opciones.length === 2 ? "COMENTA A O B" : "COMENTA A, B O C"}
         </div>
       </div>
     </AbsoluteFill>

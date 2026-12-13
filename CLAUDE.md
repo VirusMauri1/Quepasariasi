@@ -1,121 +1,133 @@
 # ¿Qué pasaría si...? — Canal de videos animados
 
-Proyecto para producir videos animados cortos estilo **"¿Qué pasaría si...?"** para YouTube (largo y Shorts) y TikTok.
-Todo se hace con código: personajes en SVG animados con **Remotion** (React + TypeScript), voz generada y sincronía de boca automática.
+Videos animados cortos y **verticales para TikTok** (también sirven para Reels/Shorts). Todo se hace con código: personajes en SVG animados con **Remotion** (React + TypeScript), voz de ElevenLabs y sincronía de boca automática con Rhubarb.
 
 Idioma del contenido: **español** (latino neutro). Idioma de trabajo con Claude: español.
 
-## Formato del canal
+## Los dos tipos de video
 
-- Cada video plantea un escenario hipotético ("¿Qué pasaría si la Luna desapareciera?") y lo cuenta con personajes recurrentes.
-- **Gancho en los primeros 2 segundos**: la pregunta en pantalla + voz, sin intro larga.
-- **Fase 2 (cuando haya público): historias interactivas.** El video termina con 2–3 opciones (A / B / C) y la gente vota en comentarios; la parte siguiente sigue la opción ganadora. Toda decisión y dato establecido se registra en [HISTORIA.md](HISTORIA.md) — leerlo antes de escribir un episodio nuevo.
-- En TikTok, la siguiente parte puede publicarse como "respuesta en video" al comentario ganador.
+| | **"¿Qué pasaría si?"** (`qps`) | **Historia de opción múltiple** (`hist`) |
+|---|---|---|
+| Qué es | Un escenario hipotético contado con humor y datos | Una historia por partes; el público decide cómo sigue |
+| Final | Remate + `<Cierre>` ("¿qué otro qué pasaría si quieres ver?"). **Sin votación** | Suspenso + escena `votacion` con 2–3 opciones (`<Votacion>`) |
+| Inicio | Gancho: la pregunta en pantalla desde el frame 0 | Parte 1: gancho. Parte 2+: `<Recapitulacion>` (qué pasó y qué ganó) |
+| Carpeta | `episodios/que-pasaria-si/qps-NNN-slug/` | `episodios/historias/hist-NNN-slug/` |
+| Plantilla de guion | [que-pasaria-si/_plantilla/guion.md](episodios/que-pasaria-si/_plantilla/guion.md) | [historias/_plantilla/guion.md](episodios/historias/_plantilla/guion.md) |
+| Ejemplo de código | `src/episodios/_plantillas/QuePasariaSi.tsx` | `src/episodios/_plantillas/Historia.tsx` |
+| Continuidad | — | **Leer y actualizar [HISTORIA.md](HISTORIA.md)** |
 
-## Formatos de salida
+Cada tipo tiene su propia numeración (qps-001, qps-002… y hist-001, hist-002…).
 
-| Destino | Tamaño | FPS | Duración típica |
-|---|---|---|---|
-| TikTok / Shorts / Reels | 1080×1920 (9:16) | 30 | 30–90 s |
-| YouTube largo | 1920×1080 (16:9) | 30 | 3–8 min |
+## Formato de salida
 
-Cada episodio se compone para que se pueda sacar en ambos formatos desde el mismo código cuando tenga sentido (layout que se adapta al ancho/alto).
-Subtítulos grandes quemados en el video siempre (mucha gente ve sin sonido).
+**Solo vertical: 1080×1920, 30 fps, entre 45 y 90 segundos.** (El formato horizontal de YouTube queda fuera por ahora.)
+Subtítulos grandes quemados siempre (mucha gente ve sin sonido). Las reglas de tiempo están en `src/componentes/episodio/reglas.json`, compartidas por el video y por los scripts.
 
-## Flujo de producción de un episodio
+### Duración = palabras
+- Velocidad medida de las voces: Tito 2.4, Bit 2.0, Michi 2.6 palabras/s.
+- Con pausas, acción y transiciones, un video rinde ~1.75 palabras/s: **80 palabras ≈ 45 s, 115 ≈ 65 s, 160 ≈ 90 s** (historias: 70–150, porque la votación dura 6–8 s sin diálogo).
+- Una línea de diálogo: máx. ~25 palabras. Una escena: máx. ~15 s (si no, partirla o meter cambios de plano).
+- `npm run episodio -- revisar <id>` da la duración por escena y total (estimada sin voces, exacta con voces). En Studio, un aviso rojo/naranja (que **no** sale en el render) indica si está fuera de 45–90 s o faltan voces.
 
-1. **Idea y guion** → `episodios/NNN-slug/guion.md`, copiando [episodios/_plantilla/guion.md](episodios/_plantilla/guion.md). Convenciones del guion:
-   - `PERSONAJE (expresion, pose): texto` — una línea = un audio de voz. Expresiones y poses con los nombres del código.
-   - `[acción]` entre corchetes = lo que pasa en pantalla sin diálogo.
-   - `BIT-PANTALLA: ...` = lo que muestra la cara/pecho de Bit.
-   - `Fondo:` y `En escena:` al inicio de cada escena (fondos: ver catálogo abajo).
-   - `PLANO: medio de Tito` / `CAMARA: zoom rápido a Michi` / `EFECTO: explosión detrás de Michi` / `SFX: boom` / `TRANSICION: barrido` — lo visual se escribe en el guion, no se improvisa al animar.
-   - Si el usuario manda solo una idea suelta o un guion sin formato, Claude lo convierte a este formato y lo confirma antes de producir.
-2. **Voz** → generar un audio por línea de diálogo en `public/voces/NNN-slug/` (nombre: `NN-personaje.mp3`): `npm run voces -- linea NNN-slug NN personaje "texto"`. Voces, ajustes y filtros por personaje en `scripts/voces.json`; clave en `.env` (ver `.env.example`).
-3. **Boca** → Rhubarb Lip Sync sobre cada audio → `.json` con las formas de boca junto al audio (`linea` ya lo hace; a mano: `npm run boca -- public/voces/NNN-slug`). En la composición: `cargarDialogo` en `calculateMetadata` + `bocaDe()` y `<AudiosDialogo>` (`src/componentes/`); ejemplo en `src/escenas/PruebaDialogo.tsx`.
-4. **Animación** → `src/episodios/NNN-slug.tsx` arma las escenas con el kit visual (ver abajo); se registra en `src/Root.tsx`. **Plantilla a copiar: `src/escenas/DemoKit.tsx`** (escenas en `TransitionSeries`, voces y subtítulos a nivel de composición con tiempos globales, boca con `bocaDe(lineas, personaje, frame + INICIO.escena, fps)`).
-5. **Revisión** en Remotion Studio (`npm run dev`).
-6. **Render** → `out/NNN-slug-vertical.mp4` / `out/NNN-slug-horizontal.mp4`.
-7. Tras publicar: actualizar `HISTORIA.md`.
+## Flujo de producción (cuando llega un guion)
+
+1. **Crear el episodio**: `npm run episodio -- nuevo qps <slug> "Título"` o `npm run episodio -- nuevo historia <slug> "Título"`.
+   Crea `episodios/<carpeta>/<id>/guion.md` + `lineas.json`, `src/episodios/<id>.tsx` (esqueleto) y lo registra en Studio (`src/episodios/index.ts` → carpetas QuePasariaSi / Historias).
+2. **Guion** → pegarlo en `guion.md`. Si llega una idea suelta o un guion sin formato, convertirlo al formato de la plantilla del tipo y **confirmarlo con el usuario antes de generar voces** (las voces cuestan créditos).
+   Revisar: estructura del tipo, 80–160 palabras, datos verificados, gancho en los primeros 2 s, nada que dependa de derechos de terceros.
+3. **lineas.json** (la fuente de verdad del diálogo; formato en `src/componentes/episodio/datos.ts`): una entrada por `# Escena: id` del guion, con `fondo`, `transicion` (la del final de la escena) y sus `lineas` (`id` "01", "02"… en orden global, `personaje`, `texto`). Opcionales por escena: `antes`/`despues` (segundos de acción antes de la primera línea / después de la última), `minimo`, `subtitulosAbajo` (escenas con gráfica o texto grande al centro), `pausaAntes` por línea. Historias: `votacion` y, desde la parte 2, `anterior`.
+   Correr `npm run episodio -- revisar <id>` y ajustar hasta quedar en 45–90 s **antes** de generar voces.
+4. **Voces**: `npm run episodio -- voces <id>` genera solo las líneas que faltan o cuyo texto cambió (ElevenLabs + Rhubarb → `public/voces/<id>/NN-personaje.mp3/.json`). `--solo 03,07` para rehacer líneas concretas, `--rehacer` para todas.
+5. **Animación** en `src/episodios/<id>.tsx`: un componente por escena, registrado en `ESCENAS` con el mismo id que en `lineas.json`. Las escenas sin componente se ven como tarjeta "Escena pendiente" con su diálogo (sirve para revisar el ritmo con las voces antes de animar). Copiar patrones del ejemplo del tipo (`src/episodios/_plantillas/`).
+   - **Los tiempos nunca se escriben a mano**: las escenas se alargan solas según los audios y las transiciones no tapan diálogo. Dentro de una escena todo se ancla a las líneas con `useGuion()`: `g.t("05", 10)` (inicio de la línea 05 + 10 frames), `g.fin("05")`, `g.boca("bit")`, `g.habla("tito")`, `g.salida` (inicio de la transición de salida), `g.duracion`.
+   - Voces, subtítulos, transiciones y aviso de duración los pone `<Episodio>`: la escena solo dibuja fondo, personajes, efectos, textos y sfx.
+6. **Revisión** en Studio (`npm run dev`) y control visual con fotogramas sueltos (`npx remotion still <id> out/x.png --frame=N --scale=0.5`) antes del render final.
+7. **Render**: `npx remotion render <id> out/<id>.mp4`.
+8. Rellenar la sección Publicación del guion. Historias: tras publicar, anotar en `HISTORIA.md` las opciones, la ganadora (con %) y los hechos establecidos.
+
+## Fondos
+
+- **Biblioteca base** (`src/fondos/`, catálogo en `index.ts`): `cuarto`, `ciudad`, `laboratorio`, `espacio`, `playa`. Son la base de todo; se reutilizan siempre que el guion lo permita.
+- **Fondos nuevos por video**: si el guion pide otro lugar (`Fondo: NUEVO — descripción`), se crea copiando [src/fondos/_Plantilla.tsx](src/fondos/_Plantilla.tsx) (trae las instrucciones y las reglas), se registra en `src/fondos/index.ts` y queda en la biblioteca para próximos videos. Mismo estilo que los existentes: pastel saturado, formas redondeadas, animación ambiental, sin contornos gruesos (esos son de los personajes).
+- **Fondos sin fallas** (obligatorio): cada capa cubre x −3300..3300 y se extiende hacia abajo hasta y ≈ 2200 (`<Dibujo>` ya trae ese tamaño); el cielo en `<EnPantalla>`; elementos repetidos con `repetir()`; `colorBase` = color del suelo; aleatorio con `random("semilla")`. Revisar en Studio → Fondos → **PruebaUnFondo** (cambiar `lugar` en las props) o `PruebaFondos` (todos): paneo ±1300, zoom 0.6 inclinado y zoom 2.6, sin ningún borde ni hueco.
 
 ## Estructura
 
 ```
-episodios/NNN-slug/     guion, notas, descripción/título/hashtags para publicar
-public/personajes/      arte extra de personajes (accesorios, imágenes de referencia)
-public/fondos/          fondos de escena
-public/musica/, sfx/    audio libre de derechos (anotar licencia/fuente)
-public/voces/NNN-slug/  audios de voz + json de Rhubarb
-src/personajes/         componentes React de cada personaje (poses, ojos, boca)
-src/fondos/             fondos por capas con parallax + catálogo (index.ts) + <Escenario>
-src/efectos/            explosión, polvo, mareo, signos, onomatopeyas, líneas de acción, destello, partículas
-src/componentes/escena/ motor de escena: cámara virtual, capas, <Actor> con movimientos
-src/componentes/texto/  subtítulos, gancho, tarjeta de dato, votación
-src/componentes/        PantallaBit, transiciones, Sfx, fuentes, diálogo/voz
-src/escenas/            demos y pruebas (DemoKit, PruebaFondos, hojas de personajes)
-scripts/                voces (ElevenLabs + Rhubarb) y sfx (ElevenLabs)
-src/episodios/          una composición por episodio
-herramientas/           binarios locales (Rhubarb, Piper) — no van en git
-out/                    renders — no van en git
+episodios/que-pasaria-si/<id>/  guion.md + lineas.json de cada "¿Qué pasaría si?"
+episodios/historias/<id>/       guion.md + lineas.json de cada historia
+HISTORIA.md                     continuidad de las historias (votos, hechos establecidos)
+public/voces/<id>/              audios de voz + json de Rhubarb (+ textos.json para saber qué cambió)
+public/sfx/                     efectos de sonido (ElevenLabs)
+src/episodios/                  un .tsx por episodio + index.ts (catálogo) + _plantillas/ (ejemplos de cada tipo)
+src/componentes/episodio/       motor: reglas.json, datos.ts (formato y validación), planificar.ts (tiempos), Episodio.tsx
+src/componentes/escena/         cámara virtual, capas, <Actor> con movimientos
+src/componentes/texto/          Subtitulos, Gancho, TarjetaDato, Votacion (Textos.tsx) · Cierre, Recapitulacion (Cierres.tsx)
+src/componentes/                PantallaBit, transiciones, Sfx, fuentes, dialogo
+src/personajes/                 Tito, Bit, Michi (SVG) — ficha en README.md
+src/fondos/                     fondos por capas + catálogo + <Escenario> + _Plantilla.tsx
+src/efectos/                    explosión, polvo, mareo, signos, onomatopeyas, líneas de acción, destello, partículas
+src/escenas/                    pruebas internas (DemoKit, PruebaFondos, hojas de personajes, pruebas de voz)
+scripts/                        episodio.mjs (crear/revisar/voces), voces.mjs, boca.mjs, sfx.mjs
+herramientas/                   Rhubarb (no va en git) · out/ renders (no van en git)
 ```
 
 ## Sistema de personajes
 
-- Elenco: **Tito** (el curioso, pregunta), **Bit** (robot sarcástico, explica), **Michi** (gato caótico, sufre las consecuencias y es quien "decide" en los videos interactivos). Tono juvenil y con humor. Ficha completa (personalidad, muletillas, voz, paleta, uso en código) en [src/personajes/README.md](src/personajes/README.md).
-- Estilo **2D plano (flat)** con contorno oscuro `#1F1B2E`, colores sólidos, fácil de leer en pantalla de celular.
-- Cada personaje es un **componente React que dibuja SVG** (`src/personajes/Tito.tsx`, `Bit.tsx`, `Michi.tsx`) con props `expresion`, `pose`, `boca`, `mirar`, `altura`, `semilla`, `voltear`. Las piezas compartidas (ojo, ceja, boca, brazo) están en `partes.tsx`; la tabla de expresiones en `util.ts`.
-- Animación **limitada**: parpadeo, respiración, cola, flotar y antena son automáticos; boca por formas Rhubarb (A–H, X); poses y expresiones se cambian por escena. Nada de animación cuadro a cuadro.
-- Para agregar una expresión o pose: añadirla al tipo en `tipos.ts`, a `EXPR` en `util.ts` (y a `OjoPantalla` en `Bit.tsx`) y a la tabla `POSES_*` de cada personaje. Revisar en las composiciones `HojaExpresiones`, `HojaBocas` y `PruebaPersonajes`.
+- Elenco: **Tito** (el curioso, pregunta e improvisa), **Bit** (robot sarcástico, da los datos), **Michi** (gato dramático, sufre las consecuencias). Tono juvenil y con humor. Ficha completa en [src/personajes/README.md](src/personajes/README.md).
+- Estilo **2D plano** con contorno `#1F1B2E`, colores sólidos, legible en celular.
+- Props: `expresion` (neutral, feliz, sorprendido, molesto, asustado, picaro), `pose` (normal, senalar, panico, pensar), `boca`, `mirar`, `altura`, `semilla`, `voltear`. Parpadeo, respiración, cola y antena son automáticos; boca por formas Rhubarb (A–H, X).
+- Para agregar una expresión o pose: tipo en `tipos.ts`, `EXPR` en `util.ts` (y `OjoPantalla` en `Bit.tsx`), tabla `POSES_*` de cada personaje; revisar en `HojaExpresiones` / `PruebaPersonajes` (hojas internas en 16:9, no se publican).
 
 ## Kit visual
 
-**Regla de ritmo: algo cambia en pantalla cada 2–3 segundos** (plano, acción, efecto, texto o escena). Nada de personajes hablando quietos frente a un fondo fijo. Al menos la mitad del video debe mostrar *lo que pasa* (el escenario, la consecuencia, la gráfica), no solo a quien lo cuenta.
+**Ritmo: algo cambia en pantalla cada 2–3 segundos** (plano, acción, efecto, texto o escena). Nada de personajes hablando quietos. Al menos la mitad del video muestra *lo que pasa*, no solo a quien lo cuenta.
 
-- **Escena y cámara** (`src/componentes/escena/`): `<Escenario lugar="ciudad" camara={[...]} sacudidas={[...]}>`. Coordenadas del mundo: piso en y = 0, centro en x = 0, arriba es negativo. Claves de cámara `{ f, x, y, zoom, rot, curva }` con curvas `suave | rapido | lineal | rebote | corte`; `plano("general" | "conjunto" | "medio" | "primer" | "detalle", { x, altura, vertical })` da los encuadres típicos. `sacudidas: [{ f, fuerza, dur }]` para impactos.
-- **Capas**: `<Capa p={1}>` es el plano de los personajes; p < 1 más lejos (se mueve menos), p > 1 primer término. `<EnPantalla>` no se mueve con la cámara.
-- **Actores**: `<Actor personaje="michi" x={...} altura={...} movimientos={[...]} congelado={{ desde }} entre={[desde, hasta]} />` + props del personaje. Movimientos encadenables: `entrar, salir, caminar, saltar, caer, volar, flotar, temblar, aparecer, desaparecer, rebotar` (cada uno con `desde`, su efecto se mantiene al terminar; para "reiniciar" a alguien después de volar, usar dos `<Actor>` con `entre`). `segun(frame, [[0, "neutral"], [60, "asustado"]])` para cambiar expresión/pose en el tiempo.
-- **Fondos** (`src/fondos/`, catálogo en `index.ts`): `cuarto`, `ciudad`, `laboratorio`, `espacio`, `playa`. Todos tienen animación ambiental (nubes, olas, monitores, estrellas, luces).
-- **Efectos** (`src/efectos/Efectos.tsx`): en el mundo (`<Capa>`): `Explosion`, `Polvo`, `EstrellasMareo`, `Signo` (!, ?, !?); en pantalla: `Onomatopeya`, `LineasAccion`, `Destello`, `Particulas` (nieve, confeti, chispas, burbujas).
-- **Textos** (`src/componentes/texto/Textos.tsx`): `Subtitulos` (bloques de 3 palabras con la palabra activa resaltada; `abajo` para bajarlos sobre gráficas), `Gancho` (cartel "¿QUÉ PASARÍA SI...?"), `TarjetaDato` (cuenta el número), `Votacion` (final A/B/C).
-- **Pantalla de Bit** (`PantallaBit`, `GraficaBarras`, `TextoTerminal`): escena propia para datos; entrar con zoom a la cara de Bit + transición `glitch`.
-- **Transiciones** (`transicion(nombre)`): `barrido` (la del canal), `glitch`, `iris`, `empujon`, `deslizar`, `cortina`, `fundido`.
-- **Sonido**: `<Sfx nombre="boom" desde={f} />`. Catálogo en `scripts/sfx.json`, generados con ElevenLabs (`npm run sfx`) → `public/sfx/`. Para uno nuevo: agregarlo al json y al tipo `NombreSfx`, correr `npm run sfx -- nombre`.
-- **Fuentes**: `FUENTE_TITULO` (Lilita One) y `FUENTE_TEXTO` (Nunito) en `src/componentes/fuentes.ts`.
-
-### Fondos sin fallas (obligatorio al crear o tocar un fondo)
-- Cada capa cubre de sobra: x de −3300 a 3300 y hasta y ≈ 2200 hacia abajo (usar `<Dibujo>`, que ya trae ese tamaño). Las capas lejanas siempre se extienden hacia abajo por debajo de las cercanas: así nunca queda un hueco entre capas al mover la cámara.
-- El cielo va en `<EnPantalla>` (está "infinitamente lejos").
-- Elementos que se repiten (faroles, ventanas) con `repetir()` a lo largo de todo el ancho.
-- `colorBase` del fondo parecido al cielo/pared (es lo que se vería si algo fallara).
-- Registrar el fondo en `src/fondos/index.ts` y **revisarlo con `PruebaFondosVertical` y `PruebaFondosHorizontal`** (paneo largo, zoom 0.6 inclinado y zoom 2.6) antes de usarlo.
+- **Escena y cámara**: `<Escenario lugar="ciudad" camara={[...]} sacudidas={[...]}>`. Mundo: piso y = 0, centro x = 0, arriba negativo. Claves `{ f, x, y, zoom, rot, curva }` (curvas `suave | rapido | lineal | rebote | corte`); `plano("general" | "conjunto" | "medio" | "primer" | "detalle", { x, altura })` da encuadres típicos. `sacudidas: [{ f, fuerza, dur }]`.
+- **Capas**: `<Capa p={1}>` plano de los personajes; p < 1 más lejos, p > 1 primer término. `<EnPantalla>` fijo.
+- **Actores**: `<Actor personaje="michi" x altura movimientos congelado={{ desde }} entre={[desde, hasta]} />` + props del personaje. Movimientos: `entrar, salir, caminar, saltar, caer, volar, flotar, temblar, aparecer, desaparecer, rebotar`. `segun(frame, [[0, "neutral"], [g.t("03"), "asustado"]])` cambia expresión/pose en el tiempo.
+- **Efectos**: en el mundo (`<Capa>`): `Explosion`, `Polvo`, `EstrellasMareo`, `Signo`; en pantalla: `Onomatopeya`, `LineasAccion`, `Destello`, `Particulas` (nieve, confeti, chispas, burbujas).
+- **Textos**: `Gancho` (con `etiqueta` configurable), `TarjetaDato` (cuenta el número), `Votacion` (2–3 opciones; solo historias), `Cierre` (solo qps), `Recapitulacion` (historias parte 2+). Subtítulos automáticos.
+- **Pantalla de Bit** (`PantallaBit`, `GraficaBarras`, `TextoTerminal`): ocupa toda la pantalla; usarla como corte de unos segundos dentro de una escena (ver `consecuencia-1` del ejemplo qps) y marcar la escena con `subtitulosAbajo`.
+- **Transiciones** (en `lineas.json`): `barrido` (la del canal), `glitch`, `iris`, `empujon`, `deslizar`, `cortina`, `fundido`. Duraciones en `reglas.json`.
+- **Sonido**: `<Sfx nombre="boom" desde={g.t("04")} />`. Catálogo: boom, whoosh, pop, boing, golpe, congelar, glitch, ding, barrido, mareo, tension, voto (`scripts/sfx.json`; nuevo: agregarlo al json y a `NombreSfx`, `npm run sfx -- nombre`).
+- **Fuentes**: `FUENTE_TITULO` (Lilita One), `FUENTE_TEXTO` (Nunito).
 
 ## Reglas
 
-- **Todo original**: nada de personajes, música, logos o arte de terceros con derechos. Música y efectos solo de fuentes libres de derechos, anotando la fuente.
-- Los guiones deben aportar algo propio (datos, humor, giro). YouTube penaliza contenido repetitivo producido en masa.
-- Datos científicos o históricos en los guiones: verificarlos; si es especulación, que el guion lo diga.
-- Claves de API (ElevenLabs, etc.) solo en `.env`, nunca en el código ni en git.
-- Componentes en TypeScript; seguir las skills de Remotion instaladas en `.claude/skills/` (empezar por `remotion-best-practices`).
-- Animaciones siempre con `useCurrentFrame()` / `interpolate()` / `spring()` — nunca CSS animations ni `setTimeout` (no se renderizan bien).
+- **Todo original**: nada de personajes, música, logos o arte de terceros. Audio solo de fuentes libres o generado.
+- Los guiones aportan algo propio (datos, humor, giro). Datos científicos verificados; si es especulación, el guion lo dice.
+- Claves de API solo en `.env` (ver `.env.example`), nunca en código ni git. ElevenLabs: con plan gratis no hay uso comercial; para monetizar hace falta Starter o superior.
+- TypeScript; seguir las skills de Remotion en `.claude/skills/` (`remotion-best-practices`).
+- Animación siempre con `useCurrentFrame()` / `interpolate()` / `spring()` — nunca CSS animations, `setTimeout` ni `Math.random`.
+- `npm run lint` debe pasar antes de cada commit.
 
 ## Comandos
 
 ```bash
-npm run dev                                   # Remotion Studio (vista previa)
-npx remotion render <id> out/<archivo>.mp4    # render de una composición
-npm run lint                                  # eslint + tsc
+npm run dev                                          # Remotion Studio
+npm run episodio -- nuevo qps|historia <slug> "Título"
+npm run episodio -- revisar <id>                     # duración por escena (también qps-000-plantilla / hist-000-plantilla)
+npm run episodio -- voces <id> [--solo 03,07] [--rehacer]
+npm run episodio -- lista
+npx remotion still <id> out/x.png --frame=N --scale=0.5
+npx remotion render <id> out/<id>.mp4
+npm run lint                                         # eslint + tsc
+npm run voces -- probar|elegir|listar                # gestión de voces (scripts/voces.json)
+npm run sfx -- [nombre] [--rehacer]
 ```
 
-## Decisiones pendientes
+## Estado
 
-- [ ] Nombre del canal y estilo visual (paleta, tipografía).
-- [x] Personajes principales: Tito, Bit y Michi (versión 1, a validar en el piloto).
-- [x] Proveedor de voz: **ElevenLabs** (`eleven_multilingual_v2`). Voces: Tito = Will, Bit = Daniel (+ filtro robótico), Michi = Laura — IDs y ajustes en `scripts/voces.json`. Para cambiar una: `npm run voces -- probar <personaje>`, escuchar en `PruebaVoces`, `npm run voces -- elegir`.
-- [x] Instalar Rhubarb Lip Sync en `herramientas/` (v1.14.0, reconocedor `phonetic` porque el otro solo entiende inglés).
-- [x] Kit visual: fondos, cámara, acciones, efectos, textos, transiciones y sfx (demo en `DemoKitVertical` / `DemoKitHorizontal`).
+- [x] Personajes Tito, Bit y Michi (v1).
+- [x] Voz: ElevenLabs `eleven_multilingual_v2` — Tito = Will, Bit = Daniel (+ filtro robótico), Michi = Laura (`scripts/voces.json`).
+- [x] Rhubarb Lip Sync v1.14.0 (reconocedor `phonetic`).
+- [x] Kit visual, 5 fondos base, 12 sfx (demo en `DemoKit`).
+- [x] Motor de episodios con tiempos automáticos, dos tipos de video y plantillas.
+- [ ] Nombre del canal.
 - [ ] Primer episodio piloto.
 
 ## Modelo recomendado
 
-- **Opus**: diseño del sistema de personajes, guiones, decisiones de estructura, errores difíciles.
-- **Sonnet**: producción del día a día (armar escenas, ajustes, renders).
+- **Opus**: guiones, fondos nuevos, decisiones de estructura, errores difíciles.
+- **Sonnet**: producción del día a día (animar escenas a partir de un guion ya cerrado, ajustes, renders).

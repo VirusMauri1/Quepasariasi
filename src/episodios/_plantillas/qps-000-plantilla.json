@@ -1,0 +1,63 @@
+{
+  "id": "qps-000-plantilla",
+  "tipo": "que-pasaria-si",
+  "titulo": "¿Qué pasaría si la Luna desapareciera?",
+  "escenas": [
+    {
+      "id": "gancho",
+      "fondo": "cuarto",
+      "antes": 0.4,
+      "transicion": "barrido",
+      "lineas": [
+        { "id": "01", "personaje": "tito", "texto": "¿Y si mañana la Luna simplemente… desapareciera?" },
+        { "id": "02", "personaje": "michi", "texto": "Ay no. Ya empezó." }
+      ]
+    },
+    {
+      "id": "planteamiento",
+      "fondo": "laboratorio",
+      "transicion": "glitch",
+      "lineas": [
+        { "id": "03", "personaje": "bit", "texto": "Calculando. La Luna pesa setenta y tres trillones de millones de toneladas. No es algo que se pierda en el sillón." },
+        { "id": "04", "personaje": "tito", "texto": "¡Entonces alguien se la robó!" }
+      ]
+    },
+    {
+      "id": "consecuencia-1",
+      "fondo": "playa",
+      "transicion": "deslizar",
+      "subtitulosAbajo": true,
+      "lineas": [
+        { "id": "05", "personaje": "bit", "texto": "Primera consecuencia: las mareas bajarían a un tercio. Adiós, olas gigantes." },
+        { "id": "06", "personaje": "michi", "texto": "¿Y los surfistas qué? ¿Surfean charcos?" }
+      ]
+    },
+    {
+      "id": "consecuencia-2",
+      "fondo": "ciudad",
+      "transicion": "empujon",
+      "lineas": [
+        { "id": "07", "personaje": "bit", "texto": "Segunda: las noches serían oscurísimas. Sin luz de luna, muchos animales se desorientarían." },
+        { "id": "08", "personaje": "tito", "texto": "O sea que los búhos tendrían que usar linterna." }
+      ]
+    },
+    {
+      "id": "giro",
+      "fondo": "espacio",
+      "transicion": "iris",
+      "lineas": [
+        { "id": "09", "personaje": "bit", "texto": "Y lo peor: la Tierra empezaría a tambalearse sobre su eje. Las estaciones se volverían locas." },
+        { "id": "10", "personaje": "michi", "texto": "¿Verano en diciembre y nieve en la playa? ¡Me niego!" }
+      ]
+    },
+    {
+      "id": "remate",
+      "fondo": "cuarto",
+      "despues": 3.2,
+      "lineas": [
+        { "id": "11", "personaje": "tito", "texto": "Bueno, ya decidí. La Luna se queda." },
+        { "id": "12", "personaje": "michi", "texto": "Como si fuera tuya." }
+      ]
+    }
+  ]
+}

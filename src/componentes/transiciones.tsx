@@ -6,6 +6,7 @@ import { iris } from "@remotion/transitions/iris";
 import { pushCut } from "@remotion/transitions/push-cut";
 import { slide } from "@remotion/transitions/slide";
 import { wipe } from "@remotion/transitions/wipe";
+import reglas from "./episodio/reglas.json";
 import { AMARILLO, TINTA } from "./fuentes";
 
 // ---------- Barrido de franjas (transición propia del canal) ----------
@@ -112,24 +113,26 @@ export const transicion = (
   nombre: NombreTransicion,
   { dur, ancho = 1080, alto = 1920 }: { dur?: number; ancho?: number; alto?: number } = {},
 ): { presentation: TransitionPresentation<Record<string, unknown>>; timing: TransitionTiming } => {
-  const lineal = (d: number) => linearTiming({ durationInFrames: dur ?? d });
-  const elastico = (d: number) => springTiming({ durationInFrames: dur ?? d, config: { damping: 200 } });
+  // Duraciones por defecto en src/componentes/episodio/reglas.json (las usa también scripts/episodio.mjs)
+  const d0 = dur ?? reglas.transiciones[nombre];
+  const lineal = () => linearTiming({ durationInFrames: d0 });
+  const elastico = () => springTiming({ durationInFrames: d0, config: { damping: 200 } });
   const como = <T extends Record<string, unknown>>(p: TransitionPresentation<T>) => p as unknown as TransitionPresentation<Record<string, unknown>>;
   switch (nombre) {
     case "barrido":
-      return { presentation: como(barrido()), timing: lineal(22) };
+      return { presentation: como(barrido()), timing: lineal() };
     case "fundido":
-      return { presentation: como(fade()), timing: lineal(14) };
+      return { presentation: como(fade()), timing: lineal() };
     case "deslizar":
-      return { presentation: como(slide({ direction: "from-right" })), timing: elastico(18) };
+      return { presentation: como(slide({ direction: "from-right" })), timing: elastico() };
     case "empujon":
-      return { presentation: como(pushCut({ flashColor: "#FFFFFF", flashOpacity: 0.7 })), timing: lineal(16) };
+      return { presentation: como(pushCut({ flashColor: "#FFFFFF", flashOpacity: 0.7 })), timing: lineal() };
     case "iris":
-      return { presentation: como(iris({ width: ancho, height: alto })), timing: lineal(20) };
+      return { presentation: como(iris({ width: ancho, height: alto })), timing: lineal() };
     case "cortina":
-      return { presentation: como(wipe({ direction: "from-left" })), timing: lineal(18) };
+      return { presentation: como(wipe({ direction: "from-left" })), timing: lineal() };
     case "glitch":
     default:
-      return { presentation: como(glitch()), timing: lineal(14) };
+      return { presentation: como(glitch()), timing: lineal() };
   }
 };

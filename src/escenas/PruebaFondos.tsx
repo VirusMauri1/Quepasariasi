@@ -11,7 +11,7 @@ const SEG = 150;
  * Control de calidad de fondos: cada fondo con la cámara llevada a los extremos
  * (paneo largo, alejarse mucho, acercarse mucho, inclinar). No debe verse ningún borde ni hueco.
  */
-const TramoFondo: React.FC<{ lugar: NombreFondo }> = ({ lugar }) => {
+export const TramoFondo: React.FC<{ lugar: NombreFondo }> = ({ lugar }) => {
   const { height, width } = useVideoConfig();
   const vertical = height > width;
   const y = vertical ? -470 : -400;
@@ -46,4 +46,5 @@ export const PruebaFondos: React.FC = () => (
   </Series>
 );
 
+export const DURACION_TRAMO_FONDO = SEG;
 export const DURACION_PRUEBA_FONDOS = SEG * Object.keys(FONDOS).length;

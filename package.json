@@ -32,7 +32,8 @@
     "lint": "eslint src && tsc",
     "voces": "node scripts/voces.mjs",
     "boca": "node scripts/boca.mjs",
-    "sfx": "node scripts/sfx.mjs"
+    "sfx": "node scripts/sfx.mjs",
+    "episodio": "node scripts/episodio.mjs"
   },
   "allowScripts": {
     "esbuild": false

@@ -1,0 +1,21 @@
+{
+  "_nota": "Reglas de tiempo compartidas por el motor de episodios (TS) y scripts/episodio.mjs. Cambiar aquí cambia ambos.",
+  "fps": 30,
+  "ancho": 1080,
+  "alto": 1920,
+  "duracionMinima": 45,
+  "duracionMaxima": 90,
+  "antes": 0.5,
+  "despues": 0.4,
+  "pausa": 0.25,
+  "palabrasPorSegundo": { "tito": 2.4, "bit": 2.0, "michi": 2.6 },
+  "transiciones": {
+    "barrido": 22,
+    "fundido": 14,
+    "deslizar": 18,
+    "empujon": 16,
+    "iris": 20,
+    "cortina": 18,
+    "glitch": 14
+  }
+}

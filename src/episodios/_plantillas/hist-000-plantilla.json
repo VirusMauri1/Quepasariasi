@@ -1,0 +1,57 @@
+{
+  "id": "hist-000-plantilla",
+  "tipo": "historia",
+  "titulo": "El portal del refri — Parte 2",
+  "anterior": { "resumen": "Tito encontró un portal brillante dentro del refri.", "ganadora": "B · Entrar al portal", "porcentaje": 64 },
+  "votacion": {
+    "pregunta": "¿QUÉ HACE TITO?",
+    "opciones": ["Tocar el botón rojo", "Seguir al gato gigante", "Volver por Michi"]
+  },
+  "escenas": [
+    {
+      "id": "recapitulacion",
+      "fondo": "cuarto",
+      "antes": 0.3,
+      "transicion": "barrido",
+      "lineas": [
+        { "id": "01", "personaje": "michi", "texto": "Ustedes votaron que Tito entrara al portal del refri. Gracias, eh. Muy amables." }
+      ]
+    },
+    {
+      "id": "llegada",
+      "fondo": "espacio",
+      "transicion": "glitch",
+      "lineas": [
+        { "id": "02", "personaje": "tito", "texto": "¡Wow! ¡Estoy flotando! ¡Esto es lo mejor que me ha pasado!" },
+        { "id": "03", "personaje": "bit", "texto": "Advertencia: oxígeno disponible, cuatro minutos. Sugiero dejar de gritar." }
+      ]
+    },
+    {
+      "id": "problema",
+      "fondo": "laboratorio",
+      "transicion": "empujon",
+      "lineas": [
+        { "id": "04", "personaje": "tito", "texto": "Bit, ¿qué es ese botón rojo enorme que dice no tocar?" },
+        { "id": "05", "personaje": "bit", "texto": "Es exactamente lo que dice. Un botón que no se toca." },
+        { "id": "06", "personaje": "tito", "texto": "Sí, pero… ¿y si lo toco un poquito?" }
+      ]
+    },
+    {
+      "id": "suspenso",
+      "fondo": "laboratorio",
+      "despues": 0.6,
+      "transicion": "fundido",
+      "lineas": [
+        { "id": "07", "personaje": "bit", "texto": "Detecto algo enorme acercándose. Tiene bigotes. Y hambre." },
+        { "id": "08", "personaje": "tito", "texto": "¡Bit, decide tú!" },
+        { "id": "09", "personaje": "bit", "texto": "No. Que decidan ellos." }
+      ]
+    },
+    {
+      "id": "votacion",
+      "fondo": "laboratorio",
+      "minimo": 6,
+      "lineas": []
+    }
+  ]
+}
