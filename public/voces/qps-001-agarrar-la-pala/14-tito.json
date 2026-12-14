@@ -1,0 +1,33 @@
+{
+  "metadata": {
+    "soundFile": "voces/qps-001-agarrar-la-pala/14-tito.mp3",
+    "duration": 0.83
+  },
+  "mouthCues": [
+    {
+      "start": 0,
+      "end": 0.02,
+      "value": "X"
+    },
+    {
+      "start": 0.02,
+      "end": 0.09,
+      "value": "B"
+    },
+    {
+      "start": 0.09,
+      "end": 0.16,
+      "value": "E"
+    },
+    {
+      "start": 0.16,
+      "end": 0.51,
+      "value": "B"
+    },
+    {
+      "start": 0.51,
+      "end": 0.83,
+      "value": "X"
+    }
+  ]
+}

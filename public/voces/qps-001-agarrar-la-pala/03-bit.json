@@ -1,0 +1,143 @@
+{
+  "metadata": {
+    "soundFile": "voces/qps-001-agarrar-la-pala/03-bit.mp3",
+    "duration": 4.65
+  },
+  "mouthCues": [
+    {
+      "start": 0,
+      "end": 0.01,
+      "value": "X"
+    },
+    {
+      "start": 0.01,
+      "end": 0.24,
+      "value": "B"
+    },
+    {
+      "start": 0.24,
+      "end": 0.31,
+      "value": "E"
+    },
+    {
+      "start": 0.31,
+      "end": 0.45,
+      "value": "F"
+    },
+    {
+      "start": 0.45,
+      "end": 0.73,
+      "value": "B"
+    },
+    {
+      "start": 0.73,
+      "end": 1.21,
+      "value": "X"
+    },
+    {
+      "start": 1.21,
+      "end": 1.33,
+      "value": "B"
+    },
+    {
+      "start": 1.33,
+      "end": 1.4,
+      "value": "C"
+    },
+    {
+      "start": 1.4,
+      "end": 1.82,
+      "value": "B"
+    },
+    {
+      "start": 1.82,
+      "end": 1.89,
+      "value": "F"
+    },
+    {
+      "start": 1.89,
+      "end": 2.1,
+      "value": "E"
+    },
+    {
+      "start": 2.1,
+      "end": 2.24,
+      "value": "F"
+    },
+    {
+      "start": 2.24,
+      "end": 2.74,
+      "value": "X"
+    },
+    {
+      "start": 2.74,
+      "end": 2.79,
+      "value": "B"
+    },
+    {
+      "start": 2.79,
+      "end": 2.83,
+      "value": "E"
+    },
+    {
+      "start": 2.83,
+      "end": 2.9,
+      "value": "G"
+    },
+    {
+      "start": 2.9,
+      "end": 2.97,
+      "value": "C"
+    },
+    {
+      "start": 2.97,
+      "end": 3.11,
+      "value": "B"
+    },
+    {
+      "start": 3.11,
+      "end": 3.32,
+      "value": "C"
+    },
+    {
+      "start": 3.32,
+      "end": 3.53,
+      "value": "B"
+    },
+    {
+      "start": 3.53,
+      "end": 3.74,
+      "value": "C"
+    },
+    {
+      "start": 3.74,
+      "end": 3.81,
+      "value": "F"
+    },
+    {
+      "start": 3.81,
+      "end": 3.95,
+      "value": "A"
+    },
+    {
+      "start": 3.95,
+      "end": 4.03,
+      "value": "E"
+    },
+    {
+      "start": 4.03,
+      "end": 4.1,
+      "value": "C"
+    },
+    {
+      "start": 4.1,
+      "end": 4.31,
+      "value": "B"
+    },
+    {
+      "start": 4.31,
+      "end": 4.65,
+      "value": "X"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "metadata": {
+    "soundFile": "voces/qps-001-agarrar-la-pala/07-tito.mp3",
+    "duration": 1.9
+  },
+  "mouthCues": [
+    {
+      "start": 0,
+      "end": 0.05,
+      "value": "X"
+    },
+    {
+      "start": 0.05,
+      "end": 0.15,
+      "value": "B"
+    },
+    {
+      "start": 0.15,
+      "end": 0.22,
+      "value": "F"
+    },
+    {
+      "start": 0.22,
+      "end": 0.3,
+      "value": "A"
+    },
+    {
+      "start": 0.3,
+      "end": 0.52,
+      "value": "D"
+    },
+    {
+      "start": 0.52,
+      "end": 0.57,
+      "value": "E"
+    },
+    {
+      "start": 0.57,
+      "end": 0.75,
+      "value": "F"
+    },
+    {
+      "start": 0.75,
+      "end": 0.83,
+      "value": "A"
+    },
+    {
+      "start": 0.83,
+      "end": 0.97,
+      "value": "C"
+    },
+    {
+      "start": 0.97,
+      "end": 1.04,
+      "value": "B"
+    },
+    {
+      "start": 1.04,
+      "end": 1.11,
+      "value": "F"
+    },
+    {
+      "start": 1.11,
+      "end": 1.19,
+      "value": "A"
+    },
+    {
+      "start": 1.19,
+      "end": 1.28,
+      "value": "F"
+    },
+    {
+      "start": 1.28,
+      "end": 1.63,
+      "value": "D"
+    },
+    {
+      "start": 1.63,
+      "end": 1.7,
+      "value": "B"
+    },
+    {
+      "start": 1.7,
+      "end": 1.9,
+      "value": "X"
+    }
+  ]
+}

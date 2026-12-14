@@ -1,0 +1,213 @@
+{
+  "metadata": {
+    "soundFile": "voces/qps-001-agarrar-la-pala/05-bit.mp3",
+    "duration": 6.74
+  },
+  "mouthCues": [
+    {
+      "start": 0,
+      "end": 0.27,
+      "value": "B"
+    },
+    {
+      "start": 0.27,
+      "end": 0.34,
+      "value": "C"
+    },
+    {
+      "start": 0.34,
+      "end": 0.48,
+      "value": "E"
+    },
+    {
+      "start": 0.48,
+      "end": 0.76,
+      "value": "B"
+    },
+    {
+      "start": 0.76,
+      "end": 1.2,
+      "value": "X"
+    },
+    {
+      "start": 1.2,
+      "end": 1.26,
+      "value": "B"
+    },
+    {
+      "start": 1.26,
+      "end": 1.6,
+      "value": "C"
+    },
+    {
+      "start": 1.6,
+      "end": 1.74,
+      "value": "B"
+    },
+    {
+      "start": 1.74,
+      "end": 1.82,
+      "value": "A"
+    },
+    {
+      "start": 1.82,
+      "end": 2,
+      "value": "D"
+    },
+    {
+      "start": 2,
+      "end": 2.05,
+      "value": "C"
+    },
+    {
+      "start": 2.05,
+      "end": 2.3,
+      "value": "B"
+    },
+    {
+      "start": 2.3,
+      "end": 2.74,
+      "value": "X"
+    },
+    {
+      "start": 2.74,
+      "end": 2.81,
+      "value": "B"
+    },
+    {
+      "start": 2.81,
+      "end": 2.88,
+      "value": "A"
+    },
+    {
+      "start": 2.88,
+      "end": 2.95,
+      "value": "B"
+    },
+    {
+      "start": 2.95,
+      "end": 3.02,
+      "value": "A"
+    },
+    {
+      "start": 3.02,
+      "end": 3.1,
+      "value": "D"
+    },
+    {
+      "start": 3.1,
+      "end": 3.18,
+      "value": "A"
+    },
+    {
+      "start": 3.18,
+      "end": 3.23,
+      "value": "E"
+    },
+    {
+      "start": 3.23,
+      "end": 3.84,
+      "value": "B"
+    },
+    {
+      "start": 3.84,
+      "end": 3.91,
+      "value": "C"
+    },
+    {
+      "start": 3.91,
+      "end": 4.06,
+      "value": "A"
+    },
+    {
+      "start": 4.06,
+      "end": 4.42,
+      "value": "X"
+    },
+    {
+      "start": 4.42,
+      "end": 4.49,
+      "value": "B"
+    },
+    {
+      "start": 4.49,
+      "end": 4.7,
+      "value": "F"
+    },
+    {
+      "start": 4.7,
+      "end": 4.77,
+      "value": "G"
+    },
+    {
+      "start": 4.77,
+      "end": 4.91,
+      "value": "B"
+    },
+    {
+      "start": 4.91,
+      "end": 5.05,
+      "value": "C"
+    },
+    {
+      "start": 5.05,
+      "end": 5.19,
+      "value": "B"
+    },
+    {
+      "start": 5.19,
+      "end": 5.26,
+      "value": "C"
+    },
+    {
+      "start": 5.26,
+      "end": 5.33,
+      "value": "F"
+    },
+    {
+      "start": 5.33,
+      "end": 5.54,
+      "value": "B"
+    },
+    {
+      "start": 5.54,
+      "end": 5.68,
+      "value": "E"
+    },
+    {
+      "start": 5.68,
+      "end": 5.82,
+      "value": "F"
+    },
+    {
+      "start": 5.82,
+      "end": 5.89,
+      "value": "B"
+    },
+    {
+      "start": 5.89,
+      "end": 6.03,
+      "value": "D"
+    },
+    {
+      "start": 6.03,
+      "end": 6.1,
+      "value": "H"
+    },
+    {
+      "start": 6.1,
+      "end": 6.17,
+      "value": "C"
+    },
+    {
+      "start": 6.17,
+      "end": 6.38,
+      "value": "B"
+    },
+    {
+      "start": 6.38,
+      "end": 6.74,
+      "value": "X"
+    }
+  ]
+}

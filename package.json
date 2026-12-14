@@ -33,7 +33,8 @@
     "voces": "node scripts/voces.mjs",
     "boca": "node scripts/boca.mjs",
     "sfx": "node scripts/sfx.mjs",
-    "episodio": "node scripts/episodio.mjs"
+    "episodio": "node scripts/episodio.mjs",
+    "normalizar": "node scripts/normalizar.mjs"
   },
   "allowScripts": {
     "esbuild": false

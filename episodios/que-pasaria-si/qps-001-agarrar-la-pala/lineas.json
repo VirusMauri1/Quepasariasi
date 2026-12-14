@@ -1,0 +1,87 @@
+{
+  "id": "qps-001-agarrar-la-pala",
+  "tipo": "que-pasaria-si",
+  "titulo": "¿Qué pasaría si dejaras los reels y agarraras la pala?",
+  "escenas": [
+    {
+      "id": "gancho",
+      "fondo": "cuarto",
+      "antes": 0.4,
+      "transicion": "barrido",
+      "despues": 0.8,
+      "lineas": [
+        { "id": "01", "personaje": "tito", "texto": "¿Y si dejo los reels… y agarro la pala?" }
+      ]
+    },
+    {
+      "id": "planteamiento",
+      "fondo": "cuarto",
+      "transicion": "glitch",
+      "subtitulosAbajo": true,
+      "despues": 0.5,
+      "lineas": [
+        { "id": "02", "personaje": "bit", "texto": "Pasamos más de dos horas diarias en redes. Un mes al año, deslizando." }
+      ]
+    },
+    {
+      "id": "dia-1",
+      "fondo": "cuarto",
+      "transicion": "barrido",
+      "lineas": [
+        { "id": "03", "personaje": "bit", "texto": "Día uno: sales del cuarto. Tu familia te creía un mueble." },
+        { "id": "04", "personaje": "michi", "texto": "¡AAAH! ¡El mueble camina!" }
+      ]
+    },
+    {
+      "id": "dia-2-3",
+      "fondo": "obra",
+      "transicion": "barrido",
+      "lineas": [
+        { "id": "05", "personaje": "bit", "texto": "Día dos: agarras la pala. Tus manos de deslizar sufren daños estructurales." },
+        { "id": "06", "personaje": "bit", "texto": "Día tres: el sol no tiene filtro.", "pausaAntes": 0.5 },
+        { "id": "07", "personaje": "tito", "texto": "¡Y el pasto está en 4K!" }
+      ]
+    },
+    {
+      "id": "dia-5-7",
+      "fondo": "obra",
+      "transicion": "barrido",
+      "lineas": [
+        { "id": "08", "personaje": "bit", "texto": "Día cinco: jornada de ocho horas." },
+        { "id": "09", "personaje": "tito", "texto": "¿Y el botón de omitir?" },
+        { "id": "10", "personaje": "bit", "texto": "Día siete: primer sueldo. No es moneda de videojuego… y sí paga la luz." }
+      ]
+    },
+    {
+      "id": "dia-15",
+      "fondo": "ciudad",
+      "transicion": "barrido",
+      "lineas": [
+        { "id": "11", "personaje": "bit", "texto": "Día quince: ya no eres una suscripción mensual. Eres un hijo funcional." },
+        { "id": "12", "personaje": "michi", "texto": "¡Ese es mi humano!" }
+      ]
+    },
+    {
+      "id": "giro",
+      "subtitulosAbajo": true,
+      "fondo": "ciudad",
+      "transicion": "glitch",
+      "lineas": [
+        { "id": "13", "personaje": "bit", "texto": "Día treinta: consigues novia. Científicamente improbable." },
+        { "id": "14", "personaje": "tito", "texto": "¡Oye!" },
+        { "id": "15", "personaje": "bit", "texto": "Día trescientos sesenta y cinco: casa, carro y estabilidad." }
+      ]
+    },
+    {
+      "id": "remate",
+      "fondo": "cuarto",
+      "antes": 0.8,
+      "despues": 3.2,
+      "lineas": [
+        { "id": "16", "personaje": "michi", "texto": "Tranquilo. No va a pasar." },
+        { "id": "17", "personaje": "bit", "texto": "Llevas un minuto viendo un video sobre agarrar la pala… en vez de agarrarla." },
+        { "id": "18", "personaje": "michi", "texto": "Desliza, campeón. No te vayas a cansar." }
+      ]
+    }
+  ]
+}

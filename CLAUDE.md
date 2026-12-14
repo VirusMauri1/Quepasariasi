@@ -42,12 +42,13 @@ Subtítulos grandes quemados siempre (mucha gente ve sin sonido). Las reglas de 
    - **Los tiempos nunca se escriben a mano**: las escenas se alargan solas según los audios y las transiciones no tapan diálogo. Dentro de una escena todo se ancla a las líneas con `useGuion()`: `g.t("05", 10)` (inicio de la línea 05 + 10 frames), `g.fin("05")`, `g.boca("bit")`, `g.habla("tito")`, `g.salida` (inicio de la transición de salida), `g.duracion`.
    - Voces, subtítulos, transiciones y aviso de duración los pone `<Episodio>`: la escena solo dibuja fondo, personajes, efectos, textos y sfx.
 6. **Revisión** en Studio (`npm run dev`) y control visual con fotogramas sueltos (`npx remotion still <id> out/x.png --frame=N --scale=0.5`) antes del render final.
-7. **Render**: `npx remotion render <id> out/<id>.mp4`.
+7. **Render**: `npx remotion render <id> out/<id>.mp4` y después `npm run normalizar -- out/<id>.mp4` (deja el audio en −14 LUFS, el nivel de TikTok/Reels/Shorts, sin picos que saturen).
 8. Rellenar la sección Publicación del guion. Historias: tras publicar, anotar en `HISTORIA.md` las opciones, la ganadora (con %) y los hechos establecidos.
 
 ## Fondos
 
 - **Biblioteca base** (`src/fondos/`, catálogo en `index.ts`): `cuarto`, `ciudad`, `laboratorio`, `espacio`, `playa`. Son la base de todo; se reutilizan siempre que el guion lo permita.
+- **Fondos agregados por videos**: `obra` (obra en construcción con grúas y tierra; qps-001).
 - **Fondos nuevos por video**: si el guion pide otro lugar (`Fondo: NUEVO — descripción`), se crea copiando [src/fondos/_Plantilla.tsx](src/fondos/_Plantilla.tsx) (trae las instrucciones y las reglas), se registra en `src/fondos/index.ts` y queda en la biblioteca para próximos videos. Mismo estilo que los existentes: pastel saturado, formas redondeadas, animación ambiental, sin contornos gruesos (esos son de los personajes).
 - **Fondos sin fallas** (obligatorio): cada capa cubre x −3300..3300 y se extiende hacia abajo hasta y ≈ 2200 (`<Dibujo>` ya trae ese tamaño); el cielo en `<EnPantalla>`; elementos repetidos con `repetir()`; `colorBase` = color del suelo; aleatorio con `random("semilla")`. Revisar en Studio → Fondos → **PruebaUnFondo** (cambiar `lugar` en las props) o `PruebaFondos` (todos): paneo ±1300, zoom 0.6 inclinado y zoom 2.6, sin ningún borde ni hueco.
 
@@ -63,12 +64,14 @@ src/episodios/                  un .tsx por episodio + index.ts (catálogo) + _p
 src/componentes/episodio/       motor: reglas.json, datos.ts (formato y validación), planificar.ts (tiempos), Episodio.tsx
 src/componentes/escena/         cámara virtual, capas, <Actor> con movimientos
 src/componentes/texto/          Subtitulos, Gancho, TarjetaDato, Votacion (Textos.tsx) · Cierre, Recapitulacion (Cierres.tsx)
+                                · CartelDia, Sello, BotonOmitir, SolSinFiltro, Corazones, MonedaTachada, FlechaDeslizar, Noche (Carteles.tsx)
 src/componentes/                PantallaBit, transiciones, Sfx, fuentes, dialogo
 src/personajes/                 Tito, Bit, Michi (SVG) — ficha en README.md
 src/fondos/                     fondos por capas + catálogo + <Escenario> + _Plantilla.tsx
 src/efectos/                    explosión, polvo, mareo, signos, onomatopeyas, líneas de acción, destello, partículas
+src/objetos/                    props del mundo (celular, pala, casco, lentes, flor, billete, foco, casa, carro…) + enCuerpo() para ponerlos en la mano/cabeza
 src/escenas/                    pruebas internas (DemoKit, PruebaFondos, hojas de personajes, pruebas de voz)
-scripts/                        episodio.mjs (crear/revisar/voces), voces.mjs, boca.mjs, sfx.mjs
+scripts/                        episodio.mjs (crear/revisar/voces), voces.mjs, boca.mjs, sfx.mjs, normalizar.mjs
 herramientas/                   Rhubarb (no va en git) · out/ renders (no van en git)
 ```
 
@@ -88,6 +91,8 @@ herramientas/                   Rhubarb (no va en git) · out/ renders (no van e
 - **Actores**: `<Actor personaje="michi" x altura movimientos congelado={{ desde }} entre={[desde, hasta]} />` + props del personaje. Movimientos: `entrar, salir, caminar, saltar, caer, volar, flotar, temblar, aparecer, desaparecer, rebotar`. `segun(frame, [[0, "neutral"], [g.t("03"), "asustado"]])` cambia expresión/pose en el tiempo.
 - **Efectos**: en el mundo (`<Capa>`): `Explosion`, `Polvo`, `EstrellasMareo`, `Signo`; en pantalla: `Onomatopeya`, `LineasAccion`, `Destello`, `Particulas` (nieve, confeti, chispas, burbujas).
 - **Textos**: `Gancho` (con `etiqueta` configurable), `TarjetaDato` (cuenta el número), `Votacion` (2–3 opciones; solo historias), `Cierre` (solo qps), `Recapitulacion` (historias parte 2+). Subtítulos automáticos.
+- **Carteles** (`Carteles.tsx`): `CartelDia` (formato "Día 1, Día 2…", la hoja se arranca), `Sello` (sí/no), `BotonOmitir`, `SolSinFiltro`, `Corazones`, `MonedaTachada`, `FlechaDeslizar`, `Noche` (oscurece la escena).
+- **Objetos** (`src/objetos/Objetos.tsx`): props con contorno para dibujar en `<Capa><Dibujo>`. `enCuerpo(actor, PUNTOS_TITO.manoDer.normal)` da el punto del mundo de una mano/cabeza; si el actor se mueve, mover el objeto igual (ver `caminata`/`temblor` en qps-001).
 - **Pantalla de Bit** (`PantallaBit`, `GraficaBarras`, `TextoTerminal`): ocupa toda la pantalla; usarla como corte de unos segundos dentro de una escena (ver `consecuencia-1` del ejemplo qps) y marcar la escena con `subtitulosAbajo`.
 - **Transiciones** (en `lineas.json`): `barrido` (la del canal), `glitch`, `iris`, `empujon`, `deslizar`, `cortina`, `fundido`. Duraciones en `reglas.json`.
 - **Sonido**: `<Sfx nombre="boom" desde={g.t("04")} />`. Catálogo: boom, whoosh, pop, boing, golpe, congelar, glitch, ding, barrido, mareo, tension, voto (`scripts/sfx.json`; nuevo: agregarlo al json y a `NombreSfx`, `npm run sfx -- nombre`).
@@ -112,6 +117,7 @@ npm run episodio -- voces <id> [--solo 03,07] [--rehacer]
 npm run episodio -- lista
 npx remotion still <id> out/x.png --frame=N --scale=0.5
 npx remotion render <id> out/<id>.mp4
+npm run normalizar -- out/<id>.mp4                 # volumen a −14 LUFS (siempre después del render)
 npm run lint                                         # eslint + tsc
 npm run voces -- probar|elegir|listar                # gestión de voces (scripts/voces.json)
 npm run sfx -- [nombre] [--rehacer]

@@ -3,6 +3,7 @@ import type { CalculateMetadataFunction } from "remotion";
 import type { PropsEpisodio } from "../componentes/episodio/Episodio";
 import * as PlantillaHistoria from "./_plantillas/Historia";
 import * as PlantillaQps from "./_plantillas/QuePasariaSi";
+import * as Qps001AgarrarLaPala from "./qps-001-agarrar-la-pala";
 // @importar-episodios (no borrar: aquí se insertan los imports nuevos)
 
 /*
@@ -17,5 +18,6 @@ export type EntradaEpisodio = { id: string; tipo: "que-pasaria-si" | "historia" 
 export const EPISODIOS: EntradaEpisodio[] = [
   { id: "plantilla-qps", tipo: "plantilla", modulo: PlantillaQps },
   { id: "plantilla-historia", tipo: "plantilla", modulo: PlantillaHistoria },
+  { id: "qps-001-agarrar-la-pala", tipo: "que-pasaria-si", modulo: Qps001AgarrarLaPala },
   // @registrar-episodios (no borrar: aquí se insertan los episodios nuevos)
 ];
