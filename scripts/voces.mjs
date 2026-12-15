@@ -3,7 +3,7 @@
 //   npm run voces -- listar                      voces de tu cuenta (id, género, edad, acento)
 //   npm run voces -- buscar <personaje> [texto]  voces en español de la biblioteca pública (con link de muestra gratis)
 //   npm run voces -- agregar <owner_id> <voice_id> <nombre>   añade una voz de la biblioteca a tu cuenta
-//   npm run voces -- probar [personaje]          línea de prueba con cada candidato → public/voces/_pruebas/
+//   npm run voces -- probar [personaje...] [--elegida]   línea de prueba con cada candidato (o solo la voz elegida) → public/voces/_pruebas/
 //   npm run voces -- elegir <personaje> <voice_id>            fija la voz del personaje en voces.json
 //   npm run voces -- linea <episodio> <NN> <personaje> "<texto>"
 //                                                 una línea de diálogo con la voz elegida → public/voces/<episodio>/NN-personaje.mp3
@@ -67,16 +67,28 @@ const comandos = {
     console.log(`✓ Añadida a tu cuenta con id ${r.voice_id ?? vozId}`);
   },
 
-  async probar(soloPersonaje) {
+  async probar(...args) {
     clave();
-    const nombres = soloPersonaje ? [soloPersonaje.toLowerCase()] : Object.keys(config.personajes);
+    // --elegida: solo la voz ya elegida de cada personaje (no todos los candidatos: gasta menos créditos)
+    const elegida = args.includes("--elegida");
+    const pedidos = args.filter((a) => !a.startsWith("--")).map((a) => a.toLowerCase());
+    const nombres = pedidos.length ? pedidos : Object.keys(config.personajes);
     const listaArchivo = path.join(PUBLIC, "voces", "_pruebas", "lista.json");
     const lista = existsSync(listaArchivo) ? leerJson(listaArchivo) : { lineas: [] };
 
     for (const nombre of nombres) {
       const p = personaje(nombre);
+      const voces = elegida
+        ? p.voz
+          ? [{ nombre: p.candidatos.find((c) => c.id === p.voz)?.nombre ?? "elegida", id: p.voz }]
+          : []
+        : p.candidatos;
+      if (!voces.length) {
+        console.log(`${nombre}: sin voz elegida, se salta`);
+        continue;
+      }
       lista.lineas = lista.lineas.filter((l) => l.personaje !== nombre);
-      for (const c of p.candidatos) {
+      for (const c of voces) {
         const salida = path.join(PUBLIC, "voces", "_pruebas", `${nombre}-${slug(c.nombre)}.mp3`);
         process.stdout.write(`${nombre} · ${c.nombre}… `);
         try {
