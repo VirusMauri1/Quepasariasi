@@ -275,5 +275,5 @@ try {
   await comandos[comando](...args);
 } catch (e) {
   console.error(`✗ ${e.message}`);
-  process.exit(1);
+  process.exitCode = 1; // sin process.exit(): en Windows corta fetch a medias y Node truena
 }

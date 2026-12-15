@@ -63,7 +63,15 @@ export const elevenlabs = async (ruta, { method = "GET", body, binario = false }
     },
     body: body ? JSON.stringify(body) : undefined,
   });
-  if (!r.ok) throw new Error(`ElevenLabs ${r.status} en ${ruta}: ${await r.text()}`);
+  if (!r.ok) {
+    const texto = await r.text();
+    const permiso = texto.match(/missing the permission (\w+)/)?.[1];
+    const ayuda = permiso
+      ? `\n  → A la clave de API le falta el permiso "${permiso}". Actívalo en elevenlabs.io → Developers → API Keys → editar la clave` +
+        (permiso.startsWith("voices") ? ' → "Voces": "Leer" o "Escribir".' : ".")
+      : "";
+    throw new Error(`ElevenLabs ${r.status} en ${ruta}: ${texto}${ayuda}`);
+  }
   return binario ? Buffer.from(await r.arrayBuffer()) : r.json();
 };
 
