@@ -109,7 +109,29 @@
         "gender": "female",
         "age": "old"
       },
-      "candidatos": []
+      "candidatos": [
+        {
+          "nombre": "Azu",
+          "id": "D3ws14YxTqcjPaXEOehR",
+          "owner": "68652d2aa65a8e6578849352c433454fbae4b928c1665cd8462adcd54cf5323d",
+          "descripcion": "Calm, Soft and Melodic",
+          "muestra": "https://storage.googleapis.com/eleven-public-prod/database/workspace/d62c3103d27d4af99d04a86aa22eb394/voices/D3ws14YxTqcjPaXEOehR/GgqrKUSTG6A7LZQ1EoTI.mp3"
+        },
+        {
+          "nombre": "Grandma Aurora",
+          "id": "aYQAm4rWuigkeuRA5i92",
+          "owner": "462b961b525b9e40ce46f4630ede3047eb01a677eb74d5ec7c1c46426af88d99",
+          "descripcion": "Warm, Deep & Loving",
+          "muestra": "https://storage.googleapis.com/eleven-public-prod/database/workspace/3065ee58fbe34993ba2f3090c24d8240/voices/aYQAm4rWuigkeuRA5i92/772GtqhDBCcYzZeDl19W.mp3"
+        },
+        {
+          "nombre": "Maria Blanco",
+          "id": "HRi5Prm2B3PevwpDmVLP",
+          "owner": "fc1627b5ed30b9882080d615d990edbedaf530478c3eb83cf11b700ca9a4db42",
+          "descripcion": "Airy and Rich",
+          "muestra": "https://api.us.elevenlabs.io/v1/voices/HRi5Prm2B3PevwpDmVLP/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiJjYTBlY2FmMTcyZGI0N2YxYjBkYjEzOGExOTAyN2E2NCIsImZpbGVuYW1lIjoiSFlvNlJpUmhEdVJnMWRFZjdCQVIubXAzIiwidGltZXN0YW1wIjoxNzk3MzU0MDAwMDAwMDAwfQ%3D%3D"
+        }
+      ]
     },
     "vale": {
       "voz": "",
@@ -127,7 +149,29 @@
         "gender": "female",
         "age": "young"
       },
-      "candidatos": []
+      "candidatos": [
+        {
+          "nombre": "Valeria",
+          "id": "22VndfJPBU7AZORAZZTT",
+          "owner": "0a46bf97cbf9ca0fd3bbcc0ebe9f20e72356d50168c024e9f95db0dffe59e1d1",
+          "descripcion": "Dynamic, Confident and Vibrant",
+          "muestra": "https://storage.googleapis.com/eleven-public-prod/database/user/rtSVN86da8YFGf4dz13fIojomv73/voices/22VndfJPBU7AZORAZZTT/UxoVNl6jVsrXL0ZEQQw0.mp3"
+        },
+        {
+          "nombre": "Fran",
+          "id": "crQgCQuWgUucmYHEPsrB",
+          "owner": "a63427474d3e8d59f0f2b04b826578f6ee3c024495df448ab7d046d97444421a",
+          "descripcion": "Vibrant, Energetic and Neutral",
+          "muestra": "https://api.us.elevenlabs.io/v1/voices/crQgCQuWgUucmYHEPsrB/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiJmMGJmMDVjOTk0NDA0OTMzYmI5MTRhNjczNjgyYzJkMCIsImZpbGVuYW1lIjoidGMwMkZvbG9QR044MlBleXExR2UubXAzIiwidGltZXN0YW1wIjoxNzk3MzU0MDAwMDAwMDAwfQ%3D%3D"
+        },
+        {
+          "nombre": "Linda Gomez",
+          "id": "TsKSGPuG26FpNj0JzQBq",
+          "owner": "020b3e5c3f9072145d908b0c391ef789f721bec96a1fd4b7cb315042a3307e17",
+          "descripcion": "Energetic and Upbeat",
+          "muestra": "https://storage.googleapis.com/eleven-public-prod/database/user/vq7rCZQYqiaZDUAvXzyaOWQBgXo1/voices/TsKSGPuG26FpNj0JzQBq/pl9C6A323VtByJOy0i91.mp3"
+        }
+      ]
     },
     "lu": {
       "voz": "",
@@ -145,7 +189,29 @@
         "gender": "female",
         "age": "young"
       },
-      "candidatos": []
+      "candidatos": [
+        {
+          "nombre": "Sarah",
+          "id": "ASw7sfe33dvAcxuIcmOJ",
+          "owner": "5775ff5d96c5687619eb55b07372e87408ce0567841f74de6999d794320173cd",
+          "descripcion": "Sales oriented, Cheerful, Dynamic",
+          "muestra": "https://storage.googleapis.com/eleven-public-prod/database/workspace/52efddcf2c154a2fb6a536c909c1d2fb/voices/ASw7sfe33dvAcxuIcmOJ/opPn9eOYpua4BFivF7OT.mp3"
+        },
+        {
+          "nombre": "Kate",
+          "id": "qWWAqFomnJ99VwQLREfT",
+          "owner": "2aada2bfcdae65bc367fe601d3785747a83a9a564dc204316d9a6d50c855e929",
+          "descripcion": "Bright, Friendly & Positive voice",
+          "muestra": "https://storage.googleapis.com/eleven-public-prod/database/workspace/5d491a85c15942548993604f9169e055/voices/qWWAqFomnJ99VwQLREfT/1UijRcxdXZEDSLLkenia.mp3"
+        },
+        {
+          "nombre": "Valentina",
+          "id": "j7e3J6ksqsziQcIGyAWI",
+          "owner": "64cbc624eb5aab4e95a968e1f41d75402277cca6e549036ed17e56ea33bbbc9e",
+          "descripcion": "Energetic and Radiant",
+          "muestra": "https://api.us.elevenlabs.io/v1/voices/j7e3J6ksqsziQcIGyAWI/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiIxZGEwNmVhNjc5YTU0OTc1YWQ5NmEyMjIxZmU2NTMwZCIsImZpbGVuYW1lIjoiWExyQUhtemVCeVFUNkZHZ00wNlIubXAzIiwidGltZXN0YW1wIjoxNzk3MzU0MDAwMDAwMDAwfQ%3D%3D"
+        }
+      ]
     },
     "sofi": {
       "voz": "",
@@ -163,7 +229,29 @@
         "gender": "female",
         "age": "young"
       },
-      "candidatos": []
+      "candidatos": [
+        {
+          "nombre": "Ale",
+          "id": "5DNzTfqDG1Uzjm14YPS0",
+          "owner": "d585eb80b7e1a62f48c01be453988ce048a325d69b1017cb96a75aad5381d55b",
+          "descripcion": "Joyful, Energetic, Enthusiastic",
+          "muestra": "https://api.us.elevenlabs.io/v1/voices/5DNzTfqDG1Uzjm14YPS0/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ1c2VyX2lkIjoibEVTNzl1U0I4RWhvYVpXWnEyc3JXSlQwMFN2MSIsImZpbGVuYW1lIjoiZDg1ZDM2YTAtYmEyYy00YjQ4LTkzZGEtYTllN2NhN2VmNGI0Lm1wMyIsInRpbWVzdGFtcCI6MTc5NzM1NDAwMDAwMDAwMH0%3D"
+        },
+        {
+          "nombre": "Emma",
+          "id": "yucd0sG7llUqHcI8UJIM",
+          "owner": "bda2d2d0bf173cf7156db540de472e024fe80242e5714c2d0e551fbbf32fbed7",
+          "descripcion": "Energetic and Charismatic",
+          "muestra": "https://storage.googleapis.com/eleven-public-prod/database/user/UuRcDaa4p0XHsqBagyvV6NtPse13/voices/yucd0sG7llUqHcI8UJIM/647307ca-aa9d-406e-87c5-257738b81cdc.mp3"
+        },
+        {
+          "nombre": "Sandra",
+          "id": "rEVYTKPqwSMhytFPayIb",
+          "owner": "82b1c4f7ee1267d77884b20e464fcb78eed54c08210f725c3f319d76bf308c63",
+          "descripcion": "Dynamic, Engaging and Energetic",
+          "muestra": "https://api.us.elevenlabs.io/v1/voices/rEVYTKPqwSMhytFPayIb/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ1c2VyX2lkIjoiTW03WkY3a3J3b2hCUGRDRHVySEZiYVFaWUNiMiIsImZpbGVuYW1lIjoidmpKN2JOaklLWGx1NVdReVZaVFQubXAzIiwidGltZXN0YW1wIjoxNzk3MzU0MDAwMDAwMDAwfQ%3D%3D"
+        }
+      ]
     },
     "kevin": {
       "voz": "",
@@ -181,7 +269,29 @@
         "gender": "male",
         "age": "young"
       },
-      "candidatos": []
+      "candidatos": [
+        {
+          "nombre": "Sebastian",
+          "id": "p7cwnUviDFhhX9y8sG2Q",
+          "owner": "5eef60c8dd3b53b289bde9bb1a636e292cbde5e2b54e605e013bf710e39936b1",
+          "descripcion": "Lively Teenager",
+          "muestra": "https://storage.googleapis.com/eleven-public-prod/database/workspace/5ce85795a20e47479e0ffb6194014cda/voices/p7cwnUviDFhhX9y8sG2Q/hWwCW7S27Nv2oqWhRYfm.mp3"
+        },
+        {
+          "nombre": "Lalo",
+          "id": "MWqKtvxRYrsfKFZfU1He",
+          "owner": "b21fa122e5fc688b48987a3d3057cc929c759706785504cd8f62880ac050e95c",
+          "descripcion": "Friendly Mexican Spanish",
+          "muestra": "https://storage.googleapis.com/eleven-public-prod/database/workspace/03aee80fdaf04e1b81ab8ab5860b614f/voices/MWqKtvxRYrsfKFZfU1He/8150a732-4032-478d-92e1-ebfe65db3c2b.mp3"
+        },
+        {
+          "nombre": "Pablo",
+          "id": "qKiF0EEU7wtRm1G2mLMh",
+          "owner": "81ba1bc0f6e0ed99866fc4182f1987e8f9723635f2ea3e80446ad3bbefbcec00",
+          "descripcion": "Energetic Mexican Spanish",
+          "muestra": "https://storage.googleapis.com/eleven-public-prod/database/workspace/6fc5cc0ea1774e29a8ac5bc56ece9765/voices/qKiF0EEU7wtRm1G2mLMh/WUBcfS47IPLWFAPwIlrt.mp3"
+        }
+      ]
     },
     "tono": {
       "voz": "",
@@ -199,7 +309,29 @@
         "gender": "male",
         "age": "middle_aged"
       },
-      "candidatos": []
+      "candidatos": [
+        {
+          "nombre": "Tony",
+          "id": "lRf3yb6jZby4fn3q3Q7M",
+          "owner": "c2c873ff0aee62299c74d6d4b25a0ec95179be0c14135050b1ac7fb86510ad94",
+          "descripcion": "Witty, Upbeat and Engaging",
+          "muestra": "https://storage.googleapis.com/eleven-public-prod/database/workspace/143b1a247e8e4cb4af41420691211da9/voices/lRf3yb6jZby4fn3q3Q7M/GltXvMU6Fic9Rjwy3trB.mp3"
+        },
+        {
+          "nombre": "Ramon",
+          "id": "bWsVkabKfcL4w2zYlWa9",
+          "owner": "8a5f9f68ed77eada9d49c92471c345706401b8c6ce3b8a2c94d720c3e63b12e6",
+          "descripcion": "Mexican Northern, Warm & Natural",
+          "muestra": "https://api.us.elevenlabs.io/v1/voices/bWsVkabKfcL4w2zYlWa9/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiIzNmJmZWQ0YzNhZjk0ZjkzYTU2MjQxMDc4MTE3OTkxZiIsImZpbGVuYW1lIjoiRVl0UEhoZHB2S2R6MzFIazVLN3QubXAzIiwidGltZXN0YW1wIjoxNzk3MzU0MDAwMDAwMDAwfQ%3D%3D"
+        },
+        {
+          "nombre": "Chris",
+          "id": "ayN2ap4mwqC0aY14NsUt",
+          "owner": "9104ab208153d97732b019bccc9e5874fd773de709a8bf787dcfb006b4558738",
+          "descripcion": "Conversacional mexicano",
+          "muestra": "https://api.us.elevenlabs.io/v1/voices/ayN2ap4mwqC0aY14NsUt/previews/audio?payload=eyJ2b2ljZV9zb3VyY2UiOiJjdXN0b20iLCJ3b3Jrc3BhY2VfaWQiOiI2YjljZjNmNDJhYzE0ZTY1YmUwZTc5ZmJjNTRiNTJmNiIsImZpbGVuYW1lIjoiQ1IzNlBWVUNYcUZXNDJvNk5BMGYubXAzIiwidGltZXN0YW1wIjoxNzk3MzU0MDAwMDAwMDAwfQ%3D%3D"
+        }
+      ]
     },
     "bigotes": {
       "voz": "",
@@ -217,7 +349,29 @@
         "gender": "male",
         "age": "middle_aged"
       },
-      "candidatos": []
+      "candidatos": [
+        {
+          "nombre": "Fausto",
+          "id": "SbMj2UFx6WJvILenwe1D",
+          "owner": "64cbc624eb5aab4e95a968e1f41d75402277cca6e549036ed17e56ea33bbbc9e",
+          "descripcion": "Gruff and Comical",
+          "muestra": "https://storage.googleapis.com/eleven-public-prod/database/workspace/1da06ea679a54975ad96a2221fe6530d/voices/SbMj2UFx6WJvILenwe1D/aa7c472e-ce3e-44fd-88f8-49bd4ca8edcf.mp3"
+        },
+        {
+          "nombre": "Hugo Guerrero",
+          "id": "OhX3N1ymJnjcWrWhh53P",
+          "owner": "9492785980b5eae24659dee7827d06a4d37a29dd294e973c80f485e575a3a564",
+          "descripcion": "",
+          "muestra": "https://storage.googleapis.com/eleven-public-prod/database/workspace/885a8a08310041738e2fbb968d5e4dba/voices/OhX3N1ymJnjcWrWhh53P/2c3c5750-e0a4-4231-b6a5-6df2a4b75f2e.mp3"
+        },
+        {
+          "nombre": "Ramiro",
+          "id": "LpFgGZKnqzZNQYkCyARb",
+          "owner": "1ba7a8ff7afd9068009bccce2c2d59ab74f6b012bf353338652236dd7f014251",
+          "descripcion": "Raspy & Sarcastic Argentinian",
+          "muestra": "https://storage.googleapis.com/eleven-public-prod/database/workspace/57889daba8de4f81b85795e243ee30fb/voices/LpFgGZKnqzZNQYkCyARb/IIWpJ5QlBEdOHJKb7xQi.mp3"
+        }
+      ]
     }
   }
 }
