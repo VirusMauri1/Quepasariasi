@@ -1,0 +1,58 @@
+{
+  "metadata": {
+    "soundFile": "voces/qps-003-llave-al-gato/11-tito.mp3",
+    "duration": 1.57
+  },
+  "mouthCues": [
+    {
+      "start": 0,
+      "end": 0.06,
+      "value": "X"
+    },
+    {
+      "start": 0.06,
+      "end": 0.11,
+      "value": "B"
+    },
+    {
+      "start": 0.11,
+      "end": 0.22,
+      "value": "C"
+    },
+    {
+      "start": 0.22,
+      "end": 0.29,
+      "value": "G"
+    },
+    {
+      "start": 0.29,
+      "end": 0.43,
+      "value": "D"
+    },
+    {
+      "start": 0.43,
+      "end": 0.64,
+      "value": "B"
+    },
+    {
+      "start": 0.64,
+      "end": 0.85,
+      "value": "C"
+    },
+    {
+      "start": 0.85,
+      "end": 0.94,
+      "value": "A"
+    },
+    {
+      "start": 0.94,
+      "end": 1.31,
+      "value": "B"
+    },
+    {
+      "start": 1.31,
+      "end": 1.57,
+      "value": "X"
+    }
+  ]
+}

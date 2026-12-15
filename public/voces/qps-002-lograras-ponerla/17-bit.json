@@ -1,0 +1,108 @@
+{
+  "metadata": {
+    "soundFile": "voces/qps-002-lograras-ponerla/17-bit.mp3",
+    "duration": 3.02
+  },
+  "mouthCues": [
+    {
+      "start": 0,
+      "end": 0.03,
+      "value": "X"
+    },
+    {
+      "start": 0.03,
+      "end": 0.09,
+      "value": "B"
+    },
+    {
+      "start": 0.09,
+      "end": 0.22,
+      "value": "E"
+    },
+    {
+      "start": 0.22,
+      "end": 0.78,
+      "value": "F"
+    },
+    {
+      "start": 0.78,
+      "end": 1.2,
+      "value": "X"
+    },
+    {
+      "start": 1.2,
+      "end": 1.26,
+      "value": "B"
+    },
+    {
+      "start": 1.26,
+      "end": 1.31,
+      "value": "C"
+    },
+    {
+      "start": 1.31,
+      "end": 1.39,
+      "value": "A"
+    },
+    {
+      "start": 1.39,
+      "end": 1.47,
+      "value": "C"
+    },
+    {
+      "start": 1.47,
+      "end": 1.61,
+      "value": "F"
+    },
+    {
+      "start": 1.61,
+      "end": 1.75,
+      "value": "C"
+    },
+    {
+      "start": 1.75,
+      "end": 1.83,
+      "value": "A"
+    },
+    {
+      "start": 1.83,
+      "end": 2,
+      "value": "B"
+    },
+    {
+      "start": 2,
+      "end": 2.07,
+      "value": "C"
+    },
+    {
+      "start": 2.07,
+      "end": 2.15,
+      "value": "A"
+    },
+    {
+      "start": 2.15,
+      "end": 2.28,
+      "value": "D"
+    },
+    {
+      "start": 2.28,
+      "end": 2.42,
+      "value": "B"
+    },
+    {
+      "start": 2.42,
+      "end": 2.54,
+      "value": "A"
+    },
+    {
+      "start": 2.54,
+      "end": 2.73,
+      "value": "B"
+    },
+    {
+      "start": 2.73,
+      "end": 3.02,
+      "value": "X"
+    }
+  ]
+}

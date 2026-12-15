@@ -77,6 +77,8 @@ const OjoPantalla: React.FC<{
           {ceja(-30, -18)}
         </g>
       );
+    case "dormido":
+      return cerrado;
     case "picaro":
       return lado === "izq" ? (
         rectOjo(10, 4)

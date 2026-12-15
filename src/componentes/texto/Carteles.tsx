@@ -14,7 +14,7 @@ const caer = Easing.bezier(0.5, 0, 0.9, 0.6);
 
 // ---------- Calendario "DÍA N" ----------
 
-const Hoja: React.FC<{ texto: string; style?: React.CSSProperties }> = ({ texto, style }) => (
+const Hoja: React.FC<{ texto: string; etiqueta?: string; style?: React.CSSProperties }> = ({ texto, etiqueta = "DÍA", style }) => (
   <div
     style={{
       position: "absolute",
@@ -43,7 +43,7 @@ const Hoja: React.FC<{ texto: string; style?: React.CSSProperties }> = ({ texto,
         ...contorno(9),
       }}
     >
-      DÍA
+      {etiqueta}
     </div>
     <div style={{ flex: 1, display: "flex", alignItems: "center", fontFamily: FUENTE_TITULO, fontSize: texto.length > 2 ? 120 : 150, color: TINTA, lineHeight: 1 }}>{texto}</div>
   </div>
@@ -51,19 +51,21 @@ const Hoja: React.FC<{ texto: string; style?: React.CSSProperties }> = ({ texto,
 
 /**
  * Calendario de "Día N" arriba al centro. `cambios`: [[frame, "1"], [90, "2"]…].
+ * Tercer valor opcional: la etiqueta de la hoja ("DÍA" por defecto; p. ej. [0, "1", "SEGUNDO"], [60, "1", "HORA"]).
  * En cada cambio la hoja anterior se arranca y cae girando. `hasta`: cuándo se va.
  */
-export const CartelDia: React.FC<{ cambios: [number, string][]; hasta?: number; volar?: number }> = ({ cambios, hasta = Infinity, volar }) => {
+export const CartelDia: React.FC<{ cambios: [number, string, string?][]; hasta?: number; volar?: number }> = ({ cambios, hasta = Infinity, volar }) => {
   const frame = useCurrentFrame();
   if (frame < cambios[0][0] || frame >= hasta) return null;
   let i = 0;
   cambios.forEach(([f], k) => {
     if (frame >= f) i = k;
   });
-  const [desde, texto] = cambios[i];
+  const [desde, texto, etiqueta] = cambios[i];
   const t = frame - desde;
   const entra = i === 0 ? pop(clamp01(t / 12)) : 1;
   const anterior = i > 0 ? cambios[i - 1][1] : null;
+  const etiquetaAnterior = i > 0 ? cambios[i - 1][2] : undefined;
   const q = clamp01(t / 18);
   // `volar`: frame en que el calendario entero sale volando (p. ej. el salto al día 365)
   const v = volar !== undefined ? clamp01((frame - volar) / 20) : 0;
@@ -80,10 +82,11 @@ export const CartelDia: React.FC<{ cambios: [number, string][]; hasta?: number; 
         }}
       >
         <div style={{ position: "absolute", inset: 0, transform: "translate(10px, 10px)", background: "#E9E2F5", border: `8px solid ${TINTA}`, borderRadius: 26 }} />
-        <Hoja texto={texto} style={i > 0 ? { transform: `scale(${0.9 + 0.1 * pop(clamp01(t / 8))})` } : undefined} />
+        <Hoja texto={texto} etiqueta={etiqueta} style={i > 0 ? { transform: `scale(${0.9 + 0.1 * pop(clamp01(t / 8))})` } : undefined} />
         {anterior !== null && q < 1 ? (
           <Hoja
             texto={anterior}
+            etiqueta={etiquetaAnterior}
             style={{
               transformOrigin: "10% 0%",
               transform: `translate(${caer(q) * 120}px, ${caer(q) * 900}px) rotate(${caer(q) * 70}deg)`,

@@ -9,7 +9,8 @@ export type Expresion =
   | "sorprendido"
   | "molesto"
   | "asustado"
-  | "picaro";
+  | "picaro"
+  | "dormido";
 
 export type Pose = "normal" | "senalar" | "panico" | "pensar";
 
@@ -21,6 +22,7 @@ export const EXPRESIONES: Expresion[] = [
   "molesto",
   "asustado",
   "picaro",
+  "dormido",
 ];
 export const POSES: Pose[] = ["normal", "senalar", "panico", "pensar"];
 

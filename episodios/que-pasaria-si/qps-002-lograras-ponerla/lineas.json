@@ -1,0 +1,172 @@
+{
+  "id": "qps-002-lograras-ponerla",
+  "tipo": "que-pasaria-si",
+  "titulo": "¿Qué pasaría si un día lograras ponerla?",
+  "escenas": [
+    {
+      "id": "gancho",
+      "fondo": "cuarto",
+      "antes": 0.4,
+      "despues": 0.8,
+      "transicion": "barrido",
+      "lineas": [
+        {
+          "id": "01",
+          "personaje": "tito",
+          "texto": "¿Y si un día… por fin la pongo?"
+        }
+      ]
+    },
+    {
+      "id": "segundo-1",
+      "fondo": "cuarto",
+      "transicion": "barrido",
+      "despues": 0.5,
+      "lineas": [
+        {
+          "id": "02",
+          "personaje": "bit",
+          "texto": "Segundo uno: lo logras. Tu servidor gamer detecta tu ausencia y activa la alerta."
+        }
+      ]
+    },
+    {
+      "id": "segundo-3",
+      "fondo": "cuarto",
+      "transicion": "glitch",
+      "subtitulosAbajo": true,
+      "antes": 0.5,
+      "lineas": [
+        {
+          "id": "03",
+          "personaje": "bit",
+          "texto": "Segundo tres: logro oculto desbloqueado. Tu cuerpo empieza a actualizarse."
+        },
+        {
+          "id": "04",
+          "personaje": "tito",
+          "texto": "¿Reiniciar ahora o más tarde?"
+        }
+      ]
+    },
+    {
+      "id": "minuto-1",
+      "fondo": "espacio",
+      "transicion": "barrido",
+      "subtitulosAbajo": true,
+      "lineas": [
+        {
+          "id": "05",
+          "personaje": "bit",
+          "texto": "Minuto uno: la NASA detecta una anomalía en el espacio-tiempo."
+        },
+        {
+          "id": "06",
+          "personaje": "bit",
+          "texto": "Era más probable encontrar vida en Marte.",
+          "pausaAntes": 0.4
+        }
+      ]
+    },
+    {
+      "id": "hora-1",
+      "fondo": "ciudad",
+      "transicion": "barrido",
+      "lineas": [
+        {
+          "id": "07",
+          "personaje": "bit",
+          "texto": "Hora uno: se lo cuentas a tus amigos."
+        },
+        {
+          "id": "08",
+          "personaje": "michi",
+          "texto": "Pruebas. Dos testigos. Y una declaración ante notario."
+        }
+      ]
+    },
+    {
+      "id": "dia-1-3",
+      "fondo": "cuarto",
+      "transicion": "barrido",
+      "lineas": [
+        {
+          "id": "09",
+          "personaje": "bit",
+          "texto": "Día uno: tu foto de anime se borra sola."
+        },
+        {
+          "id": "10",
+          "personaje": "bit",
+          "texto": "Día tres: das consejos de amor… con siete segundos de experiencia.",
+          "pausaAntes": 0.3
+        },
+        {
+          "id": "11",
+          "personaje": "tito",
+          "texto": "Primero: confianza."
+        }
+      ]
+    },
+    {
+      "id": "dia-7-30",
+      "fondo": "cuarto",
+      "transicion": "glitch",
+      "lineas": [
+        {
+          "id": "12",
+          "personaje": "bit",
+          "texto": "Día siete: tu abuelo sale de la tumba a felicitarte."
+        },
+        {
+          "id": "13",
+          "personaje": "michi",
+          "texto": "¡El apellido se salvó!"
+        },
+        {
+          "id": "14",
+          "personaje": "bit",
+          "texto": "Día treinta: tu historia se vuelve serie… de ciencia ficción.",
+          "pausaAntes": 0.3
+        }
+      ]
+    },
+    {
+      "id": "giro",
+      "fondo": "espacio",
+      "transicion": "glitch",
+      "subtitulosAbajo": true,
+      "despues": 0.8,
+      "lineas": [
+        {
+          "id": "15",
+          "personaje": "bit",
+          "texto": "Día trescientos sesenta y cinco: nuevo calendario. Antes de que la pusieras… y después."
+        }
+      ]
+    },
+    {
+      "id": "remate",
+      "fondo": "cuarto",
+      "antes": 1.0,
+      "despues": 2.8,
+      "lineas": [
+        {
+          "id": "16",
+          "personaje": "michi",
+          "texto": "Despierta. Llevas diecisiete horas jugando."
+        },
+        {
+          "id": "17",
+          "personaje": "bit",
+          "texto": "Era un sueño. La NASA cancela la alerta."
+        },
+        {
+          "id": "18",
+          "personaje": "tito",
+          "texto": "¿Y si mañana sí?"
+        }
+      ]
+    }
+  ]
+}

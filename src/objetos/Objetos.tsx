@@ -1,5 +1,6 @@
 import React from "react";
 import { random, useCurrentFrame } from "remotion";
+import { FUENTE_TITULO } from "../componentes/fuentes";
 
 /*
  * OBJETOS (props) que se dibujan en el mundo, dentro de <Capa><Dibujo>…</Dibujo></Capa>.
@@ -20,6 +21,8 @@ export const PUNTOS_TITO = {
   manoDer: { normal: [270, 405], senalar: [350, 200], panico: [288, 145], pensar: [228, 238] },
   manoIzq: { normal: [130, 405], senalar: [130, 405], panico: [112, 145], pensar: [130, 405] },
   cabeza: [200, 98],
+  /** Centro de la cara (para audífonos y cosas que rodean la cabeza) */
+  cara: [200, 152],
   ojos: [200, 160],
 } as const;
 
@@ -268,6 +271,420 @@ export const PastoHD: React.FC<{ x: number; y?: number; ancho?: number }> = ({ x
       {[0, 1, 2, 3].map((i) => (
         <circle key={i} cx={x - ancho / 3 + i * (ancho / 4.5)} cy={y - 70 - random(`ph-f-${i}`) * 40} r={7} fill="#FFFFFF" />
       ))}
+    </g>
+  );
+};
+
+// ---------- Objetos de qps-002 ----------
+
+/** Audífonos gamer sobre la cabeza. (x, y) = centro de la cara (PUNTOS_TITO.cara); `escala` = k de enCuerpo. */
+export const Audifonos: React.FC<{ x: number; y: number; escala?: number; color?: string }> = ({ x, y, escala = 1, color = "#7CF5FF" }) => (
+  <g transform={`translate(${x} ${y}) scale(${escala})`}>
+    <path d="M -84 16 Q -96 -112 0 -114 Q 96 -112 84 16" stroke={LINEA} strokeWidth={26} fill="none" strokeLinecap="round" />
+    <path d="M -84 16 Q -96 -112 0 -114 Q 96 -112 84 16" stroke="#3D4A5C" strokeWidth={14} fill="none" strokeLinecap="round" />
+    {[-1, 1].map((l) => (
+      <g key={l}>
+        <rect x={l < 0 ? -104 : 64} y={-14} width={40} height={74} rx={16} fill="#3D4A5C" stroke={LINEA} strokeWidth={G} />
+        <rect x={l < 0 ? -98 : 82} y={2} width={16} height={42} rx={8} fill={color} />
+      </g>
+    ))}
+    <path d="M -96 50 Q -80 110 -20 100" stroke={LINEA} strokeWidth={7} fill="none" strokeLinecap="round" />
+    <circle cx={-16} cy={100} r={9} fill="#3D4A5C" stroke={LINEA} strokeWidth={4} />
+  </g>
+);
+
+/** Almohada (para abrazarla). (x, y) = centro. */
+export const Almohada: React.FC<{ x: number; y: number; rot?: number; escala?: number }> = ({ x, y, rot = 0, escala = 1 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${escala})`}>
+    <path
+      d="M -120 -70 Q -150 -80 -140 -40 Q -130 0 -140 40 Q -150 80 -110 72 Q 0 60 110 72 Q 150 80 140 40 Q 130 0 140 -40 Q 150 -80 110 -70 Q 0 -60 -120 -70 Z"
+      fill="#F4F0E8"
+      stroke={LINEA}
+      strokeWidth={G}
+      strokeLinejoin="round"
+    />
+    <path d="M -100 -40 Q 0 -30 100 -40" stroke="#DDD6C8" strokeWidth={8} fill="none" strokeLinecap="round" />
+    <path d="M -100 40 Q 0 30 100 40" stroke="#DDD6C8" strokeWidth={8} fill="none" strokeLinecap="round" />
+  </g>
+);
+
+/** Aro de luz de influencer con el celular en el centro, sobre un tripié. Piso en y = 0. */
+export const AroDeLuz: React.FC<{ x: number; luz?: number; alto?: number }> = ({ x, luz = 1, alto = 640 }) => (
+  <g transform={`translate(${x} 0)`}>
+    <path d={`M 0 ${-alto + 120} L -90 0 M 0 ${-alto + 120} L 90 0 M 0 ${-alto + 120} L 0 0`} stroke="#3D4A5C" strokeWidth={12} strokeLinecap="round" />
+    <rect x={-9} y={-alto + 100} width={18} height={alto - 220} fill="#3D4A5C" stroke={LINEA} strokeWidth={4} />
+    {luz > 0 ? <circle cx={0} cy={-alto} r={260} fill="#FFF8D6" opacity={0.22 * luz} /> : null}
+    <circle cx={0} cy={-alto} r={116} fill="none" stroke={LINEA} strokeWidth={36} />
+    <circle cx={0} cy={-alto} r={116} fill="none" stroke={luz > 0.5 ? "#FFFBE6" : "#C9CED6"} strokeWidth={24} />
+    <rect x={-26} y={-alto - 46} width={52} height={92} rx={10} fill="#2D3A4D" stroke={LINEA} strokeWidth={G} />
+    <circle cx={0} cy={-alto - 30} r={7} fill="#7CF5FF" />
+    <circle cx={14} cy={-alto + 30} r={8} fill="#FF5D73" />
+  </g>
+);
+
+/**
+ * Fantasma del abuelo (bigote, lentes redondos, bastón, pulgar arriba). (x, y) = la punta de abajo; mide ~560.
+ * `opacidad` para que aparezca o se vaya.
+ */
+export const FantasmaAbuelo: React.FC<{ x: number; y?: number; escala?: number; opacidad?: number; voltear?: boolean }> = ({
+  x,
+  y = 0,
+  escala = 1,
+  opacidad = 1,
+  voltear = false,
+}) => {
+  const frame = useCurrentFrame();
+  const flota = Math.sin(frame / 10) * 14;
+  const ola = (i: number) => Math.sin(frame / 6 + i) * 12;
+  return (
+    <g transform={`translate(${x} ${y + flota}) scale(${voltear ? -escala : escala} ${escala})`} opacity={opacidad}>
+      <circle cx={0} cy={-300} r={320} fill="#DDF6FF" opacity={0.25} />
+      <path
+        d={`M -180 -40 C -200 -300 -170 -560 0 -560 C 170 -560 200 -300 180 -40 Q 150 ${-10 + ola(0)} 120 -40 Q 90 ${-10 + ola(1)} 60 -40 Q 30 ${-10 + ola(2)} 0 -40 Q -30 ${-10 + ola(3)} -60 -40 Q -90 ${-10 + ola(4)} -120 -40 Q -150 ${-10 + ola(5)} -180 -40 Z`}
+        fill="#F2FBFF"
+        stroke={LINEA}
+        strokeWidth={G}
+        strokeLinejoin="round"
+      />
+      {/* pelitos blancos a los lados de la calva */}
+      <path d="M -150 -420 q -30 -10 -24 -40 q 10 20 30 10 M 150 -420 q 30 -10 24 -40 q -10 20 -30 10" stroke={LINEA} strokeWidth={4} fill="#FFFFFF" />
+      {/* lentes redondos */}
+      {[-52, 52].map((cx) => (
+        <g key={cx}>
+          <circle cx={cx} cy={-400} r={38} fill="#FFFFFF" stroke={LINEA} strokeWidth={G} />
+          <circle cx={cx + 6} cy={-396} r={12} fill={LINEA} />
+        </g>
+      ))}
+      <path d="M -14 -404 H 14" stroke={LINEA} strokeWidth={G} />
+      {/* bigote y sonrisa */}
+      <path d="M 0 -336 Q -40 -360 -80 -330 Q -50 -318 0 -326 Q 50 -318 80 -330 Q 40 -360 0 -336 Z" fill="#C9CED6" stroke={LINEA} strokeWidth={4} strokeLinejoin="round" />
+      <path d="M -30 -300 Q 0 -278 30 -300" stroke={LINEA} strokeWidth={6} fill="none" strokeLinecap="round" />
+      <ellipse cx={-96} cy={-334} rx={18} ry={11} fill="#FFB3C1" opacity={0.8} />
+      <ellipse cx={96} cy={-334} rx={18} ry={11} fill="#FFB3C1" opacity={0.8} />
+      {/* bastón */}
+      <path d="M -210 -60 V -250 Q -210 -290 -250 -290" stroke="#8A5A3C" strokeWidth={16} fill="none" strokeLinecap="round" />
+      <path d="M -200 -250 Q -180 -230 -160 -244" stroke={LINEA} strokeWidth={5} fill="none" />
+      {/* brazo con pulgar arriba */}
+      <path d="M 170 -240 Q 240 -260 250 -320" stroke={LINEA} strokeWidth={30} fill="none" strokeLinecap="round" />
+      <path d="M 170 -240 Q 240 -260 250 -320" stroke="#F2FBFF" strokeWidth={20} fill="none" strokeLinecap="round" />
+      <rect x={226} y={-350} width={52} height={48} rx={16} fill="#F2FBFF" stroke={LINEA} strokeWidth={G} />
+      <rect x={240} y={-396} width={22} height={54} rx={11} fill="#F2FBFF" stroke={LINEA} strokeWidth={G} />
+    </g>
+  );
+};
+
+/** Espectacular (anuncio gigante sobre postes) con un título y un subtítulo. Piso en y = 0. */
+export const Espectacular: React.FC<{ x: number; titulo: string; subtitulo?: string; escala?: number }> = ({ x, titulo, subtitulo, escala = 1 }) => {
+  const frame = useCurrentFrame();
+  const brillo = 0.5 + 0.5 * Math.sin(frame / 8);
+  return (
+    <g transform={`translate(${x} 0) scale(${escala})`}>
+      {[-380, 380].map((px) => (
+        <rect key={px} x={px - 22} y={-760} width={44} height={760} fill="#8C96A6" stroke={LINEA} strokeWidth={G} />
+      ))}
+      <rect x={-560} y={-1420} width={1120} height={680} rx={22} fill="#2B2350" stroke={LINEA} strokeWidth={10} />
+      <rect x={-530} y={-1390} width={1060} height={620} rx={14} fill="#3A2470" />
+      {new Array(40).fill(0).map((_, i) => (
+        <circle key={i} cx={-500 + random(`esp-x-${i}`) * 1000} cy={-1370 + random(`esp-y-${i}`) * 580} r={3 + random(`esp-r-${i}`) * 4} fill="#FFFFFF" opacity={0.4 + 0.6 * random(`esp-o-${i}`)} />
+      ))}
+      {/* platillo volador */}
+      <g transform="translate(330 -1230)">
+        <ellipse cx={0} cy={-26} rx={60} ry={50} fill="#9AF4FF" stroke={LINEA} strokeWidth={G} />
+        <ellipse cx={0} cy={0} rx={130} ry={40} fill="#B9C2CF" stroke={LINEA} strokeWidth={G} />
+        {[-80, -27, 27, 80].map((cx, i) => (
+          <circle key={cx} cx={cx} cy={6} r={10} fill={i % 2 ? "#FFD93D" : "#FF5D73"} opacity={0.5 + 0.5 * brillo} />
+        ))}
+      </g>
+      <text x={-40} y={-1110} textAnchor="middle" fontFamily={FUENTE_TITULO} fontSize={128} fill="#FFD93D" stroke={LINEA} strokeWidth={10} paintOrder="stroke">
+        {titulo}
+      </text>
+      {subtitulo ? (
+        <text x={0} y={-900} textAnchor="middle" fontFamily={FUENTE_TITULO} fontSize={64} fill="#FFFFFF" stroke={LINEA} strokeWidth={8} paintOrder="stroke">
+          {subtitulo}
+        </text>
+      ) : null}
+      {[-1, 1].map((l) => (
+        <circle key={l} cx={l * 470} cy={-1440} r={30} fill="#FFF3B0" stroke={LINEA} strokeWidth={G} opacity={0.6 + 0.4 * brillo} />
+      ))}
+    </g>
+  );
+};
+
+// ---------- Objetos de qps-003 ----------
+
+/** Puntos del cuerpo de Michi en su SVG de 400×600. */
+export const PUNTOS_MICHI = {
+  /** Centro de la cabeza */
+  cabeza: [200, 218],
+  /** Entre los ojos (para lentes) */
+  ojos: [200, 212],
+  /** Arriba de la cabeza, entre las orejas (para coronas y sombreros) */
+  coronilla: [200, 128],
+} as const;
+
+/** Cinta de pelea amarrada en la frente, con las puntas ondeando a un lado. (x, y) = centro de la frente. */
+export const CintaPelea: React.FC<{ x: number; y: number; escala?: number; color?: string }> = ({ x, y, escala = 1, color = "#E94B4B" }) => {
+  const frame = useCurrentFrame();
+  const o1 = Math.sin(frame / 5) * 12;
+  const o2 = Math.sin(frame / 5 + 1.4) * 14;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${escala})`}>
+      <path d={`M -112 -4 Q -150 ${10 + o1} -196 ${30 + o1} L -188 ${54 + o1} Q -146 ${36 + o1} -108 16 Z`} fill={color} stroke={LINEA} strokeWidth={G} strokeLinejoin="round" />
+      <path d={`M -112 2 Q -140 ${40 + o2} -170 ${80 + o2} L -148 ${92 + o2} Q -124 ${50 + o2} -100 18 Z`} fill={color} stroke={LINEA} strokeWidth={G} strokeLinejoin="round" />
+      <path d="M -116 -22 Q 0 -40 116 -22 L 118 8 Q 0 -10 -118 8 Z" fill={color} stroke={LINEA} strokeWidth={G} strokeLinejoin="round" />
+      <circle cx={-114} cy={-6} r={16} fill={color} stroke={LINEA} strokeWidth={G} />
+      <circle cx={0} cy={-16} r={12} fill="#FFFFFF" stroke={LINEA} strokeWidth={4} />
+    </g>
+  );
+};
+
+/** Lata de atún (con un pez dibujado). `vacia` = destapada y sin nada. (x, y) = centro. */
+export const LataAtun: React.FC<{ x: number; y: number; escala?: number; rot?: number; vacia?: boolean }> = ({ x, y, escala = 1, rot = 0, vacia = false }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${escala})`}>
+    <rect x={-70} y={-34} width={140} height={60} rx={12} fill="#B9C2CF" stroke={LINEA} strokeWidth={G} />
+    <rect x={-70} y={-12} width={140} height={30} fill="#3D8BE5" stroke={LINEA} strokeWidth={4} />
+    <path d="M -22 3 Q 0 -10 22 3 Q 0 16 -22 3 Z M 22 3 L 36 -7 V 13 Z" fill="#FFD93D" stroke={LINEA} strokeWidth={3} strokeLinejoin="round" />
+    <ellipse cx={0} cy={-34} rx={70} ry={18} fill={vacia ? "#8C96A6" : "#F2B28C"} stroke={LINEA} strokeWidth={G} />
+    {vacia ? <ellipse cx={0} cy={-34} rx={56} ry={12} fill="#6F7A8C" /> : <path d="M -40 -36 q 10 -6 20 0 q 10 6 20 0 q 10 -6 20 0" stroke="#E0906A" strokeWidth={5} fill="none" strokeLinecap="round" />}
+  </g>
+);
+
+/** Maletita de viaje. (x, y) = el asa (para colgarla de la mano). */
+export const Maleta: React.FC<{ x: number; y: number; escala?: number; rot?: number }> = ({ x, y, escala = 1, rot = 0 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${escala})`}>
+    <path d="M -24 0 V -20 Q -24 -30 -14 -30 H 14 Q 24 -30 24 -20 V 0" stroke={LINEA} strokeWidth={9} fill="none" />
+    <rect x={-70} y={0} width={140} height={100} rx={16} fill="#F28C38" stroke={LINEA} strokeWidth={G} />
+    <path d="M -70 30 H 70" stroke="#D46A1C" strokeWidth={8} />
+    <rect x={-40} y={40} width={30} height={30} rx={6} fill="#FFD93D" stroke={LINEA} strokeWidth={3} transform="rotate(-8 -25 55)" />
+    <circle cx={28} cy={62} r={14} fill="#8BE07A" stroke={LINEA} strokeWidth={3} />
+  </g>
+);
+
+/** Corona pequeña. (x, y) = base de la corona. */
+export const Corona: React.FC<{ x: number; y: number; escala?: number; rot?: number }> = ({ x, y, escala = 1, rot = 0 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${escala})`}>
+    <path d="M -60 0 L -66 -70 L -32 -38 L 0 -86 L 32 -38 L 66 -70 L 60 0 Z" fill="#FFD93D" stroke={LINEA} strokeWidth={G} strokeLinejoin="round" />
+    {[-66, 0, 66].map((cx, i) => (
+      <circle key={cx} cx={cx} cy={i === 1 ? -86 : -70} r={10} fill="#FFD93D" stroke={LINEA} strokeWidth={4} />
+    ))}
+    <circle cx={0} cy={-24} r={11} fill="#E94B4B" stroke={LINEA} strokeWidth={3} />
+    <circle cx={-36} cy={-18} r={7} fill="#4FC3F7" stroke={LINEA} strokeWidth={3} />
+    <circle cx={36} cy={-18} r={7} fill="#8BE07A" stroke={LINEA} strokeWidth={3} />
+  </g>
+);
+
+/** Cojín de rey con borlas (para que alguien se siente encima). Piso en y = 0; mide 110 de alto. */
+export const CojinRey: React.FC<{ x: number; escala?: number }> = ({ x, escala = 1 }) => (
+  <g transform={`translate(${x} 0) scale(${escala})`}>
+    <rect x={-150} y={-40} width={300} height={40} rx={10} fill="#8A5A3C" stroke={LINEA} strokeWidth={G} />
+    <path d="M -190 -40 Q -200 -110 -150 -110 H 150 Q 200 -110 190 -40 Q 0 -20 -190 -40 Z" fill="#9B4FD0" stroke={LINEA} strokeWidth={G} strokeLinejoin="round" />
+    <path d="M -160 -70 Q 0 -54 160 -70" stroke="#FFD93D" strokeWidth={8} fill="none" />
+    {[-190, 190].map((bx) => (
+      <g key={bx}>
+        <path d={`M ${bx} -40 L ${bx + (bx < 0 ? -10 : 10)} -4`} stroke="#FFD93D" strokeWidth={6} />
+        <path d={`M ${bx + (bx < 0 ? -22 : -2)} -6 h 24 l -4 30 h -16 Z`} fill="#FFD93D" stroke={LINEA} strokeWidth={4} strokeLinejoin="round" />
+      </g>
+    ))}
+  </g>
+);
+
+/** Arenero de gato con su palita. Piso en y = 0. */
+export const Arenero: React.FC<{ x: number; escala?: number }> = ({ x, escala = 1 }) => (
+  <g transform={`translate(${x} 0) scale(${escala})`}>
+    <path d="M -140 -30 Q -150 -90 -120 -90 H 120 Q 150 -90 140 -30 Z" fill="#E8D7A8" />
+    {[-90, -40, 20, 70].map((cx, i) => (
+      <circle key={cx} cx={cx} cy={-84 - (i % 2) * 6} r={10} fill="#D8C48E" />
+    ))}
+    <path d="M -150 -80 H 150 L 130 0 H -130 Z" fill="#4FC3F7" stroke={LINEA} strokeWidth={G} strokeLinejoin="round" />
+    <path d="M -142 -50 H 142" stroke="#3AA3D8" strokeWidth={8} />
+    <path d="M 160 -40 L 210 -150" stroke="#8BE07A" strokeWidth={14} strokeLinecap="round" />
+    <path d="M 196 -150 h 40 v 36 q -20 14 -40 0 Z" fill="#8BE07A" stroke={LINEA} strokeWidth={4} transform="rotate(24 216 -132)" />
+  </g>
+);
+
+/**
+ * Perro guardaespaldas (rottweiler original: negro y café, lentes oscuros y auricular). Piso en y = 0; mide ~430 de alto
+ * y mira a la derecha (`voltear` para la izquierda). `paso` > 0 lo hace caminar con saltitos (frame del paso).
+ */
+export const PerroGuardaespaldas: React.FC<{ x: number; escala?: number; voltear?: boolean; caminando?: boolean }> = ({ x, escala = 1, voltear = false, caminando = false }) => {
+  const frame = useCurrentFrame();
+  const NEGRO = "#2E2A36";
+  const CAFE = "#B7743E";
+  const p = caminando ? Math.sin(frame / 3.2) : 0;
+  const dy = caminando ? -Math.abs(p) * 10 : 0;
+  const pata = (px: number, fase: number) => (
+    <g transform={`rotate(${caminando ? p * 14 * fase : 0} ${px} -150)`}>
+      <rect x={px - 24} y={-160} width={48} height={150} rx={22} fill={NEGRO} stroke={LINEA} strokeWidth={G} />
+      <ellipse cx={px + 6} cy={-14} rx={32} ry={18} fill={CAFE} stroke={LINEA} strokeWidth={G} />
+    </g>
+  );
+  return (
+    <g transform={`translate(${x} ${dy}) scale(${voltear ? -escala : escala} ${escala})`}>
+      <ellipse cx={0} cy={0} rx={190} ry={16} fill="#000" opacity={0.15} />
+      {pata(-120, -1)}
+      {pata(90, 1)}
+      {/* cola cortita */}
+      <path d="M -190 -250 q -30 -30 -20 -60" stroke={NEGRO} strokeWidth={22} strokeLinecap="round" fill="none" />
+      <path d="M -210 -170 Q -220 -300 -100 -300 H 120 Q 210 -300 200 -170 Q 190 -120 120 -120 H -120 Q -200 -120 -210 -170 Z" fill={NEGRO} stroke={LINEA} strokeWidth={G} strokeLinejoin="round" />
+      <ellipse cx={130} cy={-170} rx={60} ry={40} fill={CAFE} />
+      {pata(-60, 1)}
+      {pata(140, -1)}
+      {/* cabeza */}
+      <g transform="translate(190 -330)">
+        <path d="M -60 -40 Q -90 -10 -70 40 L -40 20 Z" fill={NEGRO} stroke={LINEA} strokeWidth={G} strokeLinejoin="round" />
+        <rect x={-70} y={-100} width={170} height={150} rx={60} fill={NEGRO} stroke={LINEA} strokeWidth={G} />
+        <rect x={20} y={-10} width={120} height={80} rx={36} fill={CAFE} stroke={LINEA} strokeWidth={G} />
+        <ellipse cx={126} cy={2} rx={22} ry={16} fill={LINEA} />
+        <path d="M 60 50 Q 90 62 120 46" stroke={LINEA} strokeWidth={5} fill="none" strokeLinecap="round" />
+        <circle cx={-4} cy={-62} r={12} fill={CAFE} />
+        <circle cx={70} cy={-62} r={12} fill={CAFE} />
+        {/* lentes oscuros */}
+        <path d="M -20 -44 H 112" stroke={LINEA} strokeWidth={8} strokeLinecap="round" />
+        <path d="M -16 -48 H 34 V -30 Q 32 -10 10 -10 Q -14 -10 -16 -30 Z" fill={LINEA} />
+        <path d="M 52 -48 H 104 V -30 Q 102 -10 78 -10 Q 54 -10 52 -30 Z" fill={LINEA} />
+        <path d="M -4 -40 h 12 M 64 -40 h 12" stroke="#FFFFFF" strokeWidth={5} strokeLinecap="round" opacity={0.7} />
+        {/* auricular con cable */}
+        <circle cx={-56} cy={-30} r={10} fill="#C9CED6" stroke={LINEA} strokeWidth={3} />
+        <path d="M -56 -20 Q -66 30 -40 80" stroke="#C9CED6" strokeWidth={4} fill="none" />
+      </g>
+      {/* collar con picos */}
+      <path d="M 120 -270 Q 170 -230 230 -250" stroke="#E94B4B" strokeWidth={22} fill="none" strokeLinecap="round" />
+    </g>
+  );
+};
+
+/** "Zzz" que suben y se desvanecen desde (x, y) mientras alguien duerme. */
+export const Zzz: React.FC<{ x: number; y: number; desde?: number; hasta?: number; escala?: number }> = ({ x, y, desde = 0, hasta = Infinity, escala = 1 }) => {
+  const frame = useCurrentFrame();
+  if (frame < desde || frame >= hasta) return null;
+  const t = frame - desde;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${escala})`}>
+      {[0, 1, 2].map((i) => {
+        const vida = ((t + i * 16) % 48) / 48;
+        return (
+          <text
+            key={i}
+            x={vida * 70 + Math.sin(vida * 6) * 10}
+            y={-vida * 160}
+            fontFamily={FUENTE_TITULO}
+            fontSize={44 + i * 12}
+            fill="#FFFFFF"
+            stroke={LINEA}
+            strokeWidth={6}
+            paintOrder="stroke"
+            opacity={Math.min(1, (1 - vida) * 2.5) * Math.min(1, t / 6)}
+          >
+            Z
+          </text>
+        );
+      })}
+    </g>
+  );
+};
+
+/** Brazo de mamá que entra desde un lado señalando con el dedo. (x, y) = la punta del dedo; el brazo sale hacia la derecha. */
+export const BrazoMama: React.FC<{ x: number; y: number; escala?: number }> = ({ x, y, escala = 1 }) => (
+  <g transform={`translate(${x} ${y}) scale(${escala})`}>
+    <path d="M 60 0 L 1200 60" stroke={LINEA} strokeWidth={102} strokeLinecap="round" />
+    <path d="M 60 0 L 1200 60" stroke="#F4C7A1" strokeWidth={90} strokeLinecap="round" />
+    <path d="M 300 12 L 1200 60" stroke={LINEA} strokeWidth={132} />
+    <path d="M 306 12 L 1200 60" stroke="#3FB8AF" strokeWidth={120} />
+    <rect x={40} y={-26} width={80} height={60} rx={26} fill="#F4C7A1" stroke={LINEA} strokeWidth={G} />
+    <rect x={-40} y={-20} width={100} height={26} rx={13} fill="#F4C7A1" stroke={LINEA} strokeWidth={G} />
+  </g>
+);
+
+/** Letrero colgado del cuello con texto en varias líneas. (x, y) = centro del cartón. */
+export const Letrero: React.FC<{ x: number; y: number; lineas: string[]; escala?: number; rot?: number }> = ({ x, y, lineas, escala = 1, rot = 0 }) => {
+  const alto = 50 + lineas.length * 44;
+  const ancho = Math.max(340, Math.max(...lineas.map((l) => l.length)) * 21 + 50);
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${escala})`}>
+      <path d={`M -90 ${-alto / 2} L 0 ${-alto / 2 - 120} L 90 ${-alto / 2}`} stroke={LINEA} strokeWidth={5} fill="none" />
+      <rect x={-ancho / 2} y={-alto / 2} width={ancho} height={alto} rx={12} fill="#FFFBEF" stroke={LINEA} strokeWidth={G} />
+      {lineas.map((l, i) => (
+        <text key={i} x={0} y={-alto / 2 + 58 + i * 44} textAnchor="middle" fontFamily={FUENTE_TITULO} fontSize={i === 0 ? 40 : 34} fill={i === 0 ? "#E5484D" : LINEA}>
+          {l}
+        </text>
+      ))}
+    </g>
+  );
+};
+
+/** Cinta de distancia entre dos postes, con su etiqueta. Piso en y = 0. */
+export const CintaDistancia: React.FC<{ x0: number; x1: number; texto?: string }> = ({ x0, x1, texto = "5 M" }) => {
+  const frame = useCurrentFrame();
+  const panza = 18 + Math.sin(frame / 14) * 4;
+  const mx = (x0 + x1) / 2;
+  return (
+    <g>
+      {[x0, x1].map((px) => (
+        <g key={px}>
+          <rect x={px - 12} y={-240} width={24} height={230} rx={8} fill="#FFD93D" stroke={LINEA} strokeWidth={G} />
+          <ellipse cx={px} cy={-6} rx={46} ry={14} fill="#3D4A5C" stroke={LINEA} strokeWidth={4} />
+        </g>
+      ))}
+      <path d={`M ${x0} -220 Q ${mx} ${-220 + panza * 2} ${x1} -220`} stroke={LINEA} strokeWidth={22} fill="none" />
+      <path d={`M ${x0} -220 Q ${mx} ${-220 + panza * 2} ${x1} -220`} stroke="#FF5D73" strokeWidth={14} fill="none" strokeDasharray="34 22" />
+      <rect x={mx - 70} y={-220 + panza - 34} width={140} height={60} rx={14} fill="#FFFFFF" stroke={LINEA} strokeWidth={G} />
+      <text x={mx} y={-220 + panza + 12} textAnchor="middle" fontFamily={FUENTE_TITULO} fontSize={40} fill={LINEA}>
+        {texto}
+      </text>
+    </g>
+  );
+};
+
+/** Hámster redondito que corre. Piso en y = 0; mira a la izquierda. */
+export const Hamster: React.FC<{ x: number; escala?: number }> = ({ x, escala = 1 }) => {
+  const frame = useCurrentFrame();
+  const salto = -Math.abs(Math.sin(frame / 2.5)) * 14;
+  return (
+    <g transform={`translate(${x} ${salto}) scale(${escala})`}>
+      <ellipse cx={0} cy={-70} rx={90} ry={70} fill="#F2B28C" stroke={LINEA} strokeWidth={G} />
+      <ellipse cx={-20} cy={-50} rx={50} ry={36} fill="#FFF1DE" />
+      <circle cx={-50} cy={-136} r={20} fill="#F2B28C" stroke={LINEA} strokeWidth={G} />
+      <circle cx={30} cy={-136} r={20} fill="#F2B28C" stroke={LINEA} strokeWidth={G} />
+      <circle cx={-56} cy={-88} r={9} fill={LINEA} />
+      <circle cx={-6} cy={-88} r={9} fill={LINEA} />
+      <ellipse cx={-34} cy={-70} rx={9} ry={6} fill="#F2A7C3" />
+      <ellipse cx={-76} cy={-66} rx={14} ry={8} fill="#FFB3C1" opacity={0.8} />
+    </g>
+  );
+};
+
+/** Tumbona de playa. Piso en y = 0; el asiento queda a ~100 de alto. */
+export const Tumbona: React.FC<{ x: number; escala?: number }> = ({ x, escala = 1 }) => (
+  <g transform={`translate(${x} 0) scale(${escala})`}>
+    <path d="M -200 0 L -160 -100 M 180 0 L 140 -100 M -100 0 L -60 -100" stroke="#8A5A3C" strokeWidth={14} strokeLinecap="round" />
+    <path d="M -220 -110 H 150 L 260 -330 L 230 -344 L 130 -140 H -220 Z" fill="#FF8FA3" stroke={LINEA} strokeWidth={G} strokeLinejoin="round" />
+    <path d="M -160 -110 V -140 M -80 -110 V -140 M 0 -110 V -140 M 80 -110 V -140" stroke="#FFFFFF" strokeWidth={10} />
+  </g>
+);
+
+/** Familia "estable" de ensueño: tres siluetas pastel sonrientes (papá, mamá, hijo). Piso en y = 0. */
+export const FamiliaSueno: React.FC<{ x: number; escala?: number }> = ({ x, escala = 1 }) => {
+  const frame = useCurrentFrame();
+  const gente = [
+    { dx: -170, alto: 520, color: "#8EC5FF" },
+    { dx: 30, alto: 480, color: "#FFB3D1" },
+    { dx: 200, alto: 300, color: "#B9F0A8" },
+  ];
+  return (
+    <g transform={`translate(${x} 0) scale(${escala})`}>
+      {gente.map((p, i) => {
+        const r = p.alto * 0.17;
+        const dy = Math.sin(frame / 12 + i) * 4;
+        return (
+          <g key={i} transform={`translate(${p.dx} ${dy})`}>
+            <rect x={-r * 1.1} y={-p.alto + r * 1.9} width={r * 2.2} height={p.alto - r * 1.9} rx={r} fill={p.color} stroke={LINEA} strokeWidth={G} />
+            <circle cx={0} cy={-p.alto + r} r={r} fill={p.color} stroke={LINEA} strokeWidth={G} />
+            <path d={`M ${-r * 0.45} ${-p.alto + r * 1.1} Q 0 ${-p.alto + r * 1.55} ${r * 0.45} ${-p.alto + r * 1.1}`} stroke={LINEA} strokeWidth={5} fill="none" strokeLinecap="round" />
+            <circle cx={-r * 0.35} cy={-p.alto + r * 0.75} r={5} fill={LINEA} />
+            <circle cx={r * 0.35} cy={-p.alto + r * 0.75} r={5} fill={LINEA} />
+          </g>
+        );
+      })}
     </g>
   );
 };

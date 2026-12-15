@@ -1,0 +1,78 @@
+{
+  "metadata": {
+    "soundFile": "voces/qps-002-lograras-ponerla/13-michi.mp3",
+    "duration": 1.67
+  },
+  "mouthCues": [
+    {
+      "start": 0,
+      "end": 0.12,
+      "value": "B"
+    },
+    {
+      "start": 0.12,
+      "end": 0.2,
+      "value": "A"
+    },
+    {
+      "start": 0.2,
+      "end": 0.27,
+      "value": "C"
+    },
+    {
+      "start": 0.27,
+      "end": 0.34,
+      "value": "H"
+    },
+    {
+      "start": 0.34,
+      "end": 0.42,
+      "value": "A"
+    },
+    {
+      "start": 0.42,
+      "end": 0.54,
+      "value": "C"
+    },
+    {
+      "start": 0.54,
+      "end": 0.68,
+      "value": "B"
+    },
+    {
+      "start": 0.68,
+      "end": 0.82,
+      "value": "C"
+    },
+    {
+      "start": 0.82,
+      "end": 1.03,
+      "value": "B"
+    },
+    {
+      "start": 1.03,
+      "end": 1.17,
+      "value": "C"
+    },
+    {
+      "start": 1.17,
+      "end": 1.31,
+      "value": "D"
+    },
+    {
+      "start": 1.31,
+      "end": 1.38,
+      "value": "C"
+    },
+    {
+      "start": 1.38,
+      "end": 1.46,
+      "value": "A"
+    },
+    {
+      "start": 1.46,
+      "end": 1.67,
+      "value": "X"
+    }
+  ]
+}

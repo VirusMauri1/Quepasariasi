@@ -1,0 +1,188 @@
+{
+  "metadata": {
+    "soundFile": "voces/qps-003-llave-al-gato/12-bit.mp3",
+    "duration": 5.85
+  },
+  "mouthCues": [
+    {
+      "start": 0,
+      "end": 0.08,
+      "value": "X"
+    },
+    {
+      "start": 0.08,
+      "end": 0.73,
+      "value": "B"
+    },
+    {
+      "start": 0.73,
+      "end": 0.94,
+      "value": "C"
+    },
+    {
+      "start": 0.94,
+      "end": 1.01,
+      "value": "B"
+    },
+    {
+      "start": 1.01,
+      "end": 1.4,
+      "value": "X"
+    },
+    {
+      "start": 1.4,
+      "end": 1.48,
+      "value": "B"
+    },
+    {
+      "start": 1.48,
+      "end": 1.56,
+      "value": "A"
+    },
+    {
+      "start": 1.56,
+      "end": 1.67,
+      "value": "C"
+    },
+    {
+      "start": 1.67,
+      "end": 1.81,
+      "value": "B"
+    },
+    {
+      "start": 1.81,
+      "end": 1.88,
+      "value": "E"
+    },
+    {
+      "start": 1.88,
+      "end": 1.95,
+      "value": "F"
+    },
+    {
+      "start": 1.95,
+      "end": 2.16,
+      "value": "B"
+    },
+    {
+      "start": 2.16,
+      "end": 2.76,
+      "value": "X"
+    },
+    {
+      "start": 2.76,
+      "end": 2.83,
+      "value": "B"
+    },
+    {
+      "start": 2.83,
+      "end": 2.96,
+      "value": "F"
+    },
+    {
+      "start": 2.96,
+      "end": 3.17,
+      "value": "B"
+    },
+    {
+      "start": 3.17,
+      "end": 3.25,
+      "value": "A"
+    },
+    {
+      "start": 3.25,
+      "end": 3.33,
+      "value": "C"
+    },
+    {
+      "start": 3.33,
+      "end": 3.54,
+      "value": "F"
+    },
+    {
+      "start": 3.54,
+      "end": 3.61,
+      "value": "C"
+    },
+    {
+      "start": 3.61,
+      "end": 3.68,
+      "value": "B"
+    },
+    {
+      "start": 3.68,
+      "end": 3.75,
+      "value": "C"
+    },
+    {
+      "start": 3.75,
+      "end": 3.82,
+      "value": "B"
+    },
+    {
+      "start": 3.82,
+      "end": 4.04,
+      "value": "X"
+    },
+    {
+      "start": 4.04,
+      "end": 4.1,
+      "value": "B"
+    },
+    {
+      "start": 4.1,
+      "end": 4.23,
+      "value": "F"
+    },
+    {
+      "start": 4.23,
+      "end": 4.72,
+      "value": "B"
+    },
+    {
+      "start": 4.72,
+      "end": 4.79,
+      "value": "C"
+    },
+    {
+      "start": 4.79,
+      "end": 4.87,
+      "value": "A"
+    },
+    {
+      "start": 4.87,
+      "end": 4.93,
+      "value": "D"
+    },
+    {
+      "start": 4.93,
+      "end": 4.98,
+      "value": "A"
+    },
+    {
+      "start": 4.98,
+      "end": 5.23,
+      "value": "D"
+    },
+    {
+      "start": 5.23,
+      "end": 5.3,
+      "value": "C"
+    },
+    {
+      "start": 5.3,
+      "end": 5.37,
+      "value": "E"
+    },
+    {
+      "start": 5.37,
+      "end": 5.44,
+      "value": "B"
+    },
+    {
+      "start": 5.44,
+      "end": 5.85,
+      "value": "X"
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "id": "qps-003-llave-al-gato",
+  "tipo": "que-pasaria-si",
+  "titulo": "¿Qué pasaría si en vez de darle las buenas noches a tu gato le hicieras una llave?",
+  "escenas": [
+    {
+      "id": "gancho",
+      "fondo": "cuarto",
+      "antes": 0.4,
+      "despues": 0.8,
+      "transicion": "barrido",
+      "lineas": [
+        {
+          "id": "01",
+          "personaje": "tito",
+          "texto": "¿Y si en vez de \"buenas noches\"… le hago una llave a Michi?"
+        }
+      ]
+    },
+    {
+      "id": "segundo-1",
+      "fondo": "cuarto",
+      "transicion": "barrido",
+      "antes": 0.4,
+      "lineas": [
+        {
+          "id": "02",
+          "personaje": "bit",
+          "texto": "Segundo uno: Michi busca cariño. Pero viste tres peleas y ya te crees brasileño."
+        },
+        {
+          "id": "03",
+          "personaje": "tito",
+          "texto": "¡Oss!"
+        }
+      ]
+    },
+    {
+      "id": "segundo-3",
+      "fondo": "cuarto",
+      "transicion": "fundido",
+      "subtitulosAbajo": true,
+      "antes": 1.0,
+      "despues": 0.8,
+      "lineas": [
+        {
+          "id": "04",
+          "personaje": "bit",
+          "texto": "Segundo tres: funciona como en caricatura. Se duerme sin cuento ni lechita."
+        }
+      ]
+    },
+    {
+      "id": "minuto-1-5",
+      "fondo": "playa",
+      "transicion": "barrido",
+      "lineas": [
+        {
+          "id": "05",
+          "personaje": "bit",
+          "texto": "Minuto uno: sueña con una familia estable… y sin antecedentes de estupidez."
+        },
+        {
+          "id": "06",
+          "personaje": "bit",
+          "texto": "Minuto cinco: despierta. Sigue viviendo contigo.",
+          "pausaAntes": 0.8
+        }
+      ]
+    },
+    {
+      "id": "hora-1",
+      "fondo": "cuarto",
+      "transicion": "deslizar",
+      "despues": 0.6,
+      "lineas": [
+        {
+          "id": "07",
+          "personaje": "bit",
+          "texto": "Hora uno: le ofreces atún. Se lo come… pero no retira los cargos."
+        }
+      ]
+    },
+    {
+      "id": "dia-1-7",
+      "fondo": "ciudad",
+      "transicion": "barrido",
+      "lineas": [
+        {
+          "id": "08",
+          "personaje": "bit",
+          "texto": "Día uno: se muda con la vecina. Ella sí da las buenas noches sin pelear."
+        },
+        {
+          "id": "09",
+          "personaje": "bit",
+          "texto": "Día siete: contrata seguridad privada.",
+          "pausaAntes": 0.4
+        }
+      ]
+    },
+    {
+      "id": "dia-15",
+      "fondo": "cuarto",
+      "transicion": "barrido",
+      "lineas": [
+        {
+          "id": "10",
+          "personaje": "bit",
+          "texto": "Día quince: tu mamá te obliga a pedirle perdón. De rodillas. A alguien que usa arenero."
+        },
+        {
+          "id": "11",
+          "personaje": "tito",
+          "texto": "Perdón, señor Michi."
+        }
+      ]
+    },
+    {
+      "id": "dia-30",
+      "fondo": "cuarto",
+      "transicion": "glitch",
+      "lineas": [
+        {
+          "id": "12",
+          "personaje": "bit",
+          "texto": "Día treinta: te perdona… pero cada madrugada se te sienta en la cara."
+        },
+        {
+          "id": "13",
+          "personaje": "michi",
+          "texto": "Perdono, pero no olvido."
+        }
+      ]
+    },
+    {
+      "id": "remate",
+      "fondo": "ciudad",
+      "despues": 2.8,
+      "lineas": [
+        {
+          "id": "14",
+          "personaje": "bit",
+          "texto": "Día trescientos sesenta y cinco: tienes prohibido acercarte a mamíferos de menos de cinco kilos."
+        },
+        {
+          "id": "15",
+          "personaje": "tito",
+          "texto": "Buenas noches… desde aquí."
+        }
+      ]
+    }
+  ]
+}

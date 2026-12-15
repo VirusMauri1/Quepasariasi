@@ -67,5 +67,6 @@ export const EXPR: Record<Expresion, ParamsExpresion> = {
   sorprendido: { cierre: 0, pupila: 0.6, altoOjo: 1.15, cejaIzq: [-1.85, -1.75], cejaDer: [-1.85, -1.75], sudor: false },
   molesto: { cierre: 0.45, pupila: 1, altoOjo: 0.95, cejaIzq: [-1.0, -1.6], cejaDer: [-1.0, -1.6], sudor: false },
   asustado: { cierre: 0, pupila: 0.5, altoOjo: 1.1, cejaIzq: [-1.85, -1.3], cejaDer: [-1.85, -1.3], sudor: true },
+  dormido: { cierre: 1, pupila: 1, altoOjo: 1, cejaIzq: [-1.2, -1.2], cejaDer: [-1.2, -1.2], sudor: false },
   picaro: { cierre: 0.5, pupila: 1, altoOjo: 1, cejaIzq: [-1.3, -1.3], cejaDer: [-1.95, -1.85], sudor: false },
 };

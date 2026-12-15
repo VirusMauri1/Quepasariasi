@@ -69,7 +69,7 @@ src/componentes/                PantallaBit, transiciones, Sfx, fuentes, dialogo
 src/personajes/                 elenco en SVG + elenco.ts (registro de todos) + base.tsx (piezas comunes) — ficha en README.md
 src/fondos/                     fondos por capas + catálogo + <Escenario> + _Plantilla.tsx
 src/efectos/                    explosión, polvo, mareo, signos, onomatopeyas, líneas de acción, destello, partículas
-src/objetos/                    props del mundo (celular, pala, casco, lentes, flor, billete, foco, casa, carro…) + enCuerpo() para ponerlos en la mano/cabeza
+src/objetos/                    props del mundo (celular, pala, casco, lentes, flor, billete, foco, casa, carro, audífonos, almohada, aro de luz, fantasma del abuelo, espectacular, cinta de pelea, lata de atún, corona, cojín de rey, arenero, perro guardaespaldas, hámster, letrero, cinta de distancia, Zzz…) + enCuerpo() (`PUNTOS_TITO`, `PUNTOS_MICHI`) para ponerlos en la mano/cabeza
 src/escenas/                    pruebas internas (DemoKit, PruebaFondos, hojas de personajes, pruebas de voz)
 scripts/                        episodio.mjs (crear/revisar/voces), voces.mjs, boca.mjs, sfx.mjs, normalizar.mjs
 herramientas/                   Rhubarb (no va en git) · out/ renders (no van en git)
@@ -80,7 +80,7 @@ herramientas/                   Rhubarb (no va en git) · out/ renders (no van e
 - Elenco: **Tito** (el curioso, pregunta e improvisa), **Bit** (robot sarcástico, da los datos), **Michi** (gato dramático, sufre las consecuencias). Tono juvenil y con humor. Ficha completa en [src/personajes/README.md](src/personajes/README.md).
 - Secundarios (**máx. 1–2 por video**, nunca le roban el protagonismo al trío): **Abuela Chela** (`chela`, contraste "en mis tiempos", mentora con pasado misterioso), **Vale** (`vale`, inventora: sus máquinas arrancan los desastres; rival de Bit), **Lu** (`lu`, siempre grabando: opinión de internet, "el chat" en historias), **Sofi** (`sofi`, deportista: escenarios físicos), **Kevin** (`kevin`, dice el mito que Bit desmiente), **Don Toño** (`tono`, la tiendita: consigue cualquier objeto y sabe los chismes), **Bigotes** (`bigotes`, gato callejero, rival de Michi y villano de historias). En guiones van en mayúsculas (`TOÑO` → `tono` en código). Registro con estaturas en `src/personajes/elenco.ts`; ficha, muletillas y paletas en el README. **Sus voces todavía no están elegidas**: antes de usarlos con diálogo, `npm run voces -- buscar <personaje>` → `agregar` → `probar` → `elegir`.
 - Estilo **2D plano** con contorno `#1F1B2E`, colores sólidos, legible en celular.
-- Props: `expresion` (neutral, feliz, sorprendido, molesto, asustado, picaro), `pose` (normal, senalar, panico, pensar), `boca`, `mirar`, `altura`, `semilla`, `voltear`. Parpadeo, respiración, cola y antena son automáticos; boca por formas Rhubarb (A–H, X).
+- Props: `expresion` (neutral, feliz, sorprendido, molesto, asustado, picaro, dormido), `pose` (normal, senalar, panico, pensar), `boca`, `mirar`, `altura`, `semilla`, `voltear`. Parpadeo, respiración, cola y antena son automáticos; boca por formas Rhubarb (A–H, X).
 - Para agregar una expresión o pose: tipo en `tipos.ts`, `EXPR` en `util.ts` (y `OjoPantalla` en `Bit.tsx`), tabla `POSES_*` de cada personaje; revisar en `HojaExpresiones` / `PruebaPersonajes` (hojas internas en 16:9, no se publican).
 
 ## Kit visual
@@ -92,7 +92,7 @@ herramientas/                   Rhubarb (no va en git) · out/ renders (no van e
 - **Actores**: `<Actor personaje="michi" x altura movimientos congelado={{ desde }} entre={[desde, hasta]} />` + props del personaje. Movimientos: `entrar, salir, caminar, saltar, caer, volar, flotar, temblar, aparecer, desaparecer, rebotar`. `segun(frame, [[0, "neutral"], [g.t("03"), "asustado"]])` cambia expresión/pose en el tiempo.
 - **Efectos**: en el mundo (`<Capa>`): `Explosion`, `Polvo`, `EstrellasMareo`, `Signo`; en pantalla: `Onomatopeya`, `LineasAccion`, `Destello`, `Particulas` (nieve, confeti, chispas, burbujas).
 - **Textos**: `Gancho` (con `etiqueta` configurable), `TarjetaDato` (cuenta el número), `Votacion` (2–3 opciones; solo historias), `Cierre` (solo qps), `Recapitulacion` (historias parte 2+). Subtítulos automáticos.
-- **Carteles** (`Carteles.tsx`): `CartelDia` (formato "Día 1, Día 2…", la hoja se arranca), `Sello` (sí/no), `BotonOmitir`, `SolSinFiltro`, `Corazones`, `MonedaTachada`, `FlechaDeslizar`, `Noche` (oscurece la escena).
+- **Carteles** (`Carteles.tsx`): `CartelDia` (formato "Día 1, Día 2…", la hoja se arranca; etiqueta opcional: `[f, "1", "SEGUNDO"]`), `Sello` (sí/no), `BotonOmitir`, `SolSinFiltro`, `Corazones`, `MonedaTachada`, `FlechaDeslizar`, `Noche` (oscurece la escena).
 - **Objetos** (`src/objetos/Objetos.tsx`): props con contorno para dibujar en `<Capa><Dibujo>`. `enCuerpo(actor, PUNTOS_TITO.manoDer.normal)` da el punto del mundo de una mano/cabeza; si el actor se mueve, mover el objeto igual (ver `caminata`/`temblor` en qps-001).
 - **Pantalla de Bit** (`PantallaBit`, `GraficaBarras`, `TextoTerminal`): ocupa toda la pantalla; usarla como corte de unos segundos dentro de una escena (ver `consecuencia-1` del ejemplo qps) y marcar la escena con `subtitulosAbajo`.
 - **Transiciones** (en `lineas.json`): `barrido` (la del canal), `glitch`, `iris`, `empujon`, `deslizar`, `cortina`, `fundido`. Duraciones en `reglas.json`.
