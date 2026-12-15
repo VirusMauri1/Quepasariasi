@@ -1,7 +1,8 @@
 import { staticFile } from "remotion";
-import type { Expresion, FormaBoca } from "../personajes";
+import type { Expresion, FormaBoca, NombrePersonaje } from "../personajes";
 
-export type NombrePersonaje = "tito" | "bit" | "michi";
+// El elenco completo vive en src/personajes/elenco.ts
+export type { NombrePersonaje };
 
 /** Formato JSON que escribe Rhubarb (`-f json`). */
 export type DatosRhubarb = {

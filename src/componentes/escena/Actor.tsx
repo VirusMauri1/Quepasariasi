@@ -1,6 +1,6 @@
 import React from "react";
 import { Easing, useCurrentFrame, useVideoConfig } from "remotion";
-import { Bit, Michi, PropsPersonaje, Tito } from "../../personajes";
+import { ELENCO, NombrePersonaje, PropsPersonaje } from "../../personajes";
 
 /**
  * Movimientos que se pueden encadenar. Cada uno empieza en `desde` (frame de la escena)
@@ -169,10 +169,9 @@ const combinar = (movs: Movimiento[], frame: number, fps: number): Efecto =>
     };
   }, NEUTRO);
 
-const COMPONENTES = { tito: Tito, bit: Bit, michi: Michi };
 
 export type PropsActor = Omit<PropsPersonaje, "sombra"> & {
-  personaje: keyof typeof COMPONENTES;
+  personaje: NombrePersonaje;
   /** Posición de los pies en el mundo */
   x: number;
   y?: number;
@@ -197,7 +196,7 @@ export const Actor: React.FC<PropsActor> = ({
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const e = combinar(movimientos, frame, fps);
-  const Comp = COMPONENTES[personaje];
+  const Comp: React.FC<PropsPersonaje> = ELENCO[personaje].Componente;
   const ancho = (altura * 2) / 3;
   const pies = altura * (582 / 600);
   const elevacion = Math.max(0, -e.dy);

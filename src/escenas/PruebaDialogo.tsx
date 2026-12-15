@@ -9,7 +9,7 @@ import {
   lineaActual,
   NombrePersonaje,
 } from "../componentes/dialogo";
-import { Bit, Michi, Tito } from "../personajes";
+import { ELENCO } from "../personajes";
 
 export type PropsPruebaDialogo = {
   lineas: LineaDialogo[];
@@ -18,14 +18,16 @@ export type PropsPruebaDialogo = {
   cargadas?: LineaCargada[];
 };
 
-const ORDEN: NombrePersonaje[] = ["tito", "bit", "michi"];
 const FUENTE = "Arial, sans-serif";
 
-/** Escena simple para probar voces: los tres personajes, el que habla mueve la boca, subtítulo abajo. */
+/** Escena simple para probar voces: los personajes que hablan en la lista, el que habla mueve la boca, subtítulo abajo. */
 export const PruebaDialogo: React.FC<PropsPruebaDialogo> = ({ cargadas = [], aviso }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const actual = lineaActual(cargadas, frame);
+  // Se muestran los personajes que hablan en la lista (máx. 4), o el elenco principal si no hay líneas
+  const presentes = [...new Set(cargadas.map((l) => l.personaje))];
+  const ORDEN: NombrePersonaje[] = presentes.length ? presentes.slice(0, 4) : ["tito", "bit", "michi"];
   const iHabla = actual ? ORDEN.indexOf(actual.personaje) : -1;
 
   const props = (p: NombrePersonaje, i: number) => ({
@@ -45,9 +47,10 @@ export const PruebaDialogo: React.FC<PropsPruebaDialogo> = ({ cargadas = [], avi
       </div>
 
       <div style={{ position: "absolute", left: 0, right: 0, bottom: 230, display: "flex", justifyContent: "space-around", alignItems: "flex-end" }}>
-        <Tito {...props("tito", 0)} altura={560} semilla={0} />
-        <Bit {...props("bit", 1)} altura={560} semilla={2} />
-        <Michi {...props("michi", 2)} altura={480} semilla={4} />
+        {ORDEN.map((p, i) => {
+          const { Componente, altura } = ELENCO[p];
+          return <Componente key={p} {...props(p, i)} altura={altura * 0.96} semilla={i * 2} />;
+        })}
       </div>
 
       {actual?.texto ? (

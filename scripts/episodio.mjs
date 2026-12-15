@@ -246,7 +246,7 @@ export const Video: React.FC<PropsEpisodio> = ({ plan }) => (plan ? <Episodio pl
       const toca = solo ? solo.has(l.id) : rehacer || !existe || cambio;
       if (!toca) continue;
       const p = config.personajes[l.personaje];
-      if (!p?.voz) throw new Error(`${l.personaje} no tiene voz en scripts/voces.json`);
+      if (!p?.voz) throw new Error(`${l.personaje} todavía no tiene voz. Búscala con: npm run voces -- buscar ${l.personaje}  (y luego agregar / probar / elegir)`);
       process.stdout.write(`  ${l.id} ${l.personaje.padEnd(6)} ${cambio ? "(texto cambió) " : ""}… `);
       await generarVoz({ vozId: p.voz, texto: l.texto, modelo: config.modelo, ajustes: p.ajustes, filtro: p.filtro, salida });
       const b = generarBoca(salida);

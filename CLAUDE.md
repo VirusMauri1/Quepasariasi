@@ -66,7 +66,7 @@ src/componentes/escena/         cámara virtual, capas, <Actor> con movimientos
 src/componentes/texto/          Subtitulos, Gancho, TarjetaDato, Votacion (Textos.tsx) · Cierre, Recapitulacion (Cierres.tsx)
                                 · CartelDia, Sello, BotonOmitir, SolSinFiltro, Corazones, MonedaTachada, FlechaDeslizar, Noche (Carteles.tsx)
 src/componentes/                PantallaBit, transiciones, Sfx, fuentes, dialogo
-src/personajes/                 Tito, Bit, Michi (SVG) — ficha en README.md
+src/personajes/                 elenco en SVG + elenco.ts (registro de todos) + base.tsx (piezas comunes) — ficha en README.md
 src/fondos/                     fondos por capas + catálogo + <Escenario> + _Plantilla.tsx
 src/efectos/                    explosión, polvo, mareo, signos, onomatopeyas, líneas de acción, destello, partículas
 src/objetos/                    props del mundo (celular, pala, casco, lentes, flor, billete, foco, casa, carro…) + enCuerpo() para ponerlos en la mano/cabeza
@@ -78,6 +78,7 @@ herramientas/                   Rhubarb (no va en git) · out/ renders (no van e
 ## Sistema de personajes
 
 - Elenco: **Tito** (el curioso, pregunta e improvisa), **Bit** (robot sarcástico, da los datos), **Michi** (gato dramático, sufre las consecuencias). Tono juvenil y con humor. Ficha completa en [src/personajes/README.md](src/personajes/README.md).
+- Secundarios (**máx. 1–2 por video**, nunca le roban el protagonismo al trío): **Abuela Chela** (`chela`, contraste "en mis tiempos", mentora con pasado misterioso), **Vale** (`vale`, inventora: sus máquinas arrancan los desastres; rival de Bit), **Lu** (`lu`, siempre grabando: opinión de internet, "el chat" en historias), **Sofi** (`sofi`, deportista: escenarios físicos), **Kevin** (`kevin`, dice el mito que Bit desmiente), **Don Toño** (`tono`, la tiendita: consigue cualquier objeto y sabe los chismes), **Bigotes** (`bigotes`, gato callejero, rival de Michi y villano de historias). En guiones van en mayúsculas (`TOÑO` → `tono` en código). Registro con estaturas en `src/personajes/elenco.ts`; ficha, muletillas y paletas en el README. **Sus voces todavía no están elegidas**: antes de usarlos con diálogo, `npm run voces -- buscar <personaje>` → `agregar` → `probar` → `elegir`.
 - Estilo **2D plano** con contorno `#1F1B2E`, colores sólidos, legible en celular.
 - Props: `expresion` (neutral, feliz, sorprendido, molesto, asustado, picaro), `pose` (normal, senalar, panico, pensar), `boca`, `mirar`, `altura`, `semilla`, `voltear`. Parpadeo, respiración, cola y antena son automáticos; boca por formas Rhubarb (A–H, X).
 - Para agregar una expresión o pose: tipo en `tipos.ts`, `EXPR` en `util.ts` (y `OjoPantalla` en `Bit.tsx`), tabla `POSES_*` de cada personaje; revisar en `HojaExpresiones` / `PruebaPersonajes` (hojas internas en 16:9, no se publican).

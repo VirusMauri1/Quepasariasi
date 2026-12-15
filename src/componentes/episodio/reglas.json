@@ -8,7 +8,18 @@
   "antes": 0.5,
   "despues": 0.4,
   "pausa": 0.25,
-  "palabrasPorSegundo": { "tito": 2.4, "bit": 2.0, "michi": 2.6 },
+  "palabrasPorSegundo": {
+    "tito": 2.4,
+    "bit": 2.0,
+    "michi": 2.6,
+    "chela": 2.1,
+    "vale": 2.6,
+    "lu": 2.8,
+    "sofi": 2.6,
+    "kevin": 2.5,
+    "tono": 2.3,
+    "bigotes": 2.2
+  },
   "transiciones": {
     "barrido": 22,
     "fundido": 14,

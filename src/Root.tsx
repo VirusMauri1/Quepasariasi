@@ -1,6 +1,7 @@
 import React from "react";
 import { Composition, Folder, Still } from "remotion";
 import { HojaBocas, HojaExpresiones } from "./escenas/Hojas";
+import { HojaElenco, HojaExpresionesSecundarios, HojaPosesSecundarios } from "./escenas/HojasElenco";
 import {
   LINEA_DEMO,
   metadataDialogo,
@@ -46,6 +47,9 @@ export const RemotionRoot: React.FC = () => {
         />
         <Still id="HojaExpresiones" component={HojaExpresiones} width={1920} height={1080} />
         <Still id="HojaBocas" component={HojaBocas} width={1920} height={1080} />
+        <Still id="HojaElenco" component={HojaElenco} width={1920} height={1080} />
+        <Still id="HojaExpresionesSecundarios" component={HojaExpresionesSecundarios} width={1920} height={2160} />
+        <Still id="HojaPosesSecundarios" component={HojaPosesSecundarios} width={1920} height={2160} />
       </Folder>
       <Folder name="Kit">
         <Composition id="DemoKit" component={DemoKit} calculateMetadata={metadataDemo} defaultProps={{}} durationInFrames={DURACION_DEMO} fps={30} width={1080} height={1920} />

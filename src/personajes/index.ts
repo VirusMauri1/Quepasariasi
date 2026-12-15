@@ -1,4 +1,13 @@
 export { Tito, COLORES_TITO } from "./Tito";
 export { Bit, COLORES_BIT } from "./Bit";
 export { Michi, COLORES_MICHI } from "./Michi";
+export { Chela, COLORES_CHELA } from "./Chela";
+export { Vale, COLORES_VALE } from "./Vale";
+export { Lu, COLORES_LU } from "./Lu";
+export { Sofi, COLORES_SOFI } from "./Sofi";
+export { Kevin, COLORES_KEVIN } from "./Kevin";
+export { Tono, COLORES_TONO } from "./Tono";
+export { Bigotes, COLORES_BIGOTES } from "./Bigotes";
+export { ELENCO, NOMBRES_PERSONAJES } from "./elenco";
+export type { NombrePersonaje } from "./elenco";
 export * from "./tipos";

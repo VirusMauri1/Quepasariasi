@@ -1,5 +1,6 @@
 import type { NombrePersonaje } from "../dialogo";
 import type { NombreTransicion } from "../transiciones";
+import { NOMBRES_PERSONAJES } from "../../personajes/elenco";
 import reglas from "./reglas.json";
 
 /**
@@ -47,7 +48,7 @@ export type DatosEpisodio = {
   escenas: EscenaDatos[];
 };
 
-const PERSONAJES: NombrePersonaje[] = ["tito", "bit", "michi"];
+const PERSONAJES: string[] = NOMBRES_PERSONAJES;
 const TRANSICIONES = Object.keys(reglas.transiciones);
 
 /** Valida el JSON del episodio y explica en español qué está mal. */

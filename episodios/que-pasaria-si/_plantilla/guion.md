@@ -25,6 +25,7 @@ ESTRUCTURA (cada "# Escena: id" se vuelve una escena del video, con ese id):
 
 CONVENCIONES (todo lo visual se decide aquí, no al animar):
   PERSONAJE (expresion, pose): texto     → una línea = un audio de voz. Personajes: TITO, BIT, MICHI
+                                           y secundarios: CHELA, VALE, LU, SOFI, KEVIN, TOÑO, BIGOTES (máx. 1–2 por video)
   [acción]                               → lo que pasa sin diálogo (entrar, salir, caminar, saltar, caer, volar,
                                            flotar, temblar, aparecer, desaparecer, rebotar, congelarse…)
   PLANO: general | conjunto | medio de X | primer plano de X | detalle de X

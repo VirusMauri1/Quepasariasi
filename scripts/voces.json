@@ -92,6 +92,132 @@
           "id": "N2lVS1w4EtoT3dr4eOWO"
         }
       ]
+    },
+    "chela": {
+      "voz": "",
+      "ajustes": {
+        "stability": 0.45,
+        "similarity_boost": 0.75,
+        "style": 0.4,
+        "use_speaker_boost": true,
+        "speed": 0.92
+      },
+      "filtro": "",
+      "expresionPrueba": "feliz",
+      "lineaPrueba": "¿Ya comiste, mijo? Porque en mis tiempos, cuando caía un meteorito, primero se comía y luego se corría.",
+      "busqueda": {
+        "gender": "female",
+        "age": "old"
+      },
+      "candidatos": []
+    },
+    "vale": {
+      "voz": "",
+      "ajustes": {
+        "stability": 0.45,
+        "similarity_boost": 0.75,
+        "style": 0.3,
+        "use_speaker_boost": true,
+        "speed": 1.05
+      },
+      "filtro": "",
+      "expresionPrueba": "picaro",
+      "lineaPrueba": "Técnicamente funciona. Bueno, funcionó una vez. Y explotó solo un poquito. ¡Bit, pásame la cinta!",
+      "busqueda": {
+        "gender": "female",
+        "age": "young"
+      },
+      "candidatos": []
+    },
+    "lu": {
+      "voz": "",
+      "ajustes": {
+        "stability": 0.35,
+        "similarity_boost": 0.75,
+        "style": 0.5,
+        "use_speaker_boost": true,
+        "speed": 1.1
+      },
+      "filtro": "",
+      "expresionPrueba": "feliz",
+      "lineaPrueba": "¡Hola, hola! No van a creer lo que está pasando. ¡Esto va directo a mis historias!",
+      "busqueda": {
+        "gender": "female",
+        "age": "young"
+      },
+      "candidatos": []
+    },
+    "sofi": {
+      "voz": "",
+      "ajustes": {
+        "stability": 0.4,
+        "similarity_boost": 0.75,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "filtro": "",
+      "expresionPrueba": "picaro",
+      "lineaPrueba": "¿Gravedad doble? Perfecto, entrenamiento gratis. ¡A ver quién llega primero!",
+      "busqueda": {
+        "gender": "female",
+        "age": "young"
+      },
+      "candidatos": []
+    },
+    "kevin": {
+      "voz": "",
+      "ajustes": {
+        "stability": 0.4,
+        "similarity_boost": 0.75,
+        "style": 0.45,
+        "use_speaker_boost": true,
+        "speed": 1.05
+      },
+      "filtro": "",
+      "expresionPrueba": "sorprendido",
+      "lineaPrueba": "Bro, lo vi en un video. Si te tragas un chicle, se queda siete años en tu panza. Es ciencia.",
+      "busqueda": {
+        "gender": "male",
+        "age": "young"
+      },
+      "candidatos": []
+    },
+    "tono": {
+      "voz": "",
+      "ajustes": {
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0.35,
+        "use_speaker_boost": true,
+        "speed": 0.97
+      },
+      "filtro": "",
+      "expresionPrueba": "picaro",
+      "lineaPrueba": "¿Un traje espacial? Mmm… me queda uno en talla M. Y te cuento un chisme de gratis.",
+      "busqueda": {
+        "gender": "male",
+        "age": "middle_aged"
+      },
+      "candidatos": []
+    },
+    "bigotes": {
+      "voz": "",
+      "ajustes": {
+        "stability": 0.5,
+        "similarity_boost": 0.75,
+        "style": 0.4,
+        "use_speaker_boost": true,
+        "speed": 0.95
+      },
+      "filtro": "",
+      "expresionPrueba": "molesto",
+      "lineaPrueba": "Mira nada más, el gatito de la bandana. Este barrio es mío, Michi.",
+      "busqueda": {
+        "gender": "male",
+        "age": "middle_aged"
+      },
+      "candidatos": []
     }
   }
 }
