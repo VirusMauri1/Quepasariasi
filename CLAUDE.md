@@ -48,7 +48,7 @@ Subtítulos grandes quemados siempre (mucha gente ve sin sonido). Las reglas de 
 ## Fondos
 
 - **Biblioteca base** (`src/fondos/`, catálogo en `index.ts`): `cuarto`, `ciudad`, `laboratorio`, `espacio`, `playa`. Son la base de todo; se reutilizan siempre que el guion lo permita.
-- **Fondos agregados por videos**: `obra` (obra en construcción con grúas y tierra; qps-001).
+- **Fondos agregados por videos**: `obra` (obra en construcción con grúas y tierra; qps-001), `estudio` (set de tele de bajo presupuesto con cortina, letrero "TV SOLANO" y sillón parchado; qps-005).
 - **Fondos nuevos por video**: si el guion pide otro lugar (`Fondo: NUEVO — descripción`), se crea copiando [src/fondos/_Plantilla.tsx](src/fondos/_Plantilla.tsx) (trae las instrucciones y las reglas), se registra en `src/fondos/index.ts` y queda en la biblioteca para próximos videos. Mismo estilo que los existentes: pastel saturado, formas redondeadas, animación ambiental, sin contornos gruesos (esos son de los personajes).
 - **Fondos sin fallas** (obligatorio): cada capa cubre x −3300..3300 y se extiende hacia abajo hasta y ≈ 2200 (`<Dibujo>` ya trae ese tamaño); el cielo en `<EnPantalla>`; elementos repetidos con `repetir()`; `colorBase` = color del suelo; aleatorio con `random("semilla")`. Revisar en Studio → Fondos → **PruebaUnFondo** (cambiar `lugar` en las props) o `PruebaFondos` (todos): paneo ±1300, zoom 0.6 inclinado y zoom 2.6, sin ningún borde ni hueco.
 
@@ -69,7 +69,7 @@ src/componentes/                PantallaBit, transiciones, Sfx, fuentes, dialogo
 src/personajes/                 elenco en SVG + elenco.ts (registro de todos) + base.tsx (piezas comunes) — ficha en README.md
 src/fondos/                     fondos por capas + catálogo + <Escenario> + _Plantilla.tsx
 src/efectos/                    explosión, polvo, mareo, signos, onomatopeyas, líneas de acción, destello, partículas
-src/objetos/                    props del mundo (celular, pala, casco, lentes, flor, billete, foco, casa, carro, audífonos, almohada, aro de luz, fantasma del abuelo, espectacular, cinta de pelea, lata de atún, corona, cojín de rey, arenero, perro guardaespaldas, hámster, letrero, cinta de distancia, Zzz…) + enCuerpo() (`PUNTOS_TITO`, `PUNTOS_MICHI`) para ponerlos en la mano/cabeza
+src/objetos/                    props del mundo (celular, pala, casco, lentes, flor, billete, foco, casa, carro, audífonos, almohada, aro de luz, fantasma del abuelo, espectacular, cinta de pelea, lata de atún, corona, cojín de rey, arenero, perro guardaespaldas, hámster, letrero, cinta de distancia, Zzz, micrófono, refresco, canasta de tamales, carrito de juguete, cámara de tele, marco de tele, pan con frijoles, llave con llavero, escoba, mesa con compu…) + enCuerpo() (`PUNTOS_TITO`, `PUNTOS_MICHI`) para ponerlos en la mano/cabeza
 src/escenas/                    pruebas internas (DemoKit, PruebaFondos, hojas de personajes, pruebas de voz)
 scripts/                        episodio.mjs (crear/revisar/voces), voces.mjs, boca.mjs, sfx.mjs, normalizar.mjs
 herramientas/                   Rhubarb (no va en git) · out/ renders (no van en git)

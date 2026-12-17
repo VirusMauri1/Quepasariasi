@@ -1,0 +1,105 @@
+{
+  "id": "qps-005-tv-solano",
+  "tipo": "que-pasaria-si",
+  "titulo": "¿Qué pasaría si aparecieras en TV Solano?",
+  "escenas": [
+    {
+      "id": "gancho",
+      "fondo": "estudio",
+      "antes": 0.4,
+      "transicion": "barrido",
+      "lineas": [
+        { "id": "01", "personaje": "tito", "texto": "¿Y si me invitan a la tele? ¡A TV Solano!" },
+        { "id": "02", "personaje": "michi", "texto": "Eso no es fama." }
+      ]
+    },
+    {
+      "id": "minuto-1",
+      "fondo": "estudio",
+      "transicion": "barrido",
+      "lineas": [
+        { "id": "03", "personaje": "bit", "texto": "Minuto uno: presupuesto: treinta y cinco quetzales y un refresco de tres litros." }
+      ]
+    },
+    {
+      "id": "minuto-5",
+      "fondo": "estudio",
+      "transicion": "barrido",
+      "lineas": [
+        { "id": "04", "personaje": "bit", "texto": "Minuto cinco: el micrófono solo funciona inclinado a cuarenta y cinco grados." }
+      ]
+    },
+    {
+      "id": "minuto-10",
+      "fondo": "estudio",
+      "transicion": "glitch",
+      "lineas": [
+        { "id": "05", "personaje": "tono", "texto": "¿Y tú a qué te dedicas?" },
+        { "id": "06", "personaje": "tito", "texto": "Hago videos de ciencia y…" },
+        { "id": "07", "personaje": "tono", "texto": "¡Nos vamos a comerciales!" }
+      ]
+    },
+    {
+      "id": "minuto-15",
+      "fondo": "estudio",
+      "transicion": "barrido",
+      "lineas": [
+        { "id": "08", "personaje": "bit", "texto": "Minuto quince: el único patrocinador son los tamales de la mamá del presentador." },
+        { "id": "09", "personaje": "tono", "texto": "Me quedan tres de chipilín." }
+      ]
+    },
+    {
+      "id": "minuto-30",
+      "fondo": "ciudad",
+      "transicion": "barrido",
+      "lineas": [
+        { "id": "10", "personaje": "bit", "texto": "Minuto treinta: te ven miles. Tres son tu familia; el resto, teles de exhibición." }
+      ]
+    },
+    {
+      "id": "hora-1",
+      "fondo": "estudio",
+      "transicion": "barrido",
+      "despues": 0.8,
+      "lineas": [
+        { "id": "11", "personaje": "bit", "texto": "Hora uno: concursas por un carro. Aciertas todo… y te dan esto." }
+      ]
+    },
+    {
+      "id": "dia-1",
+      "fondo": "cuarto",
+      "transicion": "barrido",
+      "subtitulosAbajo": true,
+      "lineas": [
+        { "id": "12", "personaje": "bit", "texto": "Día uno: te haces viral… por estornudar en el momento más serio." }
+      ]
+    },
+    {
+      "id": "dia-7",
+      "fondo": "estudio",
+      "transicion": "glitch",
+      "lineas": [
+        { "id": "13", "personaje": "bit", "texto": "Día siete: contrato exclusivo. Pago: exposición, dos panes con frijoles y derecho a baño." },
+        { "id": "14", "personaje": "tito", "texto": "¡Acepto!" }
+      ]
+    },
+    {
+      "id": "giro",
+      "fondo": "estudio",
+      "transicion": "glitch",
+      "despues": 0.8,
+      "lineas": [
+        { "id": "15", "personaje": "bit", "texto": "Día trescientos sesenta y cinco: eres presentador, camarógrafo, editor, el de limpieza… y el único espectador." }
+      ]
+    },
+    {
+      "id": "remate",
+      "fondo": "cuarto",
+      "antes": 0.4,
+      "despues": 2.8,
+      "lineas": [
+        { "id": "16", "personaje": "michi", "texto": "Felicidades. Acabas de inventar ser creador de contenido." }
+      ]
+    }
+  ]
+}

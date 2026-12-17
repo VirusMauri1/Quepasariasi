@@ -122,14 +122,14 @@ export const Flor: React.FC<{ x: number; y: number; escala?: number }> = ({ x, y
   );
 };
 
-/** Billete (genérico, sin moneda de ningún país). */
-export const Billete: React.FC<{ x: number; y: number; rot?: number; escala?: number }> = ({ x, y, rot = 0, escala = 1 }) => (
+/** Billete (genérico, sin moneda de ningún país). `simbolo` "$" por defecto (p. ej. "Q" para quetzales). */
+export const Billete: React.FC<{ x: number; y: number; rot?: number; escala?: number; simbolo?: string }> = ({ x, y, rot = 0, escala = 1, simbolo = "$" }) => (
   <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${escala})`}>
     <rect x={-80} y={-42} width={160} height={84} rx={8} fill="#8BE07A" stroke={LINEA} strokeWidth={G} />
     <rect x={-66} y={-30} width={132} height={60} rx={6} fill="none" stroke="#4FA85A" strokeWidth={4} />
     <circle cx={0} cy={0} r={22} fill="#C9F2BE" stroke="#4FA85A" strokeWidth={4} />
     <text x={0} y={11} textAnchor="middle" fontSize={32} fontWeight={900} fill="#2F7A3A" fontFamily="Arial Black, Arial, sans-serif">
-      $
+      {simbolo}
     </text>
   </g>
 );
@@ -685,6 +685,212 @@ export const FamiliaSueno: React.FC<{ x: number; escala?: number }> = ({ x, esca
           </g>
         );
       })}
+    </g>
+  );
+};
+
+// ---------- Objetos de qps-005 ----------
+
+/** Micrófono de mano con su cable. (x, y) = donde se agarra; la cabeza queda arriba. */
+export const Microfono: React.FC<{ x: number; y: number; escala?: number; rot?: number; cable?: boolean }> = ({ x, y, escala = 1, rot = 0, cable = true }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${escala})`}>
+    {cable ? <path d="M 0 60 Q 20 160 -40 240 T -20 420" stroke={LINEA} strokeWidth={6} fill="none" /> : null}
+    <path d="M -16 -40 H 16 L 12 64 H -12 Z" fill="#2D3A4D" stroke={LINEA} strokeWidth={G} strokeLinejoin="round" />
+    <rect x={-20} y={-52} width={40} height={16} rx={4} fill="#8C96A6" stroke={LINEA} strokeWidth={4} />
+    <circle cx={0} cy={-86} r={38} fill="#B9C2CF" stroke={LINEA} strokeWidth={G} />
+    <path d="M -28 -96 H 28 M -32 -82 H 32 M -26 -68 H 26 M -10 -120 V -52 M 10 -120 V -52" stroke="#8C96A6" strokeWidth={4} />
+    <circle cx={-14} cy={-104} r={7} fill="#FFFFFF" opacity={0.7} />
+  </g>
+);
+
+/** Refresco de tres litros, genérico (sin marca). Base en (x, y). */
+export const Refresco: React.FC<{ x: number; y: number; escala?: number; rot?: number }> = ({ x, y, escala = 1, rot = 0 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${escala})`}>
+    <path d="M -22 -360 H 22 V -330 Q 22 -290 60 -250 Q 76 -232 76 -200 V -20 Q 76 0 56 0 H -56 Q -76 0 -76 -20 V -200 Q -76 -232 -60 -250 Q -22 -290 -22 -330 Z" fill="#FF9F43" opacity={0.92} stroke={LINEA} strokeWidth={G} strokeLinejoin="round" />
+    <rect x={-26} y={-390} width={52} height={34} rx={6} fill="#E5484D" stroke={LINEA} strokeWidth={4} />
+    <rect x={-77} y={-170} width={154} height={92} fill="#FFFFFF" stroke={LINEA} strokeWidth={4} />
+    <text x={0} y={-130} textAnchor="middle" fontFamily={FUENTE_TITULO} fontSize={30} fill="#E5484D">
+      REFRESCO
+    </text>
+    <text x={0} y={-94} textAnchor="middle" fontFamily={FUENTE_TITULO} fontSize={32} fill={LINEA}>
+      3 L
+    </text>
+    <path d="M -50 -230 V -190 M -50 -60 V -20" stroke="#FFFFFF" strokeWidth={10} strokeLinecap="round" opacity={0.6} />
+  </g>
+);
+
+/** Canasta de tamales envueltos en hoja, echando vapor. Base en (x, y). */
+export const CanastaTamales: React.FC<{ x: number; y: number; escala?: number; cartel?: string }> = ({ x, y, escala = 1, cartel }) => {
+  const frame = useCurrentFrame();
+  return (
+    <g transform={`translate(${x} ${y}) scale(${escala})`}>
+      {[-60, 0, 60].map((dx, i) => {
+        const t = ((frame + i * 14) % 42) / 42;
+        return (
+          <path
+            key={dx}
+            d={`M ${dx} ${-200 - t * 120} q 20 -30 0 -60 q -20 -30 0 -60`}
+            stroke="#FFFFFF"
+            strokeWidth={12}
+            fill="none"
+            strokeLinecap="round"
+            opacity={0.7 * (1 - t)}
+          />
+        );
+      })}
+      {[-110, -40, 30, 100].map((dx, i) => (
+        <g key={dx} transform={`rotate(${(i - 1.5) * 12} ${dx} -150)`}>
+          <path d={`M ${dx - 34} -120 Q ${dx} -260 ${dx + 34} -120 Z`} fill={i % 2 ? "#9BC86A" : "#B5D98A"} stroke={LINEA} strokeWidth={4} strokeLinejoin="round" />
+          <path d={`M ${dx} -230 V -130`} stroke="#7BA34D" strokeWidth={4} />
+        </g>
+      ))}
+      <path d="M -190 -150 H 190 L 160 0 H -160 Z" fill="#D9A55B" stroke={LINEA} strokeWidth={G} strokeLinejoin="round" />
+      {[-110, -40, 30, 100].map((dx) => (
+        <path key={dx} d={`M ${dx} -150 L ${dx + 10} 0`} stroke="#B9843F" strokeWidth={6} />
+      ))}
+      <path d="M -186 -110 H 186 M -178 -70 H 178 M -170 -30 H 170" stroke="#B9843F" strokeWidth={6} />
+      <path d="M -190 -150 Q 0 -360 190 -150" stroke="#B9843F" strokeWidth={16} fill="none" />
+      <path d="M -190 -150 Q 0 -360 190 -150" stroke={LINEA} strokeWidth={4} fill="none" />
+      {cartel ? (
+        <g transform="translate(0 -60) rotate(-4)">
+          <rect x={-150} y={-30} width={300} height={60} rx={8} fill="#FFFBEF" stroke={LINEA} strokeWidth={4} />
+          <text x={0} y={14} textAnchor="middle" fontFamily={FUENTE_TITULO} fontSize={32} fill="#E5484D">
+            {cartel}
+          </text>
+        </g>
+      ) : null}
+    </g>
+  );
+};
+
+/** Carrito de juguete diminuto (genérico). (x, y) = abajo al centro, sobre las llantas. */
+export const CarritoJuguete: React.FC<{ x: number; y: number; escala?: number; rot?: number }> = ({ x, y, escala = 1, rot = 0 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${escala})`}>
+    <path d="M -70 -20 Q -72 -46 -50 -48 L -30 -50 Q -16 -76 10 -76 Q 34 -76 46 -50 L 66 -46 Q 76 -42 74 -22 L 72 -14 H -68 Z" fill="#3D8BE5" stroke={LINEA} strokeWidth={4} strokeLinejoin="round" />
+    <path d="M -22 -50 Q -12 -68 6 -68 V -50 Z" fill="#A9D6EE" stroke={LINEA} strokeWidth={3} />
+    <path d="M 12 -68 Q 32 -66 40 -50 H 12 Z" fill="#A9D6EE" stroke={LINEA} strokeWidth={3} />
+    <path d="M -60 -34 H 64" stroke="#FFD93D" strokeWidth={6} />
+    {[-42, 44].map((rx) => (
+      <g key={rx}>
+        <circle cx={rx} cy={-12} r={15} fill="#2D3A4D" stroke={LINEA} strokeWidth={4} />
+        <circle cx={rx} cy={-12} r={6} fill="#B9C2CF" />
+      </g>
+    ))}
+  </g>
+);
+
+/** Cámara de tele antigua en tripié; la luz roja parpadea cuando `grabando`. Piso en y = 0. */
+export const CamaraTV: React.FC<{ x: number; escala?: number; voltear?: boolean; grabando?: boolean }> = ({ x, escala = 1, voltear = false, grabando = true }) => {
+  const frame = useCurrentFrame();
+  const luz = grabando && Math.floor(frame / 15) % 2 === 0;
+  return (
+    <g transform={`translate(${x} 0) scale(${voltear ? -escala : escala} ${escala})`}>
+      <path d="M 0 -330 L -130 0 M 0 -330 L 130 0 M 0 -330 L 0 0" stroke="#3D4A5C" strokeWidth={14} strokeLinecap="round" />
+      <path d="M 0 -330 L -130 0 M 0 -330 L 130 0 M 0 -330 L 0 0" stroke={LINEA} strokeWidth={4} strokeLinecap="round" fill="none" opacity={0.5} />
+      <rect x={-30} y={-370} width={60} height={50} rx={8} fill="#5A6475" stroke={LINEA} strokeWidth={G} />
+      <rect x={-150} y={-540} width={250} height={170} rx={22} fill="#6E7A8C" stroke={LINEA} strokeWidth={G} />
+      <rect x={-120} y={-510} width={110} height={70} rx={10} fill="#2D3A4D" stroke={LINEA} strokeWidth={4} />
+      <rect x={100} y={-505} width={70} height={100} rx={8} fill="#5A6475" stroke={LINEA} strokeWidth={G} />
+      <circle cx={190} cy={-455} r={50} fill="#3D4A5C" stroke={LINEA} strokeWidth={G} />
+      <circle cx={190} cy={-455} r={30} fill="#7CC7F2" stroke={LINEA} strokeWidth={4} />
+      <circle cx={180} cy={-465} r={9} fill="#FFFFFF" opacity={0.7} />
+      <rect x={-200} y={-470} width={60} height={16} rx={8} fill="#3D4A5C" stroke={LINEA} strokeWidth={4} transform="rotate(-25 -140 -462)" />
+      <circle cx={-110} cy={-560} r={16} fill={luz ? "#FF3B3B" : "#7A2A2A"} stroke={LINEA} strokeWidth={4} />
+      {luz ? <circle cx={-110} cy={-560} r={34} fill="#FF3B3B" opacity={0.3} /> : null}
+    </g>
+  );
+};
+
+/** Marco de tele (la pantalla se dibuja aparte, detrás). (x, y) = centro de la pantalla. */
+export const MarcoTele: React.FC<{ x: number; y: number; ancho: number; alto: number; precio?: string; pata?: boolean }> = ({ x, y, ancho, alto, precio, pata = true }) => {
+  const b = 22;
+  const x0 = x - ancho / 2;
+  const y0 = y - alto / 2;
+  return (
+    <g>
+      {pata ? (
+        <>
+          <rect x={x - 14} y={y + alto / 2 + b - 4} width={28} height={40} fill="#3D4A5C" stroke={LINEA} strokeWidth={4} />
+          <rect x={x - 70} y={y + alto / 2 + b + 32} width={140} height={16} rx={8} fill="#3D4A5C" stroke={LINEA} strokeWidth={4} />
+        </>
+      ) : null}
+      <path
+        d={`M ${x0 - b} ${y0 - b} h ${ancho + 2 * b} v ${alto + 2 * b} h ${-(ancho + 2 * b)} Z M ${x0} ${y0} v ${alto} h ${ancho} v ${-alto} Z`}
+        fill="#2D3A4D"
+        fillRule="evenodd"
+        stroke={LINEA}
+        strokeWidth={G}
+        strokeLinejoin="round"
+      />
+      <path d={`M ${x0} ${y0} h ${ancho * 0.35} l ${-ancho * 0.2} ${alto * 0.5} Z`} fill="#FFFFFF" opacity={0.12} />
+      {precio ? (
+        <g transform={`translate(${x + ancho / 2 - 20} ${y + alto / 2 + 10}) rotate(8)`}>
+          <path d="M -70 -24 H 50 L 70 0 L 50 24 H -70 Z" fill="#FFD93D" stroke={LINEA} strokeWidth={4} strokeLinejoin="round" />
+          <text x={-6} y={11} textAnchor="middle" fontFamily={FUENTE_TITULO} fontSize={30} fill="#E5484D">
+            {precio}
+          </text>
+        </g>
+      ) : null}
+    </g>
+  );
+};
+
+/** Pan con frijoles. */
+export const PanFrijoles: React.FC<{ x: number; y: number; escala?: number; rot?: number }> = ({ x, y, escala = 1, rot = 0 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${escala})`}>
+    <path d="M -70 0 Q -74 -44 -30 -50 H 30 Q 74 -44 70 0 Z" fill="#E2A45B" stroke={LINEA} strokeWidth={G} strokeLinejoin="round" />
+    <path d="M -66 4 Q 0 -14 66 4" stroke="#5A2E1E" strokeWidth={16} fill="none" strokeLinecap="round" />
+    <path d="M -66 4 Q 0 -14 66 4" stroke={LINEA} strokeWidth={3} fill="none" opacity={0.5} />
+    <path d="M -70 10 Q -70 40 -30 40 H 30 Q 70 40 70 10 Z" fill="#D18F47" stroke={LINEA} strokeWidth={G} strokeLinejoin="round" />
+    <path d="M -30 -36 l 14 -8 M 6 -40 l 14 -6" stroke="#F4C98A" strokeWidth={6} strokeLinecap="round" />
+  </g>
+);
+
+/** Llave con llavero gigante (p. ej. "BAÑO"). (x, y) = la argolla. */
+export const LlaveLlavero: React.FC<{ x: number; y: number; escala?: number; rot?: number; texto?: string }> = ({ x, y, escala = 1, rot = 0, texto = "BAÑO" }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${escala})`}>
+    <circle cx={0} cy={0} r={22} fill="none" stroke="#B9C2CF" strokeWidth={10} />
+    <circle cx={0} cy={0} r={22} fill="none" stroke={LINEA} strokeWidth={3} />
+    <g transform="translate(-10 20) rotate(20)">
+      <rect x={-12} y={0} width={24} height={90} rx={6} fill="#F2C84B" stroke={LINEA} strokeWidth={4} />
+      <path d="M 12 60 h 16 v 10 h -16 M 12 76 h 22 v 10 h -22" fill="#F2C84B" stroke={LINEA} strokeWidth={4} />
+      <circle cx={0} cy={0} r={22} fill="#F2C84B" stroke={LINEA} strokeWidth={4} />
+    </g>
+    <g transform="translate(40 30) rotate(-12)">
+      <rect x={0} y={-10} width={210} height={120} rx={24} fill="#3FB8AF" stroke={LINEA} strokeWidth={G} />
+      <text x={105} y={68} textAnchor="middle" fontFamily={FUENTE_TITULO} fontSize={56} fill="#FFFFFF" stroke={LINEA} strokeWidth={2}>
+        {texto}
+      </text>
+    </g>
+  </g>
+);
+
+/** Escoba. (x, y) = donde se agarra, a `pivote` px de las cerdas. */
+export const Escoba: React.FC<{ x: number; y: number; rot?: number; pivote?: number; escala?: number }> = ({ x, y, rot = 0, pivote = 250, escala = 1 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${escala}) translate(0 ${pivote})`}>
+    <rect x={-8} y={-520} width={16} height={460} rx={8} fill="#E07A5F" stroke={LINEA} strokeWidth={G} />
+    <path d="M -24 -70 H 24 L 70 0 H -70 Z" fill="#F2C84B" stroke={LINEA} strokeWidth={G} strokeLinejoin="round" />
+    <path d="M -40 -30 L -50 0 M -14 -30 L -18 0 M 14 -30 L 18 0 M 40 -30 L 50 0" stroke="#C9A02E" strokeWidth={4} />
+    <rect x={-30} y={-80} width={60} height={18} rx={6} fill="#3FB8AF" stroke={LINEA} strokeWidth={4} />
+  </g>
+);
+
+/** Compu portátil abierta sobre una mesita, con barras de edición en la pantalla. Piso en y = 0. */
+export const MesaCompu: React.FC<{ x: number; escala?: number }> = ({ x, escala = 1 }) => {
+  const frame = useCurrentFrame();
+  const cursor = (frame * 3) % 180;
+  return (
+    <g transform={`translate(${x} 0) scale(${escala})`}>
+      <rect x={-170} y={-300} width={340} height={26} rx={8} fill="#B07A4F" stroke={LINEA} strokeWidth={G} />
+      <rect x={-150} y={-274} width={22} height={274} fill="#8A5A3C" stroke={LINEA} strokeWidth={4} />
+      <rect x={128} y={-274} width={22} height={274} fill="#8A5A3C" stroke={LINEA} strokeWidth={4} />
+      <path d="M -130 -300 H 130 L 110 -316 H -110 Z" fill="#8C96A6" stroke={LINEA} strokeWidth={4} strokeLinejoin="round" />
+      <rect x={-110} y={-470} width={220} height={156} rx={10} fill="#3D4A5C" stroke={LINEA} strokeWidth={G} />
+      <rect x={-96} y={-456} width={192} height={128} rx={4} fill="#2D3A4D" />
+      {[0, 1, 2].map((i) => (
+        <rect key={i} x={-90 + i * 30} y={-420 + i * 30} width={90 + (i % 2) * 40} height={20} rx={4} fill={["#FF8FA3", "#7CF5FF", "#B4F08C"][i]} />
+      ))}
+      <rect x={-90 + cursor} y={-450} width={4} height={118} fill="#FFD93D" />
     </g>
   );
 };

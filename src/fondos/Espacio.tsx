@@ -8,17 +8,19 @@ export const COLOR_BASE_ESPACIO = "#120F35";
 const Tierra: React.FC<{ x: number; y: number; r: number }> = ({ x, y, r }) => {
   const frame = useCurrentFrame();
   const giro = (frame * 0.6) % (r * 4);
+  // id único por copia: en las transiciones hay dos fondos a la vez
+  const idClip = `clip-tierra-${React.useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   return (
     <g>
       <defs>
-        <clipPath id="clip-tierra">
+        <clipPath id={idClip}>
           <circle cx={x} cy={y} r={r} />
         </clipPath>
       </defs>
       <circle cx={x} cy={y} r={r * 1.18} fill="#5CC8FF" opacity={0.12} />
       <circle cx={x} cy={y} r={r * 1.08} fill="#5CC8FF" opacity={0.18} />
       <circle cx={x} cy={y} r={r} fill="#2F8FE0" />
-      <g clipPath="url(#clip-tierra)">
+      <g clipPath={`url(#${idClip})`}>
         {[-1, 0, 1].map((k) => (
           <g key={k} transform={`translate(${k * r * 4 - giro} 0)`}>
             <path d={`M ${x - r * 0.6} ${y - r * 0.5} q ${r * 0.4} ${-r * 0.3} ${r * 0.7} 0 q ${r * 0.2} ${r * 0.4} ${-r * 0.2} ${r * 0.6} q ${-r * 0.4} ${r * 0.1} ${-r * 0.5} ${-r * 0.6} Z`} fill="#5DBB63" />

@@ -101,7 +101,10 @@ const Consola: React.FC<{ x: number }> = ({ x }) => {
 };
 
 /** Laboratorio de Bit: monitores animados, tubos, repisas con matraces burbujeando. */
-export const FondoLaboratorio: React.FC = () => (
+export const FondoLaboratorio: React.FC = () => {
+  // id único por copia: en las transiciones hay dos fondos a la vez
+  const idPeligro = `lab-peligro-${React.useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  return (
   <>
     <EnPantalla style={{ background: "linear-gradient(180deg, #16293A 0%, #24435A 100%)" }}>
       <></>
@@ -135,14 +138,14 @@ export const FondoLaboratorio: React.FC = () => (
           </React.Fragment>
         ))}
         <defs>
-          <pattern id="lab-peligro" width={90} height={46} patternUnits="userSpaceOnUse" patternTransform="skewX(-35)">
+          <pattern id={idPeligro} width={90} height={46} patternUnits="userSpaceOnUse" patternTransform="skewX(-35)">
             <rect width={45} height={46} fill="#1F2A35" />
           </pattern>
         </defs>
         <rect x={-3300} y={-420} width={6600} height={2600} fill="#22405A" />
         <rect x={-3300} y={-420} width={6600} height={14} fill="#3A6580" />
         <rect x={-3300} y={-300} width={6600} height={46} fill="#F2C84B" />
-        <rect x={-3300} y={-300} width={6600} height={46} fill="url(#lab-peligro)" />
+        <rect x={-3300} y={-300} width={6600} height={46} fill={`url(#${idPeligro})`} />
       </Dibujo>
     </Capa>
 
@@ -169,4 +172,5 @@ export const FondoLaboratorio: React.FC = () => (
     </Capa>
 
   </>
-);
+  );
+};
