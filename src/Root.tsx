@@ -2,6 +2,7 @@ import React from "react";
 import { Composition, Folder, Still } from "remotion";
 import { HojaBocas, HojaExpresiones } from "./escenas/Hojas";
 import { HojaElenco, HojaExpresionesSecundarios, HojaPosesSecundarios } from "./escenas/HojasElenco";
+import { ALTO_BANNER, ANCHO_BANNER, BannerYouTube } from "./escenas/Banner";
 import {
   LINEA_DEMO,
   metadataDialogo,
@@ -50,6 +51,9 @@ export const RemotionRoot: React.FC = () => {
         <Still id="HojaElenco" component={HojaElenco} width={1920} height={1080} />
         <Still id="HojaExpresionesSecundarios" component={HojaExpresionesSecundarios} width={1920} height={2160} />
         <Still id="HojaPosesSecundarios" component={HojaPosesSecundarios} width={1920} height={2160} />
+      </Folder>
+      <Folder name="Canal">
+        <Still id="BannerYouTube" component={BannerYouTube} defaultProps={{ guias: false }} width={ANCHO_BANNER} height={ALTO_BANNER} />
       </Folder>
       <Folder name="Kit">
         <Composition id="DemoKit" component={DemoKit} calculateMetadata={metadataDemo} defaultProps={{}} durationInFrames={DURACION_DEMO} fps={30} width={1080} height={1920} />
