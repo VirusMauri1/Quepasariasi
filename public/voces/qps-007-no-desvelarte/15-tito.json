@@ -1,0 +1,83 @@
+{
+  "metadata": {
+    "soundFile": "voces/qps-007-no-desvelarte/15-tito.mp3",
+    "duration": 2.36
+  },
+  "mouthCues": [
+    {
+      "start": 0,
+      "end": 0.01,
+      "value": "X"
+    },
+    {
+      "start": 0.01,
+      "end": 0.17,
+      "value": "B"
+    },
+    {
+      "start": 0.17,
+      "end": 0.24,
+      "value": "C"
+    },
+    {
+      "start": 0.24,
+      "end": 0.59,
+      "value": "B"
+    },
+    {
+      "start": 0.59,
+      "end": 0.66,
+      "value": "F"
+    },
+    {
+      "start": 0.66,
+      "end": 0.74,
+      "value": "A"
+    },
+    {
+      "start": 0.74,
+      "end": 0.81,
+      "value": "B"
+    },
+    {
+      "start": 0.81,
+      "end": 1.02,
+      "value": "C"
+    },
+    {
+      "start": 1.02,
+      "end": 1.37,
+      "value": "B"
+    },
+    {
+      "start": 1.37,
+      "end": 1.72,
+      "value": "F"
+    },
+    {
+      "start": 1.72,
+      "end": 1.79,
+      "value": "G"
+    },
+    {
+      "start": 1.79,
+      "end": 2,
+      "value": "B"
+    },
+    {
+      "start": 2,
+      "end": 2.07,
+      "value": "F"
+    },
+    {
+      "start": 2.07,
+      "end": 2.14,
+      "value": "B"
+    },
+    {
+      "start": 2.14,
+      "end": 2.36,
+      "value": "X"
+    }
+  ]
+}

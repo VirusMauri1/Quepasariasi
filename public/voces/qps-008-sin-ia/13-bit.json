@@ -1,0 +1,123 @@
+{
+  "metadata": {
+    "soundFile": "voces/qps-008-sin-ia/13-bit.mp3",
+    "duration": 3.07
+  },
+  "mouthCues": [
+    {
+      "start": 0,
+      "end": 0.09,
+      "value": "X"
+    },
+    {
+      "start": 0.09,
+      "end": 0.16,
+      "value": "B"
+    },
+    {
+      "start": 0.16,
+      "end": 0.23,
+      "value": "A"
+    },
+    {
+      "start": 0.23,
+      "end": 0.34,
+      "value": "B"
+    },
+    {
+      "start": 0.34,
+      "end": 0.41,
+      "value": "E"
+    },
+    {
+      "start": 0.41,
+      "end": 0.49,
+      "value": "A"
+    },
+    {
+      "start": 0.49,
+      "end": 0.77,
+      "value": "B"
+    },
+    {
+      "start": 0.77,
+      "end": 1.18,
+      "value": "X"
+    },
+    {
+      "start": 1.18,
+      "end": 1.32,
+      "value": "B"
+    },
+    {
+      "start": 1.32,
+      "end": 1.53,
+      "value": "E"
+    },
+    {
+      "start": 1.53,
+      "end": 1.64,
+      "value": "A"
+    },
+    {
+      "start": 1.64,
+      "end": 1.79,
+      "value": "C"
+    },
+    {
+      "start": 1.79,
+      "end": 1.86,
+      "value": "G"
+    },
+    {
+      "start": 1.86,
+      "end": 1.93,
+      "value": "C"
+    },
+    {
+      "start": 1.93,
+      "end": 2.01,
+      "value": "A"
+    },
+    {
+      "start": 2.01,
+      "end": 2.19,
+      "value": "B"
+    },
+    {
+      "start": 2.19,
+      "end": 2.33,
+      "value": "C"
+    },
+    {
+      "start": 2.33,
+      "end": 2.4,
+      "value": "F"
+    },
+    {
+      "start": 2.4,
+      "end": 2.48,
+      "value": "A"
+    },
+    {
+      "start": 2.48,
+      "end": 2.55,
+      "value": "B"
+    },
+    {
+      "start": 2.55,
+      "end": 2.69,
+      "value": "E"
+    },
+    {
+      "start": 2.69,
+      "end": 2.83,
+      "value": "F"
+    },
+    {
+      "start": 2.83,
+      "end": 3.07,
+      "value": "X"
+    }
+  ]
+}

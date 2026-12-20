@@ -1,0 +1,133 @@
+{
+  "metadata": {
+    "soundFile": "voces/qps-010-novia-en-navidad/14-chela.mp3",
+    "duration": 4.13
+  },
+  "mouthCues": [
+    {
+      "start": 0,
+      "end": 0.06,
+      "value": "X"
+    },
+    {
+      "start": 0.06,
+      "end": 0.32,
+      "value": "B"
+    },
+    {
+      "start": 0.32,
+      "end": 0.4,
+      "value": "X"
+    },
+    {
+      "start": 0.4,
+      "end": 0.46,
+      "value": "C"
+    },
+    {
+      "start": 0.46,
+      "end": 0.54,
+      "value": "A"
+    },
+    {
+      "start": 0.54,
+      "end": 0.7,
+      "value": "C"
+    },
+    {
+      "start": 0.7,
+      "end": 0.98,
+      "value": "B"
+    },
+    {
+      "start": 0.98,
+      "end": 1.26,
+      "value": "C"
+    },
+    {
+      "start": 1.26,
+      "end": 1.52,
+      "value": "B"
+    },
+    {
+      "start": 1.52,
+      "end": 1.65,
+      "value": "C"
+    },
+    {
+      "start": 1.65,
+      "end": 1.77,
+      "value": "A"
+    },
+    {
+      "start": 1.77,
+      "end": 1.86,
+      "value": "B"
+    },
+    {
+      "start": 1.86,
+      "end": 2.01,
+      "value": "X"
+    },
+    {
+      "start": 2.01,
+      "end": 2.37,
+      "value": "B"
+    },
+    {
+      "start": 2.37,
+      "end": 2.5,
+      "value": "E"
+    },
+    {
+      "start": 2.5,
+      "end": 2.58,
+      "value": "A"
+    },
+    {
+      "start": 2.58,
+      "end": 2.72,
+      "value": "C"
+    },
+    {
+      "start": 2.72,
+      "end": 2.86,
+      "value": "A"
+    },
+    {
+      "start": 2.86,
+      "end": 3.03,
+      "value": "B"
+    },
+    {
+      "start": 3.03,
+      "end": 3.17,
+      "value": "C"
+    },
+    {
+      "start": 3.17,
+      "end": 3.47,
+      "value": "B"
+    },
+    {
+      "start": 3.47,
+      "end": 3.6,
+      "value": "H"
+    },
+    {
+      "start": 3.6,
+      "end": 3.74,
+      "value": "B"
+    },
+    {
+      "start": 3.74,
+      "end": 4.02,
+      "value": "C"
+    },
+    {
+      "start": 4.02,
+      "end": 4.13,
+      "value": "X"
+    }
+  ]
+}

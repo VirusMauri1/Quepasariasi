@@ -6,7 +6,13 @@ import * as PlantillaQps from "./_plantillas/QuePasariaSi";
 import * as Qps001AgarrarLaPala from "./qps-001-agarrar-la-pala";
 import * as Qps002LograrasPonerla from "./qps-002-lograras-ponerla";
 import * as Qps003LlaveAlGato from "./qps-003-llave-al-gato";
+import * as Qps004DejarDeBanarte from "./qps-004-dejar-de-banarte";
 import * as Qps005TvSolano from "./qps-005-tv-solano";
+import * as Qps006SerPaloma from "./qps-006-ser-paloma";
+import * as Qps007NoDesvelarte from "./qps-007-no-desvelarte";
+import * as Qps008SinIa from "./qps-008-sin-ia";
+import * as Qps009SinDesodorante from "./qps-009-sin-desodorante";
+import * as Qps010NoviaEnNavidad from "./qps-010-novia-en-navidad";
 // @importar-episodios (no borrar: aquí se insertan los imports nuevos)
 
 /*
@@ -24,6 +30,12 @@ export const EPISODIOS: EntradaEpisodio[] = [
   { id: "qps-001-agarrar-la-pala", tipo: "que-pasaria-si", modulo: Qps001AgarrarLaPala },
   { id: "qps-002-lograras-ponerla", tipo: "que-pasaria-si", modulo: Qps002LograrasPonerla },
   { id: "qps-003-llave-al-gato", tipo: "que-pasaria-si", modulo: Qps003LlaveAlGato },
+  { id: "qps-004-dejar-de-banarte", tipo: "que-pasaria-si", modulo: Qps004DejarDeBanarte },
   { id: "qps-005-tv-solano", tipo: "que-pasaria-si", modulo: Qps005TvSolano },
+  { id: "qps-006-ser-paloma", tipo: "que-pasaria-si", modulo: Qps006SerPaloma },
+  { id: "qps-007-no-desvelarte", tipo: "que-pasaria-si", modulo: Qps007NoDesvelarte },
+  { id: "qps-008-sin-ia", tipo: "que-pasaria-si", modulo: Qps008SinIa },
+  { id: "qps-009-sin-desodorante", tipo: "que-pasaria-si", modulo: Qps009SinDesodorante },
+  { id: "qps-010-novia-en-navidad", tipo: "que-pasaria-si", modulo: Qps010NoviaEnNavidad },
   // @registrar-episodios (no borrar: aquí se insertan los episodios nuevos)
 ];

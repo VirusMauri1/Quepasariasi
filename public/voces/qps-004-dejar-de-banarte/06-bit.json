@@ -1,0 +1,238 @@
+{
+  "metadata": {
+    "soundFile": "voces/qps-004-dejar-de-banarte/06-bit.mp3",
+    "duration": 7.15
+  },
+  "mouthCues": [
+    {
+      "start": 0,
+      "end": 0.59,
+      "value": "B"
+    },
+    {
+      "start": 0.59,
+      "end": 0.66,
+      "value": "G"
+    },
+    {
+      "start": 0.66,
+      "end": 0.8,
+      "value": "C"
+    },
+    {
+      "start": 0.8,
+      "end": 0.87,
+      "value": "B"
+    },
+    {
+      "start": 0.87,
+      "end": 1.34,
+      "value": "X"
+    },
+    {
+      "start": 1.34,
+      "end": 1.39,
+      "value": "B"
+    },
+    {
+      "start": 1.39,
+      "end": 1.43,
+      "value": "F"
+    },
+    {
+      "start": 1.43,
+      "end": 1.51,
+      "value": "A"
+    },
+    {
+      "start": 1.51,
+      "end": 1.63,
+      "value": "B"
+    },
+    {
+      "start": 1.63,
+      "end": 1.7,
+      "value": "E"
+    },
+    {
+      "start": 1.7,
+      "end": 1.77,
+      "value": "F"
+    },
+    {
+      "start": 1.77,
+      "end": 1.85,
+      "value": "A"
+    },
+    {
+      "start": 1.85,
+      "end": 1.91,
+      "value": "C"
+    },
+    {
+      "start": 1.91,
+      "end": 2.03,
+      "value": "E"
+    },
+    {
+      "start": 2.03,
+      "end": 2.47,
+      "value": "X"
+    },
+    {
+      "start": 2.47,
+      "end": 2.74,
+      "value": "B"
+    },
+    {
+      "start": 2.74,
+      "end": 2.88,
+      "value": "C"
+    },
+    {
+      "start": 2.88,
+      "end": 2.95,
+      "value": "H"
+    },
+    {
+      "start": 2.95,
+      "end": 3.02,
+      "value": "C"
+    },
+    {
+      "start": 3.02,
+      "end": 3.09,
+      "value": "B"
+    },
+    {
+      "start": 3.09,
+      "end": 3.17,
+      "value": "A"
+    },
+    {
+      "start": 3.17,
+      "end": 3.22,
+      "value": "E"
+    },
+    {
+      "start": 3.22,
+      "end": 3.27,
+      "value": "B"
+    },
+    {
+      "start": 3.27,
+      "end": 3.48,
+      "value": "C"
+    },
+    {
+      "start": 3.48,
+      "end": 3.69,
+      "value": "B"
+    },
+    {
+      "start": 3.69,
+      "end": 4.17,
+      "value": "X"
+    },
+    {
+      "start": 4.17,
+      "end": 4.39,
+      "value": "B"
+    },
+    {
+      "start": 4.39,
+      "end": 4.47,
+      "value": "A"
+    },
+    {
+      "start": 4.47,
+      "end": 4.55,
+      "value": "C"
+    },
+    {
+      "start": 4.55,
+      "end": 4.76,
+      "value": "F"
+    },
+    {
+      "start": 4.76,
+      "end": 4.9,
+      "value": "C"
+    },
+    {
+      "start": 4.9,
+      "end": 4.98,
+      "value": "A"
+    },
+    {
+      "start": 4.98,
+      "end": 5.07,
+      "value": "F"
+    },
+    {
+      "start": 5.07,
+      "end": 5.14,
+      "value": "G"
+    },
+    {
+      "start": 5.14,
+      "end": 5.21,
+      "value": "B"
+    },
+    {
+      "start": 5.21,
+      "end": 5.29,
+      "value": "A"
+    },
+    {
+      "start": 5.29,
+      "end": 5.43,
+      "value": "B"
+    },
+    {
+      "start": 5.43,
+      "end": 5.5,
+      "value": "C"
+    },
+    {
+      "start": 5.5,
+      "end": 5.71,
+      "value": "E"
+    },
+    {
+      "start": 5.71,
+      "end": 6.03,
+      "value": "C"
+    },
+    {
+      "start": 6.03,
+      "end": 6.21,
+      "value": "B"
+    },
+    {
+      "start": 6.21,
+      "end": 6.29,
+      "value": "A"
+    },
+    {
+      "start": 6.29,
+      "end": 6.35,
+      "value": "B"
+    },
+    {
+      "start": 6.35,
+      "end": 6.55,
+      "value": "F"
+    },
+    {
+      "start": 6.55,
+      "end": 6.83,
+      "value": "B"
+    },
+    {
+      "start": 6.83,
+      "end": 7.15,
+      "value": "X"
+    }
+  ]
+}

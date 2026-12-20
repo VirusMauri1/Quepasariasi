@@ -1,0 +1,48 @@
+{
+  "metadata": {
+    "soundFile": "voces/qps-006-ser-paloma/03-tito.mp3",
+    "duration": 1.06
+  },
+  "mouthCues": [
+    {
+      "start": 0,
+      "end": 0.05,
+      "value": "X"
+    },
+    {
+      "start": 0.05,
+      "end": 0.2,
+      "value": "B"
+    },
+    {
+      "start": 0.2,
+      "end": 0.39,
+      "value": "F"
+    },
+    {
+      "start": 0.39,
+      "end": 0.44,
+      "value": "E"
+    },
+    {
+      "start": 0.44,
+      "end": 0.62,
+      "value": "C"
+    },
+    {
+      "start": 0.62,
+      "end": 0.76,
+      "value": "B"
+    },
+    {
+      "start": 0.76,
+      "end": 0.83,
+      "value": "G"
+    },
+    {
+      "start": 0.83,
+      "end": 1.06,
+      "value": "X"
+    }
+  ]
+}

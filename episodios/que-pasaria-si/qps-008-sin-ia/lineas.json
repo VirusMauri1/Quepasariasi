@@ -1,0 +1,80 @@
+{
+  "id": "qps-008-sin-ia",
+  "tipo": "que-pasaria-si",
+  "titulo": "¿Qué pasaría si la IA desapareciera un año?",
+  "escenas": [
+    {
+      "id": "gancho",
+      "fondo": "cuarto",
+      "antes": 0.4,
+      "transicion": "glitch",
+      "lineas": [
+        { "id": "01", "personaje": "tito", "texto": "¿Y si la inteligencia artificial desapareciera un año?" },
+        { "id": "02", "personaje": "bit", "texto": "Yo soy inteligencia artificial. Nos vemos en un año." },
+        { "id": "03", "personaje": "michi", "texto": "¿Un año sin el robot? Por fin, paz.", "pausaAntes": 0.4 }
+      ]
+    },
+    {
+      "id": "dia-1",
+      "fondo": "cuarto",
+      "transicion": "barrido",
+      "subtitulosAbajo": true,
+      "lineas": [
+        { "id": "04", "personaje": "bit", "texto": "Les cuento desde la playa. Día uno: se apagan los filtros de spam." },
+        { "id": "05", "personaje": "tito", "texto": "¡Gané un millón! ¡Y otro! ¡Y otro!", "pausaAntes": 0.8 }
+      ]
+    },
+    {
+      "id": "dia-3",
+      "fondo": "cuarto",
+      "transicion": "barrido",
+      "lineas": [
+        { "id": "06", "personaje": "bit", "texto": "Día tres: tu feed ya no sabe qué te gusta." },
+        { "id": "07", "personaje": "tito", "texto": "¿Cuatro horas de un señor arreglando una lavadora?" },
+        { "id": "08", "personaje": "michi", "texto": "Y ya vas en la hora dos." }
+      ]
+    },
+    {
+      "id": "mes-1",
+      "fondo": "tiendita",
+      "transicion": "deslizar",
+      "despues": 0.6,
+      "lineas": [
+        { "id": "09", "personaje": "bit", "texto": "Mes uno: los mapas ya no calculan el tráfico. Toca preguntar." },
+        { "id": "10", "personaje": "tono", "texto": "Derecho hasta donde estaba el árbol que tumbaron, y luego a la izquierda." }
+      ]
+    },
+    {
+      "id": "mes-6",
+      "fondo": "cuarto",
+      "transicion": "barrido",
+      "despues": 0.4,
+      "lineas": [
+        { "id": "11", "personaje": "bit", "texto": "Mes seis: sin autocorrector, descubrimos cómo escribimos de verdad." },
+        { "id": "12", "personaje": "michi", "texto": "Esto es un crimen.", "pausaAntes": 0.8 }
+      ]
+    },
+    {
+      "id": "giro",
+      "fondo": "cuarto",
+      "transicion": "glitch",
+      "despues": 0.8,
+      "lineas": [
+        { "id": "13", "personaje": "bit", "texto": "Mes once: Tito hace la tarea solito." },
+        { "id": "14", "personaje": "michi", "texto": "¿Y sacó diez?" },
+        { "id": "15", "personaje": "bit", "texto": "Sacó seis. Pero es suyo.", "pausaAntes": 0.4 }
+      ]
+    },
+    {
+      "id": "remate",
+      "fondo": "cuarto",
+      "antes": 0.4,
+      "despues": 2.4,
+      "lineas": [
+        { "id": "16", "personaje": "bit", "texto": "Día trescientos sesenta y cinco. Volví. ¿Me extrañaron?" },
+        { "id": "17", "personaje": "tito", "texto": "¡Bit! ¡Hazme la tarea!" },
+        { "id": "18", "personaje": "michi", "texto": "Se acabó la paz.", "pausaAntes": 0.4 }
+      ]
+    }
+  ]
+}

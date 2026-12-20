@@ -1,0 +1,108 @@
+{
+  "id": "qps-007-no-desvelarte",
+  "tipo": "que-pasaria-si",
+  "titulo": "¿Qué pasaría si no te desvelaras hoy?",
+  "escenas": [
+    {
+      "id": "gancho",
+      "fondo": "cuarto",
+      "antes": 0.4,
+      "transicion": "barrido",
+      "lineas": [
+        { "id": "01", "personaje": "tito", "texto": "¿Y si hoy no me desvelo?" },
+        { "id": "02", "personaje": "michi", "texto": "¿Tú? ¿Dormir temprano? Ni en mis siete vidas." }
+      ]
+    },
+    {
+      "id": "diez",
+      "fondo": "cuarto",
+      "transicion": "barrido",
+      "despues": 0.6,
+      "lineas": [
+        { "id": "03", "personaje": "bit", "texto": "Diez de la noche: apagas el celular. Tu mamá te toca la frente: ¿tendrás fiebre?" }
+      ]
+    },
+    {
+      "id": "diez-cuarto",
+      "fondo": "cuarto",
+      "transicion": "glitch",
+      "despues": 0.6,
+      "lineas": [
+        { "id": "04", "personaje": "bit", "texto": "Diez y cuarto: cierras los ojos. Tu cerebro te recuerda una tontería de dos mil catorce." }
+      ]
+    },
+    {
+      "id": "once",
+      "fondo": "cuarto",
+      "transicion": "barrido",
+      "subtitulosAbajo": true,
+      "lineas": [
+        { "id": "05", "personaje": "bit", "texto": "Once: te duermes. El algoritmo pierde a su empleado más comprometido." }
+      ]
+    },
+    {
+      "id": "dos",
+      "fondo": "cuarto",
+      "transicion": "barrido",
+      "subtitulosAbajo": true,
+      "lineas": [
+        { "id": "06", "personaje": "bit", "texto": "Dos: descansas en vez de investigar cuánto cuesta un hipopótamo." }
+      ]
+    },
+    {
+      "id": "cuatro",
+      "fondo": "cuarto",
+      "transicion": "barrido",
+      "despues": 0.6,
+      "lineas": [
+        { "id": "07", "personaje": "bit", "texto": "Cuatro: tu cerebro guarda recuerdos. Tus amigos discuten si un gorila le gana a cien señores." }
+      ]
+    },
+    {
+      "id": "siete",
+      "fondo": "cuarto",
+      "transicion": "barrido",
+      "lineas": [
+        { "id": "08", "personaje": "bit", "texto": "Siete: dormiste ocho horas y no sientes que te atropelló un camión de cemento." }
+      ]
+    },
+    {
+      "id": "ocho",
+      "fondo": "cuarto",
+      "transicion": "deslizar",
+      "lineas": [
+        { "id": "09", "personaje": "bit", "texto": "Ocho: desayunas a la hora del desayuno." },
+        { "id": "10", "personaje": "michi", "texto": "Este no es Tito. Devuélvanme al original." }
+      ]
+    },
+    {
+      "id": "doce",
+      "fondo": "ciudad",
+      "transicion": "barrido",
+      "despues": 0.8,
+      "lineas": [
+        { "id": "11", "personaje": "bit", "texto": "Doce: más energía, más concentración. Descubres que el día sí tiene mañana." }
+      ]
+    },
+    {
+      "id": "giro",
+      "fondo": "cuarto",
+      "transicion": "glitch",
+      "despues": 0.6,
+      "lineas": [
+        { "id": "12", "personaje": "bit", "texto": "Diez de la noche: repites el plan." },
+        { "id": "13", "personaje": "tito", "texto": "Nada más cinco minutitos de videos.", "pausaAntes": 0.6 }
+      ]
+    },
+    {
+      "id": "remate",
+      "fondo": "cuarto",
+      "antes": 0.4,
+      "despues": 2.4,
+      "lineas": [
+        { "id": "14", "personaje": "bit", "texto": "Cuatro de la mañana." },
+        { "id": "15", "personaje": "tito", "texto": "Ya casi termino la casa del cocodrilo.", "pausaAntes": 0.4 }
+      ]
+    }
+  ]
+}

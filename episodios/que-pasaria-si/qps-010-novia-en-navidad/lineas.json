@@ -1,0 +1,106 @@
+{
+  "id": "qps-010-novia-en-navidad",
+  "tipo": "que-pasaria-si",
+  "titulo": "¿Qué pasaría si tuvieras novia para la cena navideña?",
+  "escenas": [
+    {
+      "id": "gancho",
+      "fondo": "cuarto",
+      "antes": 0.4,
+      "transicion": "barrido",
+      "lineas": [
+        { "id": "01", "personaje": "tito", "texto": "¿Y si esta Navidad llevo novia a la cena?" },
+        { "id": "02", "personaje": "michi", "texto": "¿Novia? ¿Tú?", "pausaAntes": 0.3 }
+      ]
+    },
+    {
+      "id": "hora-1",
+      "fondo": "comedor",
+      "transicion": "barrido",
+      "lineas": [
+        { "id": "03", "personaje": "bit", "texto": "Hora uno: avisas que llevas novia. Tu familia limpia como para recibir al presidente." }
+      ]
+    },
+    {
+      "id": "hora-2",
+      "fondo": "comedor",
+      "transicion": "barrido",
+      "antes": 0.4,
+      "lineas": [
+        { "id": "04", "personaje": "chela", "texto": "Ay, mija, ¿y cómo te fijaste en él?" },
+        { "id": "05", "personaje": "tito", "texto": "Sí, ¿cómo le hiciste?", "pausaAntes": 0.4 }
+      ]
+    },
+    {
+      "id": "hora-3",
+      "fondo": "comedor",
+      "transicion": "barrido",
+      "despues": 0.3,
+      "lineas": [
+        { "id": "06", "personaje": "bit", "texto": "Hora tres: tu mamá saca el álbum. Ya te vio bañándote en una cubeta." }
+      ]
+    },
+    {
+      "id": "hora-4",
+      "fondo": "comedor",
+      "transicion": "glitch",
+      "lineas": [
+        { "id": "07", "personaje": "bit", "texto": "Hora cuatro: tu tío pregunta por la boda. Ni sabes su segundo apellido." }
+      ]
+    },
+    {
+      "id": "hora-5",
+      "fondo": "comedor",
+      "transicion": "barrido",
+      "despues": 0.5,
+      "lineas": [
+        { "id": "08", "personaje": "bit", "texto": "Hora cinco: tu novia ya está llena." },
+        { "id": "09", "personaje": "chela", "texto": "¿Llena? Ahorita te sirvo otros tres tamales." }
+      ]
+    },
+    {
+      "id": "hora-6",
+      "fondo": "comedor",
+      "transicion": "barrido",
+      "lineas": [
+        { "id": "10", "personaje": "bit", "texto": "Hora seis: ella te regala algo hecho a mano. Tú, una bolsa de gasolinera." }
+      ]
+    },
+    {
+      "id": "hora-7",
+      "fondo": "comedor",
+      "transicion": "barrido",
+      "despues": 0.5,
+      "lineas": [
+        { "id": "11", "personaje": "bit", "texto": "Hora siete: tu papá baila. Arriesga su matrimonio… y sus rodillas." }
+      ]
+    },
+    {
+      "id": "hora-8",
+      "fondo": "comedor",
+      "transicion": "fundido",
+      "lineas": [
+        { "id": "12", "personaje": "bit", "texto": "Hora ocho: por fin, foto navideña con alguien que no es tu gato." },
+        { "id": "13", "personaje": "michi", "texto": "¿Perdón?", "pausaAntes": 0.3 }
+      ]
+    },
+    {
+      "id": "despertar",
+      "fondo": "comedor",
+      "transicion": "barrido",
+      "antes": 0.4,
+      "lineas": [
+        { "id": "14", "personaje": "chela", "texto": "¡Tito, despierta! Te tocan platos." },
+        { "id": "15", "personaje": "bit", "texto": "Fue un sueño. Sigues soltero… y en la mesa de los niños.", "pausaAntes": 0.3 }
+      ]
+    },
+    {
+      "id": "remate",
+      "fondo": "comedor",
+      "despues": 2.8,
+      "lineas": [
+        { "id": "16", "personaje": "michi", "texto": "Sonríe. Foto navideña con tu gato. Otra vez." }
+      ]
+    }
+  ]
+}

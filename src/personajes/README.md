@@ -110,3 +110,11 @@ Vistas de prueba en Remotion Studio: `PruebaPersonajes`, `HojaExpresiones`, `Hoj
 ## Pendiente
 - Transiciones suaves entre poses (interpolar brazos).
 - Más poses: saludar, cruzar brazos, caminar.
+
+## Paloma (qps-006)
+
+Personaje "de mundo" en `Paloma.tsx`: se dibuja dentro de `<Capa><Dibujo>` como los objetos (no es un `<Actor>`), así caben cientos en pantalla. Perfil mirando a la derecha, patas en `(x, y)`, ~300 de alto con `escala` 1 (junto a humanos, `escala` 0.6).
+
+- `variante`: `tito` (copete café y alas naranjas de su sudadera), `comun` (gris; `semilla` cambia el tono), `novia` (blanca con moño y pestañas).
+- `alas`: `plegadas` · `aleteo` · `abiertas`. `pecho` 0–1 infla el buche, `picar` 0–1 baja la cabeza, `paso` = fase de caminata, `elevacion` = altura de vuelo (la sombra se queda en el piso), `lagrima`.
+- Usa las mismas `expresion` que el elenco; el pico se abre con `boca` (Tito-paloma: `g.boca("tito")`). No está en `ELENCO` porque no tiene voz propia.

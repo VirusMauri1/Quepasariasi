@@ -4,6 +4,7 @@ import React, { createContext, useContext } from "react";
 import {
   AbsoluteFill,
   CalculateMetadataFunction,
+  getInputProps,
   getRemotionEnvironment,
   Sequence,
   staticFile,
@@ -139,6 +140,7 @@ export const Episodio: React.FC<{
     }
   });
 
+  const miniatura = Boolean((getInputProps() as { miniatura?: boolean }).miniatura);
   const abajo = plan.escenas
     .filter((e) => e.datos.subtitulosAbajo)
     .map((e) => [e.inicio, e.inicio + e.duracion] as [number, number]);
@@ -153,7 +155,8 @@ export const Episodio: React.FC<{
             <Audio src={staticFile(l.audio)} />
           </Sequence>
         ))}
-      <Subtitulos lineas={plan.lineas} abajo={abajo} />
+      {/* `npm run miniatura` renderiza con { miniatura: true }: la portada va sin subtítulos */}
+      {miniatura ? null : <Subtitulos lineas={plan.lineas} abajo={abajo} />}
       {children}
       <AvisoStudio plan={plan} />
     </AbsoluteFill>

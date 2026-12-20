@@ -1,0 +1,97 @@
+{
+  "id": "qps-009-sin-desodorante",
+  "tipo": "que-pasaria-si",
+  "titulo": "¿Qué pasaría si no existiera el desodorante?",
+  "escenas": [
+    {
+      "id": "gancho",
+      "fondo": "cuarto",
+      "antes": 0.4,
+      "transicion": "barrido",
+      "lineas": [
+        { "id": "01", "personaje": "tito", "texto": "¿Y si mañana desapareciera todo el desodorante del mundo?" },
+        { "id": "02", "personaje": "michi", "texto": "Ay no. Ya huele a desastre." }
+      ]
+    },
+    {
+      "id": "dia-1",
+      "fondo": "ciudad",
+      "transicion": "barrido",
+      "lineas": [
+        { "id": "03", "personaje": "bit", "texto": "Día uno: pánico mundial. Aunque en tu salón, algunos ni lo notan." }
+      ]
+    },
+    {
+      "id": "dia-2",
+      "fondo": "ciudad",
+      "transicion": "barrido",
+      "despues": 0.8,
+      "lineas": [
+        { "id": "04", "personaje": "bit", "texto": "Día dos: un señor en el camión levanta el brazo. Todos se bajan. Hasta el chofer." }
+      ]
+    },
+    {
+      "id": "dia-3",
+      "fondo": "gimnasio",
+      "transicion": "glitch",
+      "despues": 0.8,
+      "lineas": [
+        { "id": "05", "personaje": "bit", "texto": "Día tres: haces dominadas en el gimnasio. Llegan los bomberos buscando una fuga de gas." }
+      ]
+    },
+    {
+      "id": "dia-5",
+      "fondo": "cuarto",
+      "transicion": "barrido",
+      "lineas": [
+        { "id": "06", "personaje": "tito", "texto": "¡Tranquilos! Medio frasco de perfume y listo." },
+        { "id": "07", "personaje": "bit", "texto": "Ahora hueles a cebolla con vainilla.", "pausaAntes": 0.6 }
+      ]
+    },
+    {
+      "id": "dia-15",
+      "fondo": "tiendita",
+      "transicion": "barrido",
+      "lineas": [
+        { "id": "08", "personaje": "bit", "texto": "Día quince: entrevista de trabajo. Levantas el brazo para saludar…" },
+        { "id": "09", "personaje": "tono", "texto": "¡Contratado! Pero trabajas desde tu casa." }
+      ]
+    },
+    {
+      "id": "dia-30",
+      "fondo": "parque",
+      "transicion": "barrido",
+      "lineas": [
+        { "id": "10", "personaje": "bit", "texto": "Día treinta: concierto de Michi." },
+        { "id": "11", "personaje": "michi", "texto": "¡Arriba esas manos!" },
+        { "id": "12", "personaje": "bit", "texto": "Ahora canta desde su carro, con las ventanas cerradas.", "pausaAntes": 0.8 }
+      ]
+    },
+    {
+      "id": "dia-60",
+      "fondo": "tiendita",
+      "transicion": "glitch",
+      "lineas": [
+        { "id": "13", "personaje": "bit", "texto": "Día sesenta: limón en las axilas. El planeta huele a ceviche y Don Toño se hace millonario." }
+      ]
+    },
+    {
+      "id": "giro",
+      "fondo": "ciudad",
+      "transicion": "barrido",
+      "despues": 0.8,
+      "lineas": [
+        { "id": "14", "personaje": "bit", "texto": "Día trescientos sesenta y cinco: Vale reinventa el desodorante. El mundo sale a celebrar." }
+      ]
+    },
+    {
+      "id": "remate",
+      "fondo": "cuarto",
+      "despues": 2.8,
+      "lineas": [
+        { "id": "15", "personaje": "tito", "texto": "Perdón, desodorante. Nunca te valoré." },
+        { "id": "16", "personaje": "michi", "texto": "Yo sudo por las patitas. Ustedes, báñense." }
+      ]
+    }
+  ]
+}

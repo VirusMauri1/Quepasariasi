@@ -37,7 +37,7 @@ const Hoja: React.FC<{ texto: string; etiqueta?: string; style?: React.CSSProper
         borderBottom: `7px solid ${TINTA}`,
         textAlign: "center",
         fontFamily: FUENTE_TITULO,
-        fontSize: 58,
+        fontSize: etiqueta.length > 7 ? 44 : 58,
         color: "#FFFFFF",
         padding: "6px 0 10px",
         ...contorno(9),
@@ -45,13 +45,14 @@ const Hoja: React.FC<{ texto: string; etiqueta?: string; style?: React.CSSProper
     >
       {etiqueta}
     </div>
-    <div style={{ flex: 1, display: "flex", alignItems: "center", fontFamily: FUENTE_TITULO, fontSize: texto.length > 2 ? 120 : 150, color: TINTA, lineHeight: 1 }}>{texto}</div>
+    <div style={{ flex: 1, display: "flex", alignItems: "center", fontFamily: FUENTE_TITULO, fontSize: texto.length > 4 ? 86 : texto.length > 3 ? 100 : texto.length > 2 ? 120 : 150, color: TINTA, lineHeight: 1 }}>{texto}</div>
   </div>
 );
 
 /**
  * Calendario de "Día N" arriba al centro. `cambios`: [[frame, "1"], [90, "2"]…].
  * Tercer valor opcional: la etiqueta de la hoja ("DÍA" por defecto; p. ej. [0, "1", "SEGUNDO"], [60, "1", "HORA"]).
+ * También sirve de reloj (qps-007): [0, "10:00", "NOCHE"], [90, "4:00", "MADRUGADA"]; los textos largos se achican solos.
  * En cada cambio la hoja anterior se arranca y cae girando. `hasta`: cuándo se va.
  */
 export const CartelDia: React.FC<{ cambios: [number, string, string?][]; hasta?: number; volar?: number }> = ({ cambios, hasta = Infinity, volar }) => {

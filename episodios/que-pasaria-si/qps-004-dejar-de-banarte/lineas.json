@@ -1,0 +1,146 @@
+{
+  "id": "qps-004-dejar-de-banarte",
+  "tipo": "que-pasaria-si",
+  "titulo": "¿Qué pasaría si dejaras de bañarte durante un año?",
+  "escenas": [
+    {
+      "id": "gancho",
+      "fondo": "cuarto",
+      "antes": 0.4,
+      "transicion": "barrido",
+      "lineas": [
+        {
+          "id": "01",
+          "personaje": "tito",
+          "texto": "¿Y si dejo de bañarme… un año entero?"
+        },
+        {
+          "id": "02",
+          "personaje": "michi",
+          "texto": "Yo me mudo."
+        }
+      ]
+    },
+    {
+      "id": "dia-1",
+      "fondo": "cuarto",
+      "transicion": "barrido",
+      "lineas": [
+        {
+          "id": "03",
+          "personaje": "bit",
+          "texto": "Día uno: todo normal. Si eres gamer, ya es tu rutina."
+        }
+      ]
+    },
+    {
+      "id": "dia-3",
+      "fondo": "cuarto",
+      "transicion": "barrido",
+      "lineas": [
+        {
+          "id": "04",
+          "personaje": "bit",
+          "texto": "Día tres: las bacterias descomponen tu sudor. Tu desodorante renuncia: no le pagan suficiente."
+        }
+      ]
+    },
+    {
+      "id": "dia-7",
+      "fondo": "cuarto",
+      "transicion": "glitch",
+      "lineas": [
+        {
+          "id": "05",
+          "personaje": "bit",
+          "texto": "Día siete: grasa y piel muerta. Tu pelo da tanto aceite que Estados Unidos te ubicó."
+        }
+      ]
+    },
+    {
+      "id": "dia-15",
+      "fondo": "ciudad",
+      "transicion": "barrido",
+      "lineas": [
+        {
+          "id": "06",
+          "personaje": "bit",
+          "texto": "Día quince: comezón. Y llegan las moscas: tu primer contacto femenino en meses."
+        },
+        {
+          "id": "07",
+          "personaje": "tito",
+          "texto": "¡Al fin alguien me busca!"
+        }
+      ]
+    },
+    {
+      "id": "dia-30",
+      "fondo": "cuarto",
+      "transicion": "barrido",
+      "lineas": [
+        {
+          "id": "08",
+          "personaje": "bit",
+          "texto": "Día treinta: problemas de piel. Tu mamá solo entra con permiso del Ministerio de Salud."
+        }
+      ]
+    },
+    {
+      "id": "dia-90",
+      "fondo": "cuarto",
+      "transicion": "barrido",
+      "despues": 0.8,
+      "lineas": [
+        {
+          "id": "09",
+          "personaje": "bit",
+          "texto": "Día noventa: hongos en las zonas húmedas. Tus calzones ya tienen tradiciones propias."
+        }
+      ]
+    },
+    {
+      "id": "dia-180",
+      "fondo": "obra",
+      "transicion": "glitch",
+      "lineas": [
+        {
+          "id": "10",
+          "personaje": "bit",
+          "texto": "Día ciento ochenta: placas oscuras en la piel. Los arqueólogos estudian tu cuello."
+        }
+      ]
+    },
+    {
+      "id": "giro",
+      "fondo": "espacio",
+      "transicion": "glitch",
+      "subtitulosAbajo": true,
+      "despues": 0.8,
+      "lineas": [
+        {
+          "id": "11",
+          "personaje": "bit",
+          "texto": "Día trescientos sesenta y cinco: dermatitis neglecta. Existe. Y la UNESCO declara tu ombligo patrimonio de la humanidad."
+        }
+      ]
+    },
+    {
+      "id": "remate",
+      "fondo": "cuarto",
+      "despues": 2.8,
+      "lineas": [
+        {
+          "id": "12",
+          "personaje": "bit",
+          "texto": "¿La cura? Agua y jabón."
+        },
+        {
+          "id": "13",
+          "personaje": "michi",
+          "texto": "Lo preocupante es que algunos ven esto para saber cuánto les queda."
+        }
+      ]
+    }
+  ]
+}

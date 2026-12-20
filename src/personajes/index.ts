@@ -8,6 +8,8 @@ export { Sofi, COLORES_SOFI } from "./Sofi";
 export { Kevin, COLORES_KEVIN } from "./Kevin";
 export { Tono, COLORES_TONO } from "./Tono";
 export { Bigotes, COLORES_BIGOTES } from "./Bigotes";
+export { Paloma, paletaPaloma } from "./Paloma";
+export type { VariantePaloma, AlasPaloma } from "./Paloma";
 export { ELENCO, NOMBRES_PERSONAJES } from "./elenco";
 export type { NombrePersonaje } from "./elenco";
 export * from "./tipos";

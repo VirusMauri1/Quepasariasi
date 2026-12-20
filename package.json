@@ -34,7 +34,8 @@
     "boca": "node scripts/boca.mjs",
     "sfx": "node scripts/sfx.mjs",
     "episodio": "node scripts/episodio.mjs",
-    "normalizar": "node scripts/normalizar.mjs"
+    "normalizar": "node scripts/normalizar.mjs",
+    "miniatura": "node scripts/miniatura.mjs"
   },
   "allowScripts": {
     "esbuild": false

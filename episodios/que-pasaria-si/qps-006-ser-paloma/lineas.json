@@ -1,0 +1,148 @@
+{
+  "id": "qps-006-ser-paloma",
+  "tipo": "que-pasaria-si",
+  "titulo": "¿Qué pasaría si fueras una paloma?",
+  "escenas": [
+    {
+      "id": "gancho",
+      "fondo": "cuarto",
+      "antes": 0.4,
+      "transicion": "barrido",
+      "lineas": [
+        {
+          "id": "01",
+          "personaje": "tito",
+          "texto": "¿Y si amanezco convertido en paloma?"
+        },
+        {
+          "id": "02",
+          "personaje": "michi",
+          "texto": "Por fin algo que puedo cazar."
+        }
+      ]
+    },
+    {
+      "id": "dia-1",
+      "fondo": "cuarto",
+      "transicion": "barrido",
+      "despues": 0.6,
+      "lineas": [
+        {
+          "id": "03",
+          "personaje": "tito",
+          "texto": "¡Currucucú!"
+        },
+        {
+          "id": "04",
+          "personaje": "bit",
+          "texto": "Día uno: le explicas todo a tu mamá en currucucú. Te saca a escobazos."
+        }
+      ]
+    },
+    {
+      "id": "dia-3",
+      "fondo": "parque",
+      "transicion": "glitch",
+      "despues": 0.6,
+      "lineas": [
+        {
+          "id": "05",
+          "personaje": "bit",
+          "texto": "Día tres: encuentras pan. Llegan cincuenta palomas de la nada: guerra civil por medio centímetro."
+        }
+      ]
+    },
+    {
+      "id": "dia-5",
+      "fondo": "tiendita",
+      "transicion": "barrido",
+      "despues": 2.2,
+      "lineas": [
+        {
+          "id": "06",
+          "personaje": "bit",
+          "texto": "Día cinco: te metes a la tiendita. Don Toño no sabe sacarte; tú, ni por dónde entraste."
+        }
+      ]
+    },
+    {
+      "id": "dia-7",
+      "fondo": "parque",
+      "transicion": "barrido",
+      "lineas": [
+        {
+          "id": "07",
+          "personaje": "bit",
+          "texto": "Día siete: una abuelita te da pan. Al día siguiente llegas con trescientos familiares."
+        },
+        {
+          "id": "08",
+          "personaje": "chela",
+          "texto": "Esto me pasa por buena gente."
+        }
+      ]
+    },
+    {
+      "id": "dia-15",
+      "fondo": "parque",
+      "transicion": "barrido",
+      "lineas": [
+        {
+          "id": "09",
+          "personaje": "bit",
+          "texto": "Día quince: la estatua de un general que sobrevivió tres guerras… pero no a tu desayuno."
+        }
+      ]
+    },
+    {
+      "id": "dia-30",
+      "fondo": "parque",
+      "transicion": "barrido",
+      "lineas": [
+        {
+          "id": "10",
+          "personaje": "bit",
+          "texto": "Día treinta: conquistas a una paloma inflando el pecho y haciendo ruido de refri viejo. Funciona."
+        }
+      ]
+    },
+    {
+      "id": "dia-60",
+      "fondo": "parque",
+      "transicion": "glitch",
+      "lineas": [
+        {
+          "id": "11",
+          "personaje": "bit",
+          "texto": "Día sesenta: Michi te persigue. Podrías volar, pero caminas apenas más rápido para darle esperanzas."
+        }
+      ]
+    },
+    {
+      "id": "giro",
+      "fondo": "ciudad",
+      "transicion": "iris",
+      "despues": 0.8,
+      "lineas": [
+        {
+          "id": "12",
+          "personaje": "bit",
+          "texto": "Día trescientos sesenta y cinco: estás en un cable. Abajo estacionan un deportivo recién lavado."
+        }
+      ]
+    },
+    {
+      "id": "remate",
+      "fondo": "ciudad",
+      "antes": 0.4,
+      "despues": 2.8,
+      "lineas": [
+        {
+          "id": "13",
+          "personaje": "tito",
+          "texto": "Ahora entiendo para qué nací."
+        }
+      ]
+    }
+  ]
+}
