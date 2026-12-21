@@ -175,9 +175,9 @@ export const Casa: React.FC<{ x: number; escala?: number }> = ({ x, escala = 1 }
 );
 
 /** Carro deportivo genérico. Piso en y = 0. */
-export const Carro: React.FC<{ x: number; escala?: number; voltear?: boolean }> = ({ x, escala = 1, voltear = false }) => (
-  <g transform={`translate(${x} 0) scale(${voltear ? -escala : escala} ${escala})`}>
-    <path d="M -210 -50 Q -214 -120 -150 -128 L -90 -132 Q -50 -200 30 -200 Q 100 -200 140 -136 L 196 -124 Q 224 -116 222 -60 L 218 -40 H -206 Z" fill="#E54B4B" stroke={LINEA} strokeWidth={G} strokeLinejoin="round" />
+export const Carro: React.FC<{ x: number; y?: number; escala?: number; voltear?: boolean; color?: string }> = ({ x, y = 0, escala = 1, voltear = false, color = "#E54B4B" }) => (
+  <g transform={`translate(${x} ${y}) scale(${voltear ? -escala : escala} ${escala})`}>
+    <path d="M -210 -50 Q -214 -120 -150 -128 L -90 -132 Q -50 -200 30 -200 Q 100 -200 140 -136 L 196 -124 Q 224 -116 222 -60 L 218 -40 H -206 Z" fill={color} stroke={LINEA} strokeWidth={G} strokeLinejoin="round" />
     <path d="M -70 -136 Q -40 -184 20 -184 V -136 Z" fill="#A9D6EE" stroke={LINEA} strokeWidth={4} />
     <path d="M 36 -184 Q 96 -182 120 -136 H 36 Z" fill="#A9D6EE" stroke={LINEA} strokeWidth={4} />
     <rect x={190} y={-108} width={24} height={14} rx={6} fill="#FFE66D" />
@@ -1590,3 +1590,241 @@ const repetir = (desde: number, hasta: number, paso: number): number[] => {
   for (let v = desde; v <= hasta; v += paso) xs.push(v);
   return xs;
 };
+
+// ---------- qps-011: el Fiesta de Santa y lo que lleva ----------
+
+/**
+ * Hatchback chico de 3 puertas visto de lado (el Ford Fiesta de qps-011, SIN logo de la marca). Mira a la derecha;
+ * (x, y) = el piso al centro; ~980 de largo con escala 1. Se dibuja en dos partes para meter gente adentro:
+ * `parte="atras"` (interior y asientos) ANTES de los actores y `parte="frente"` (carrocería con ventanas) DESPUÉS.
+ * Conductor: actor con los pies en x ≈ +10, y ≈ −20 (Tito 580). Asiento de atrás: x ≈ −290 (Michi 470, y ≈ −130).
+ *  - ruedas: giro de las llantas en grados · cofre / cajuela: 0 cerrado → 1 abierto
+ *  - danos: 0 nuevo · 1 rayones y parche de pintura · 2 + abolladuras, óxido y faro roto · 3 + defensa colgando
+ *  - sinPuerta, sinRueda (la delantera), sinDefensa (la de adelante en el piso)
+ */
+export const Fiesta: React.FC<{
+  x: number;
+  y?: number;
+  escala?: number;
+  voltear?: boolean;
+  rot?: number;
+  parte: "atras" | "frente";
+  color?: string;
+  ruedas?: number;
+  cofre?: number;
+  cajuela?: number;
+  danos?: number;
+  sinPuerta?: boolean;
+  sinRueda?: boolean;
+  sinDefensa?: boolean;
+  faros?: boolean;
+}> = ({
+  x,
+  y = 0,
+  escala = 1,
+  voltear = false,
+  rot = 0,
+  parte,
+  color = "#E5484D",
+  ruedas = 0,
+  cofre = 0,
+  cajuela = 0,
+  danos = 0,
+  sinPuerta = false,
+  sinRueda = false,
+  sinDefensa = false,
+  faros = false,
+}) => {
+  const transform = `translate(${x} ${y}) rotate(${rot}) scale(${voltear ? -escala : escala} ${escala})`;
+  const VENT_ATRAS = "M -400 -350 L -386 -496 Q -380 -528 -350 -528 L -175 -528 L -175 -350 Z";
+  const VENT_PUERTA = "M -140 -350 L -140 -528 L 30 -528 Q 70 -526 92 -502 L 214 -350 Z";
+  const CABINA = "M -446 -336 L -420 -508 Q -404 -566 -340 -566 L 40 -566 Q 86 -564 116 -532 L 262 -336 Z";
+  const CUERPO = "M -482 -84 Q -492 -326 -440 -342 L 262 -342 L 422 -312 Q 486 -300 490 -232 L 486 -102 Q 482 -72 452 -72 L -456 -72 Q -482 -72 -482 -84 Z";
+  if (parte === "atras") {
+    return (
+      <g transform={transform}>
+        <path d={CABINA} fill="#3A3550" />
+        <path d="M -168 -340 Q -176 -470 -140 -478 Q -110 -480 -112 -340 Z" fill="#6A5A86" />
+        <path d="M -470 -340 Q -476 -460 -440 -470 Q -410 -472 -412 -340 Z" fill="#6A5A86" />
+        {cajuela > 0 ? <path d="M -480 -90 L -440 -342 L -300 -342 L -300 -90 Z" fill="#2A2640" /> : null}
+      </g>
+    );
+  }
+  const rueda = (rx: number) => (
+    <g key={rx}>
+      <circle cx={rx} cy={-88} r={108} fill="#2A2233" />
+      <circle cx={rx} cy={-88} r={88} fill="#2D3A4D" stroke={LINEA} strokeWidth={G} />
+      <circle cx={rx} cy={-88} r={44} fill="#C9CED6" stroke={LINEA} strokeWidth={4} />
+      <g transform={`rotate(${ruedas} ${rx} -88)`}>
+        {[0, 72, 144, 216, 288].map((a) => (
+          <rect key={a} x={rx - 5} y={-128} width={10} height={36} rx={4} fill="#8C96A6" transform={`rotate(${a} ${rx} -88)`} />
+        ))}
+      </g>
+      <circle cx={rx} cy={-88} r={12} fill="#5A6478" />
+    </g>
+  );
+  return (
+    <g transform={transform}>
+      {/* cabina con las ventanas huecas (se ve quien va adentro) */}
+      <path d={`${CABINA} ${VENT_ATRAS} ${VENT_PUERTA}`} fill={color} fillRule="evenodd" stroke={LINEA} strokeWidth={G} strokeLinejoin="round" />
+      <path d={VENT_ATRAS} fill="#BFE7FB" opacity={0.22} stroke={LINEA} strokeWidth={4} />
+      <path d={VENT_PUERTA} fill="#BFE7FB" opacity={0.22} stroke={LINEA} strokeWidth={4} />
+      <path d="M -120 -380 l 50 -60 M -80 -370 l 30 -36 M -360 -380 l 40 -50" stroke="#FFFFFF" strokeWidth={9} strokeLinecap="round" opacity={0.45} />
+      {/* carrocería */}
+      <path d={CUERPO} fill={color} stroke={LINEA} strokeWidth={G} strokeLinejoin="round" />
+      <path d="M -470 -250 H 470" stroke="#FFFFFF" strokeWidth={8} opacity={0.25} />
+      {sinPuerta ? (
+        <path d="M -150 -340 H 236 L 236 -150 Q 236 -110 196 -110 H -150 Z" fill="#3A3550" stroke={LINEA} strokeWidth={4} />
+      ) : (
+        <>
+          <path d="M -150 -340 V -110 H 236 V -330" stroke={LINEA} strokeWidth={4} fill="none" />
+          <rect x={-120} y={-300} width={50} height={14} rx={7} fill="#8C96A6" stroke={LINEA} strokeWidth={3} />
+        </>
+      )}
+      {/* faros, calavera y defensas */}
+      <path d="M 438 -296 Q 476 -290 484 -258 L 444 -256 Z" fill={danos >= 2 ? "#DDE3EA" : "#FFE66D"} stroke={LINEA} strokeWidth={4} />
+      {danos >= 2 ? <path d="M 450 -290 l 14 16 l -6 10 l 16 6" stroke={LINEA} strokeWidth={3} fill="none" /> : null}
+      {faros ? <path d="M 486 -276 L 900 -360 L 900 -160 Z" fill="#FFF3B0" opacity={0.35} /> : null}
+      <rect x={-492} y={-318} width={26} height={60} rx={8} fill="#C8202E" stroke={LINEA} strokeWidth={4} />
+      <rect x={-500} y={-130} width={70} height={40} rx={14} fill="#5A6478" stroke={LINEA} strokeWidth={4} />
+      {sinDefensa ? null : danos >= 3 ? (
+        <rect x={420} y={-120} width={84} height={40} rx={14} fill="#5A6478" stroke={LINEA} strokeWidth={4} transform="rotate(18 420 -100)" />
+      ) : (
+        <rect x={430} y={-132} width={70} height={40} rx={14} fill="#5A6478" stroke={LINEA} strokeWidth={4} />
+      )}
+      {/* daños: rayones, parches de pintura, abolladuras y óxido */}
+      {danos >= 1 ? (
+        <g>
+          <path d="M -60 -280 l 120 -14 M -40 -260 l 90 -10 M 280 -270 l 90 8" stroke="#FFFFFF" strokeWidth={5} strokeLinecap="round" opacity={0.8} />
+          <path d="M 60 -220 Q 110 -250 160 -214 Q 150 -170 90 -176 Q 50 -184 60 -220 Z" fill="#B8BEC8" />
+        </g>
+      ) : null}
+      {danos >= 2 ? (
+        <g>
+          <path d="M -400 -230 Q -370 -200 -330 -224 Q -350 -180 -400 -190 Z" fill="#000" opacity={0.18} />
+          <circle cx={-260} cy={-150} r={20} fill="#B8692E" />
+          <circle cx={-236} cy={-138} r={11} fill="#9A5424" />
+          <circle cx={340} cy={-160} r={16} fill="#B8692E" />
+          <path d="M 300 -330 Q 330 -300 300 -280" stroke={LINEA} strokeWidth={4} fill="none" />
+        </g>
+      ) : null}
+      {/* cofre y motor */}
+      {cofre > 0 ? (
+        <g>
+          <rect x={286} y={-330} width={170} height={84} rx={12} fill="#7E8796" stroke={LINEA} strokeWidth={4} />
+          <rect x={306} y={-352} width={60} height={30} rx={8} fill="#4A5262" stroke={LINEA} strokeWidth={3} />
+          <circle cx={410} cy={-336} r={18} fill="#4A5262" stroke={LINEA} strokeWidth={3} />
+          <g transform={`rotate(${-cofre * 62} 262 -342)`}>
+            <path d="M 262 -342 L 422 -314 Q 470 -306 480 -290 L 262 -322 Z" fill={color} stroke={LINEA} strokeWidth={4} strokeLinejoin="round" />
+          </g>
+        </g>
+      ) : null}
+      {/* cajuela (la puerta de atrás sube) */}
+      {cajuela > 0 ? (
+        <g transform={`rotate(${cajuela * 96} -400 -560)`}>
+          <path d="M -446 -336 L -420 -508 Q -410 -552 -390 -560 L -370 -560 L -400 -336 Z" fill={color} stroke={LINEA} strokeWidth={4} strokeLinejoin="round" />
+        </g>
+      ) : null}
+      {sinRueda ? null : rueda(300)}
+      {rueda(-300)}
+    </g>
+  );
+};
+
+/** Bicicleta de lado. (x, y) = piso al centro; ~420 de largo. */
+export const Bicicleta: React.FC<{ x: number; y: number; escala?: number; rot?: number; color?: string }> = ({ x, y, escala = 1, rot = 0, color = "#4FC3F7" }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${escala})`}>
+    {[-140, 140].map((rx) => (
+      <g key={rx}>
+        <circle cx={rx} cy={-80} r={76} fill="none" stroke={LINEA} strokeWidth={14} />
+        <circle cx={rx} cy={-80} r={76} fill="none" stroke="#5A6478" strokeWidth={8} />
+        <path d={`M ${rx - 70} -80 H ${rx + 70} M ${rx} -150 V -10`} stroke="#B9C2CF" strokeWidth={3} />
+      </g>
+    ))}
+    <path d="M -140 -80 L -20 -80 L 80 -200 L -60 -200 Z M -20 -80 L -76 -230 M 80 -200 L 140 -80 M 80 -200 L 70 -250" stroke={LINEA} strokeWidth={18} fill="none" strokeLinejoin="round" strokeLinecap="round" />
+    <path d="M -140 -80 L -20 -80 L 80 -200 L -60 -200 Z M -20 -80 L -76 -230 M 80 -200 L 140 -80 M 80 -200 L 70 -250" stroke={color} strokeWidth={10} fill="none" strokeLinejoin="round" strokeLinecap="round" />
+    <path d="M -110 -238 H -40" stroke={LINEA} strokeWidth={16} strokeLinecap="round" />
+    <path d="M 40 -256 H 100" stroke={LINEA} strokeWidth={12} strokeLinecap="round" />
+    <circle cx={-20} cy={-80} r={16} fill="#8C96A6" stroke={LINEA} strokeWidth={4} />
+  </g>
+);
+
+/** Licuadora. (x, y) = base al centro; ~300 de alto. */
+export const Licuadora: React.FC<{ x: number; y: number; escala?: number; rot?: number }> = ({ x, y, escala = 1, rot = 0 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${escala})`}>
+    <path d="M -80 0 L -70 -100 H 70 L 80 0 Z" fill="#E9EEF5" stroke={LINEA} strokeWidth={G} strokeLinejoin="round" />
+    <circle cx={-30} cy={-50} r={12} fill="#E5484D" stroke={LINEA} strokeWidth={3} />
+    <circle cx={10} cy={-50} r={12} fill="#8BE07A" stroke={LINEA} strokeWidth={3} />
+    <path d="M -60 -100 L -76 -280 H 76 L 60 -100 Z" fill="#BFE7FB" opacity={0.85} stroke={LINEA} strokeWidth={G} strokeLinejoin="round" />
+    <path d="M -50 -130 L -60 -250" stroke="#FFFFFF" strokeWidth={10} strokeLinecap="round" opacity={0.7} />
+    <rect x={-84} y={-306} width={168} height={30} rx={10} fill="#5A6478" stroke={LINEA} strokeWidth={G} />
+  </g>
+);
+
+/** Dentadura postiza que castañetea (`abre` 0–1). (x, y) = centro; ~150 de ancho. */
+export const Dentadura: React.FC<{ x: number; y: number; escala?: number; rot?: number; abre?: number }> = ({ x, y, escala = 1, rot = 0, abre = 0 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${escala})`}>
+    <g transform={`translate(0 ${-abre * 26})`}>
+      <path d="M -76 0 Q -80 -56 0 -60 Q 80 -56 76 0 Z" fill="#FF8FA3" stroke={LINEA} strokeWidth={G} strokeLinejoin="round" />
+      {[-54, -27, 0, 27, 54].map((dx) => (
+        <rect key={dx} x={dx - 12} y={-22} width={24} height={26} rx={6} fill="#FFFFFF" stroke={LINEA} strokeWidth={3} />
+      ))}
+    </g>
+    <g transform={`translate(0 ${abre * 10})`}>
+      <path d="M -76 8 Q -80 62 0 66 Q 80 62 76 8 Z" fill="#FF8FA3" stroke={LINEA} strokeWidth={G} strokeLinejoin="round" />
+      {[-54, -27, 0, 27, 54].map((dx) => (
+        <rect key={dx} x={dx - 12} y={4} width={24} height={24} rx={6} fill="#FFFFFF" stroke={LINEA} strokeWidth={3} />
+      ))}
+    </g>
+  </g>
+);
+
+/** Amortiguador con su resorte. (x, y) = centro; ~240 de largo. */
+export const Amortiguador: React.FC<{ x: number; y: number; escala?: number; rot?: number }> = ({ x, y, escala = 1, rot = 0 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${escala})`}>
+    <rect x={-22} y={-120} width={44} height={240} rx={12} fill="#7E8796" stroke={LINEA} strokeWidth={G} />
+    <path d="M -46 -90 L 46 -70 L -46 -50 L 46 -30 L -46 -10 L 46 10 L -46 30 L 46 50 L -46 70 L 46 90" stroke={LINEA} strokeWidth={16} fill="none" strokeLinejoin="round" />
+    <path d="M -46 -90 L 46 -70 L -46 -50 L 46 -30 L -46 -10 L 46 10 L -46 30 L 46 50 L -46 70 L 46 90" stroke="#F2C84B" strokeWidth={9} fill="none" strokeLinejoin="round" />
+    <circle cx={0} cy={-120} r={20} fill="#5A6478" stroke={LINEA} strokeWidth={4} />
+    <circle cx={0} cy={120} r={20} fill="#5A6478" stroke={LINEA} strokeWidth={4} />
+  </g>
+);
+
+/** Vaso de leche (`nivel` 0–1). (x, y) = base al centro; ~160 de alto. */
+export const VasoLeche: React.FC<{ x: number; y: number; escala?: number; rot?: number; nivel?: number }> = ({ x, y, escala = 1, rot = 0, nivel = 1 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${escala})`}>
+    {nivel > 0 ? <path d={`M ${-48 + 6 * (1 - nivel)} ${-150 * nivel} H ${48 - 6 * (1 - nivel)} L 44 -4 H -44 Z`} fill="#FFFFFF" /> : null}
+    <path d="M -54 -160 H 54 L 46 0 H -46 Z" fill="#BFE7FB" opacity={0.35} stroke={LINEA} strokeWidth={G} strokeLinejoin="round" />
+    <path d="M -36 -130 V -30" stroke="#FFFFFF" strokeWidth={8} strokeLinecap="round" opacity={0.8} />
+  </g>
+);
+
+/** Galleta con chispas. (x, y) = centro. */
+export const Galleta: React.FC<{ x: number; y: number; escala?: number; rot?: number }> = ({ x, y, escala = 1, rot = 0 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${escala})`}>
+    <circle cx={0} cy={0} r={46} fill="#E0A35A" stroke={LINEA} strokeWidth={G} />
+    {[[-18, -14], [14, -20], [20, 12], [-12, 18], [0, 0]].map(([cx, cy], i) => (
+      <circle key={i} cx={cx} cy={cy} r={7} fill="#5A3A22" />
+    ))}
+  </g>
+);
+
+/** Llave inglesa. (x, y) = mango; mide ~260. */
+export const LlaveInglesa: React.FC<{ x: number; y: number; escala?: number; rot?: number }> = ({ x, y, escala = 1, rot = 0 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${escala})`}>
+    <rect x={-18} y={-200} width={36} height={220} rx={16} fill="#9AA3B2" stroke={LINEA} strokeWidth={G} />
+    <path d="M -50 -200 Q -60 -270 -20 -280 L -20 -240 H 20 L 20 -280 Q 60 -270 50 -200 Z" fill="#9AA3B2" stroke={LINEA} strokeWidth={G} strokeLinejoin="round" />
+    <rect x={-10} y={-120} width={20} height={70} rx={8} fill="#7E8796" />
+  </g>
+);
+
+/** Costal de regalos de Santa. (x, y) = piso al centro; ~380 de alto. */
+export const Costal: React.FC<{ x: number; y?: number; escala?: number; rot?: number }> = ({ x, y = 0, escala = 1, rot = 0 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${escala})`}>
+    <rect x={-70} y={-400} width={60} height={70} rx={8} fill="#4FC3F7" stroke={LINEA} strokeWidth={4} transform="rotate(-14 -40 -365)" />
+    <circle cx={40} cy={-380} r={36} fill="#FF8FA3" stroke={LINEA} strokeWidth={4} />
+    <path d="M -150 -20 Q -190 -250 -60 -330 L 60 -330 Q 190 -250 150 -20 Q 0 20 -150 -20 Z" fill="#B5713F" stroke={LINEA} strokeWidth={G} strokeLinejoin="round" />
+    <path d="M -70 -326 Q 0 -300 70 -326" stroke="#E5484D" strokeWidth={14} fill="none" strokeLinecap="round" />
+    <path d="M -60 -200 l 30 40 M 40 -150 l 40 -20 M -100 -100 l 30 10" stroke="#9A5B30" strokeWidth={6} strokeLinecap="round" />
+  </g>
+);

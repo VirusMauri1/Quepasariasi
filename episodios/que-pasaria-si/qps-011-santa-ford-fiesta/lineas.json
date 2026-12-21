@@ -1,0 +1,180 @@
+{
+  "id": "qps-011-santa-ford-fiesta",
+  "tipo": "que-pasaria-si",
+  "titulo": "¿Qué pasaría si Santa usara un Ford Fiesta en lugar de renos?",
+  "escenas": [
+    {
+      "id": "gancho",
+      "fondo": "polo-norte",
+      "antes": 0.4,
+      "transicion": "barrido",
+      "lineas": [
+        {
+          "id": "01",
+          "personaje": "tito",
+          "texto": "¿Y si Santa cambiara los renos por un Ford Fiesta?"
+        },
+        {
+          "id": "02",
+          "personaje": "michi",
+          "texto": "¿Un Fiesta? ¿Para todo el planeta?"
+        }
+      ]
+    },
+    {
+      "id": "hora-1",
+      "fondo": "polo-norte",
+      "transicion": "barrido",
+      "subtitulosAbajo": true,
+      "lineas": [
+        {
+          "id": "03",
+          "personaje": "bit",
+          "texto": "Tres bicicletas y una licuadora: cajuela llena."
+        },
+        {
+          "id": "04",
+          "personaje": "bit",
+          "texto": "Ochocientos millones de niños, sin Navidad.",
+          "pausaAntes": 0.3
+        }
+      ]
+    },
+    {
+      "id": "hora-2",
+      "fondo": "polo-norte",
+      "transicion": "barrido",
+      "lineas": [
+        {
+          "id": "05",
+          "personaje": "bit",
+          "texto": "No arranca. Los duendes empujan. Rodolfo mira, de vacaciones."
+        },
+        {
+          "id": "06",
+          "personaje": "michi",
+          "texto": "¡Soy gato, no duende!"
+        }
+      ]
+    },
+    {
+      "id": "hora-3",
+      "fondo": "ciudad",
+      "transicion": "barrido",
+      "despues": 0.6,
+      "lineas": [
+        {
+          "id": "07",
+          "personaje": "bit",
+          "texto": "Un bache: pierde un amortiguador, tres regalos y la dentadura de Santa."
+        }
+      ]
+    },
+    {
+      "id": "hora-4",
+      "fondo": "ciudad",
+      "transicion": "barrido",
+      "lineas": [
+        {
+          "id": "08",
+          "personaje": "bit",
+          "texto": "Un policía lo detiene por exceso de peso."
+        },
+        {
+          "id": "09",
+          "personaje": "michi",
+          "texto": "Y no eran los regalos.",
+          "pausaAntes": 0.4
+        }
+      ]
+    },
+    {
+      "id": "hora-5-6",
+      "fondo": "ciudad",
+      "transicion": "barrido",
+      "subtitulosAbajo": true,
+      "lineas": [
+        {
+          "id": "10",
+          "personaje": "bit",
+          "texto": "Subida: apaga el aire para liberar sus tres caballos de fuerza."
+        },
+        {
+          "id": "11",
+          "personaje": "bit",
+          "texto": "Tráfico: los niños reciben sus regalos por transferencia.",
+          "pausaAntes": 0.4
+        }
+      ],
+      "despues": 0.6
+    },
+    {
+      "id": "hora-8",
+      "fondo": "ciudad",
+      "transicion": "glitch",
+      "despues": 0.6,
+      "lineas": [
+        {
+          "id": "12",
+          "personaje": "bit",
+          "texto": "El motor hierve. Santa le echa la leche de los niños. Empeora."
+        }
+      ]
+    },
+    {
+      "id": "hora-10",
+      "fondo": "ciudad",
+      "transicion": "barrido",
+      "lineas": [
+        {
+          "id": "13",
+          "personaje": "tono",
+          "texto": "Hay que cambiarle el motor."
+        },
+        {
+          "id": "14",
+          "personaje": "tito",
+          "texto": "¿Cuánto?"
+        },
+        {
+          "id": "15",
+          "personaje": "bit",
+          "texto": "Por primera vez en mil setecientos años, Santa deja de creer en la Navidad.",
+          "pausaAntes": 0.4
+        }
+      ]
+    },
+    {
+      "id": "hora-12",
+      "fondo": "ciudad",
+      "transicion": "barrido",
+      "subtitulosAbajo": true,
+      "lineas": [
+        {
+          "id": "16",
+          "personaje": "bit",
+          "texto": "El Fiesta muere. Lo pone en venta."
+        },
+        {
+          "id": "17",
+          "personaje": "tito",
+          "texto": "Excelente estado, cero fallas. Solo detalles de pintura.",
+          "pausaAntes": 0.3
+        }
+      ]
+    },
+    {
+      "id": "remate",
+      "fondo": "polo-norte",
+      "antes": 0.4,
+      "despues": 2,
+      "lineas": [
+        {
+          "id": "18",
+          "personaje": "bit",
+          "texto": "Rodolfo no regresa: ahora maneja para una app y gana más que Santa."
+        }
+      ]
+    }
+  ]
+}

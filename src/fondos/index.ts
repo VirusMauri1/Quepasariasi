@@ -8,6 +8,7 @@ import { COLOR_BASE_LAB, FondoLaboratorio } from "./Laboratorio";
 import { COLOR_BASE_OBRA, FondoObra } from "./Obra";
 import { COLOR_BASE_PARQUE, FondoParque } from "./Parque";
 import { COLOR_BASE_PLAYA, FondoPlaya } from "./Playa";
+import { COLOR_BASE_POLO, FondoPoloNorte } from "./PoloNorte";
 import { COLOR_BASE_TIENDITA, FondoTiendita } from "./Tiendita";
 
 /** Catálogo de fondos: el nombre es el que se usa en el guion (`Fondo: ciudad`). */
@@ -23,6 +24,7 @@ export const FONDOS = {
   tiendita: { Componente: FondoTiendita, colorBase: COLOR_BASE_TIENDITA, descripcion: "Tiendita de abarrotes de Don Toño: anaqueles, refri, mostrador, cortina de tiras (qps-006)" },
   comedor: { Componente: FondoComedor, colorBase: COLOR_BASE_COMEDOR, descripcion: "Sala-comedor familiar de noche: cuadros (foto de bodas), vitrina con vajilla, ventana, reloj de pared y puerta (qps-010)" },
   gimnasio: { Componente: FondoGimnasio, colorBase: COLOR_BASE_GIMNASIO, descripcion: "Gimnasio de barrio: ventanales, espejos, rack de mancuernas, banca con barra, costal de box (qps-009)" },
+  "polo-norte": { Componente: FondoPoloNorte, colorBase: COLOR_BASE_POLO, descripcion: "Polo Norte de noche: taller de Santa (casita de troncos con ventana iluminada), nieve, pinos, auroras y foquitos (qps-011)" },
 } as const;
 
 export type NombreFondo = keyof typeof FONDOS;

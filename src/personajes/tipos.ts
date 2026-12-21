@@ -40,7 +40,11 @@ export type PropsPersonaje = {
   voltear?: boolean;
   /** Dibuja su propia sombra en el piso (desactívala si el personaje salta o vuela: <Actor> pone la suya) */
   sombra?: boolean;
+  /** Disfraz encima de su ropa (no todos los personajes lo tienen): Tito → "santa", Michi → "duende" (qps-011) */
+  disfraz?: Disfraz;
 };
+
+export type Disfraz = "santa" | "duende";
 
 export type Punto = [number, number];
 

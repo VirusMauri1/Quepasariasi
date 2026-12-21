@@ -10,6 +10,8 @@ export { Tono, COLORES_TONO } from "./Tono";
 export { Bigotes, COLORES_BIGOTES } from "./Bigotes";
 export { Paloma, paletaPaloma } from "./Paloma";
 export type { VariantePaloma, AlasPaloma } from "./Paloma";
+export { Reno } from "./Reno";
+export type { BrazoReno } from "./Reno";
 export { ELENCO, NOMBRES_PERSONAJES } from "./elenco";
 export type { NombrePersonaje } from "./elenco";
 export * from "./tipos";

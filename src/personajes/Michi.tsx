@@ -31,6 +31,25 @@ const POSES_MICHI: Record<Pose, PoseBrazos> = {
 
 const OJO = { izq: 160, der: 240, cy: 212, rx: 24, ry: 27 };
 
+/** Gorrito de duende verde con cascabel (qps-011): va entre las orejas. */
+const GorroDuende: React.FC<{ frame: number }> = ({ frame }) => {
+  const balanceo = Math.sin(frame / 9) * 6;
+  return (
+    <g>
+      <g transform={`rotate(${balanceo} 250 60)`}>
+        <path d="M 140 142 Q 150 60 220 36 Q 290 14 336 -30 Q 320 40 268 80 L 262 142 Z" fill="#3FA65A" stroke={LINEA} strokeWidth={GROSOR} strokeLinejoin="round" />
+        <path d="M 196 46 Q 230 34 250 20 M 172 84 Q 210 70 262 70" stroke="#2E8546" strokeWidth={8} fill="none" strokeLinecap="round" />
+        <circle cx={338} cy={-30} r={20} fill="#FFD93D" stroke={LINEA} strokeWidth={4} />
+        <path d="M 330 -24 h 16" stroke={LINEA} strokeWidth={4} strokeLinecap="round" />
+      </g>
+      <path d="M 128 150 Q 200 116 272 150 L 270 132 Q 200 98 130 132 Z" fill="#E5484D" stroke={LINEA} strokeWidth={4} strokeLinejoin="round" />
+      {[150, 178, 206, 234, 258].map((x) => (
+        <circle key={x} cx={x} cy={132 - Math.sin(((x - 128) / 144) * Math.PI) * 14} r={5} fill="#FFFFFF" />
+      ))}
+    </g>
+  );
+};
+
 export const Michi: React.FC<PropsPersonaje> = ({
   expresion = "neutral",
   pose = "normal",
@@ -40,6 +59,7 @@ export const Michi: React.FC<PropsPersonaje> = ({
   semilla = 0,
   voltear = false,
   sombra = true,
+  disfraz,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -105,6 +125,7 @@ export const Michi: React.FC<PropsPersonaje> = ({
           />
         ) : null}
         <path d="M 200 132 V 154 M 180 136 L 184 152 M 220 136 L 216 152" stroke={C.pelajeOscuro} strokeWidth={6} strokeLinecap="round" />
+        {disfraz === "duende" ? <GorroDuende frame={frame} /> : null}
 
         <ellipse cx={200} cy={262} rx={40} ry={26} fill={C.panza} />
         <Ojo cx={OJO.izq} cy={OJO.cy} rx={OJO.rx} ry={ry} cierre={cierre} pupila={11 * e.pupila} mirarX={mirar} colorPiel={C.pelaje} />
