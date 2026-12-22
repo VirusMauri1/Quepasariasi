@@ -14,6 +14,7 @@ import * as Qps008SinIa from "./qps-008-sin-ia";
 import * as Qps009SinDesodorante from "./qps-009-sin-desodorante";
 import * as Qps010NoviaEnNavidad from "./qps-010-novia-en-navidad";
 import * as Qps011SantaFordFiesta from "./qps-011-santa-ford-fiesta";
+import * as Qps012EspecialNavidad from "./qps-012-especial-navidad";
 // @importar-episodios (no borrar: aquí se insertan los imports nuevos)
 
 /*
@@ -39,5 +40,6 @@ export const EPISODIOS: EntradaEpisodio[] = [
   { id: "qps-009-sin-desodorante", tipo: "que-pasaria-si", modulo: Qps009SinDesodorante },
   { id: "qps-010-novia-en-navidad", tipo: "que-pasaria-si", modulo: Qps010NoviaEnNavidad },
   { id: "qps-011-santa-ford-fiesta", tipo: "que-pasaria-si", modulo: Qps011SantaFordFiesta },
+  { id: "qps-012-especial-navidad", tipo: "que-pasaria-si", modulo: Qps012EspecialNavidad },
   // @registrar-episodios (no borrar: aquí se insertan los episodios nuevos)
 ];

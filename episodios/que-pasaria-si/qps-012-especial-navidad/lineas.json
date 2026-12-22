@@ -1,0 +1,65 @@
+{
+  "id": "qps-012-especial-navidad",
+  "tipo": "que-pasaria-si",
+  "titulo": "¿Qué pasaría si…? Nada, es Navidad",
+  "escenas": [
+    {
+      "id": "gancho",
+      "fondo": "laboratorio",
+      "antes": 0.4,
+      "transicion": "barrido",
+      "lineas": [
+        { "id": "01", "personaje": "tito", "texto": "¿Qué pasaría si…?" },
+        { "id": "02", "personaje": "bit", "texto": "Nada, bro. Es Navidad: hoy no vamos a investigar ninguna estupidez.", "pausaAntes": 0.6 }
+      ]
+    },
+    {
+      "id": "arreglate",
+      "fondo": "cuarto",
+      "antes": 0.3,
+      "transicion": "barrido",
+      "despues": 0.6,
+      "lineas": [
+        { "id": "03", "personaje": "michi", "texto": "Ponte tu ropa nueva, báñate por voluntad propia y sal de tu cuarto." },
+        { "id": "04", "personaje": "bit", "texto": "Tu familia lleva meses sin verte en resolución completa.", "pausaAntes": 0.5 }
+      ]
+    },
+    {
+      "id": "cena",
+      "fondo": "comedor",
+      "transicion": "barrido",
+      "lineas": [
+        { "id": "05", "personaje": "tito", "texto": "Come tamales, toma ponche…" },
+        { "id": "06", "personaje": "tito", "texto": "…y finge que te gustaron los calcetines que te regaló tu tía.", "pausaAntes": 0.6 }
+      ]
+    },
+    {
+      "id": "preguntas",
+      "fondo": "comedor",
+      "transicion": "barrido",
+      "lineas": [
+        { "id": "07", "personaje": "michi", "texto": "Si te preguntan por la novia, cambia de tema." },
+        { "id": "08", "personaje": "bit", "texto": "Si te preguntan por el trabajo, empieza a recoger los platos.", "pausaAntes": 0.6 }
+      ]
+    },
+    {
+      "id": "galletas",
+      "fondo": "comedor",
+      "antes": 1.7,
+      "transicion": "barrido",
+      "lineas": [
+        { "id": "09", "personaje": "tito", "texto": "Y por favor, no te comas las galletas de Santa." },
+        { "id": "10", "personaje": "michi", "texto": "Ese señor ya tiene suficientes problemas.", "pausaAntes": 0.7 }
+      ]
+    },
+    {
+      "id": "remate",
+      "fondo": "comedor",
+      "despues": 2.8,
+      "lineas": [
+        { "id": "11", "personaje": "bit", "texto": "Disfruta la Navidad." },
+        { "id": "12", "personaje": "tito", "texto": "Mañana seguimos haciendo preguntas que ningún científico se atrevería a responder." }
+      ]
+    }
+  ]
+}
